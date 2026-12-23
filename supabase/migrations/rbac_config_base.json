@@ -1,0 +1,120 @@
+{
+  "org_tree": [
+    {
+      "name": "站点",
+      "path": "root"
+    }
+  ],
+  "resources": {
+    "contact_message": {
+      "grants": {
+        "super_admin": [
+          {
+            "action": "read"
+          },
+          {
+            "action": "update"
+          }
+        ]
+      }
+    },
+    "course": {
+      "grants": {
+        "super_admin": [
+          {
+            "action": "read"
+          },
+          {
+            "action": "create"
+          },
+          {
+            "action": "update"
+          }
+        ]
+      }
+    },
+    "course_category": {
+      "grants": {
+        "super_admin": [
+          {
+            "action": "read"
+          },
+          {
+            "action": "create"
+          },
+          {
+            "action": "update"
+          }
+        ]
+      }
+    },
+    "lesson": {
+      "grants": {
+        "super_admin": [
+          {
+            "action": "read"
+          },
+          {
+            "action": "create"
+          },
+          {
+            "action": "update"
+          }
+        ]
+      }
+    },
+    "site_admin": {
+      "grants": {
+        "super_admin": [
+          {
+            "action": "access"
+          }
+        ]
+      }
+    },
+    "survey_question": {
+      "grants": {
+        "super_admin": [
+          {
+            "action": "read"
+          },
+          {
+            "action": "create"
+          },
+          {
+            "action": "update"
+          }
+        ]
+      }
+    },
+    "survey_response": {
+      "grants": {
+        "super_admin": [
+          {
+            "action": "read"
+          },
+          {
+            "action": "update"
+          }
+        ]
+      }
+    }
+  },
+  "roles": [
+    {
+      "inherits": [],
+      "is_default": true,
+      "is_system": false,
+      "label": "普通用户",
+      "name": "member"
+    },
+    {
+      "inherits": [],
+      "is_default": false,
+      "is_system": true,
+      "label": "超级管理员",
+      "name": "super_admin"
+    }
+  ],
+  "rpc_actions": {}
+}

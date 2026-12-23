@@ -1,0 +1,199 @@
+{
+  "artifactDigest": "sha256:122eff34a506a63dc05287a4600e05844a9ac0c47d287eaa5a96bf04ebf167a6",
+  "artifacts": [
+    {
+      "digest": "sha256:5999b15df8c5be624679915d79f142fd025d7cdc9ab8048bfacd63a5a51f2a73",
+      "ownership": "file",
+      "path": "site-admin.app-contract.json"
+    },
+    {
+      "digest": "sha256:fbc8cf4bd12b944db2357441e4bb44597bf7785e1c71ea98389ae413b157c21f",
+      "ownership": "file",
+      "path": "site-admin.host-tasks.json"
+    },
+    {
+      "digest": "sha256:56eb011541f701282e02e52473ecdf13dd8ed1cb991cc99be8b4d77a5d1a7b25",
+      "ownership": "regions",
+      "path": "src/lib/supabase.ts"
+    },
+    {
+      "digest": "sha256:f69f3ab3b346fc49061639680ee8d5de81aab831ad5b0367e6a9499a11860117",
+      "ownership": "regions",
+      "path": "src/main.tsx"
+    },
+    {
+      "digest": "sha256:05e07b1321d927dde3593072024adf46c80b5addac6f2f352190b7473d4519bf",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Admin/AdminLayoutRoute.tsx"
+    },
+    {
+      "digest": "sha256:94f260c9da2ad66cf7ef3f3a736b83be81c4d60802d26dc21bdb1a1157e34e76",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Admin/DashboardRoute.tsx"
+    },
+    {
+      "digest": "sha256:c78b93a3e31b4425719e832f5196f9ba8edf9a848f2826070db50dc95a786d78",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Admin/ForbiddenRoute.tsx"
+    },
+    {
+      "digest": "sha256:be019a5fdddb419eaeb549d294b3efd1a12b8758bd2becc1a4a455be865b48dc",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Admin/LoginRoute.tsx"
+    },
+    {
+      "digest": "sha256:219eef9d97ef3b75d69e876813a79d1444a0f3b38fbd3e3a29d027f624e10e06",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Admin/RbacLayoutRoute.tsx"
+    },
+    {
+      "digest": "sha256:afbdd0bf7efe8fb14fd1e12f2213399df342ef8ea64059adfc7dc1a7af716403",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Admin/RbacMembersRoute.tsx"
+    },
+    {
+      "digest": "sha256:64305dce6f71d9bd4c6218733b1d94e216a4fb041969052b1d3d886898dfb4d6",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Admin/RbacPermissionsRoute.tsx"
+    },
+    {
+      "digest": "sha256:2a0f4bbbfe307eb7ee3e9bd1d5288e0fa7803bb3739ad4fefe49df82b500dd17",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Admin/RbacRolesRoute.tsx"
+    },
+    {
+      "digest": "sha256:b619d495527a33cfc2fef0d0daad7eab0f27d727aee251c236c6f8906949536f",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Admin/WebsiteAssistantRoute.tsx"
+    },
+    {
+      "digest": "sha256:a9306594e95cbfc0a2a55edaa928b917138ebd3924bb0c1e3fa14f2278b85532",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Auth/LoginRoute.tsx"
+    },
+    {
+      "digest": "sha256:a7cf026cd043cbf03fdedb5b4a9e56abb1562b944c16285b6ff8b2deba74d74d",
+      "ownership": "file",
+      "path": "src/pages/site-admin/HostRouteAdapters/layout-6c7e9fcd674f.tsx"
+    },
+    {
+      "digest": "sha256:907ae1bc38ca3898e378e4a4c6a8d8f761ea26750cfc3baee4e2e2bdc248349d",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedContactMessageDetailRoute.tsx"
+    },
+    {
+      "digest": "sha256:567d73fc3aebdbfaf617cb75fdf03b96986ca5150a1a0aaee487b1f29fc29ff8",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedContactMessageListRoute.tsx"
+    },
+    {
+      "digest": "sha256:61932721b279fffa4f4c7fb6153c1e900d2c116eb706c8c7e65ac826bf0b9705",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedCourseCategoryDetailRoute.tsx"
+    },
+    {
+      "digest": "sha256:e2c5cde789dfdd33fea9347f336b89dceccec6b5dc65a70357ca4291c6009650",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedCourseCategoryListRoute.tsx"
+    },
+    {
+      "digest": "sha256:19485824442e29f7736927cafeff05a05a03cc0abb67faaa6dd3ecdcb5111c65",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedCourseDetailRoute.tsx"
+    },
+    {
+      "digest": "sha256:e629d134e5922f6e8a2b58d8d1a58bec7af280d85af89c6eaf36a2ef0e1f48be",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedCourseListRoute.tsx"
+    },
+    {
+      "digest": "sha256:afca5f837f4f6cecc10e2b5d33b9344dfda2cc66c5c854b4ec8395ed41099342",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedLessonDetailRoute.tsx"
+    },
+    {
+      "digest": "sha256:242a3769b2622c0789c829fe9ac739b89c37cd2eb7dbac090755d3485eacfee3",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedLessonListRoute.tsx"
+    },
+    {
+      "digest": "sha256:8575afcaf6d2e5c5aca5bfc15b9d024c45b8fc845559ea92e3eed432b36343c1",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedSurveyQuestionDetailRoute.tsx"
+    },
+    {
+      "digest": "sha256:1ee783ba7e71ad73e5d1865e04f1c1a98c7b3c328d226f4db9f199bc75e2d099",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedSurveyQuestionListRoute.tsx"
+    },
+    {
+      "digest": "sha256:e4e5c5cd2ede830b394b3d27dd3991ad46b789f410f88c3fc888cb7d5a719880",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedSurveyResponseDetailRoute.tsx"
+    },
+    {
+      "digest": "sha256:c9da007f51c9730da7cffb28c4cc440f69ec258ce1c1041edbc769bcc4ead587",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Managed/AdoptedSurveyResponseListRoute.tsx"
+    },
+    {
+      "digest": "sha256:bedb1455482b561433e24649457738196f2a47d47863a2e188cc4437c850d5de",
+      "ownership": "scaffold",
+      "path": "src/pages/site-admin/Member/AccountRoute.tsx"
+    },
+    {
+      "digest": "sha256:58a47bdbdaac47dbfce884abd39d0cdba86f3d0037a17887f2c7c11c12a6dee9",
+      "ownership": "file",
+      "path": "src/pages/site-admin/RouteError.tsx"
+    },
+    {
+      "digest": "sha256:b2056b30a1ad487710850e91357721069acc0f3c467b656f0e55e35fa726eb5b",
+      "ownership": "file",
+      "path": "src/pages/site-admin/RouteLoading.tsx"
+    },
+    {
+      "digest": "sha256:92be6ded56479132203c9ec2a08eb1f978d3f7be433fb37121a145a1d8031b41",
+      "ownership": "regions",
+      "path": "src/routes.tsx"
+    },
+    {
+      "digest": "sha256:e5bfcc6e495e128524584298ace937364f0e91c3b6a7b36fd601fbc54a257b6a",
+      "ownership": "file",
+      "path": "src/site-admin/SiteAdminProvider.tsx"
+    },
+    {
+      "digest": "sha256:b60851235a8611080080550b81dfe2db8e52282e176743c8a5c5810621a65159",
+      "ownership": "file",
+      "path": "src/site-admin/adopted-entities.generated.ts"
+    },
+    {
+      "digest": "sha256:c743cd79e447b2504b4a43319816d2dc9af933ff93e2463090dbe118c79892e2",
+      "ownership": "file",
+      "path": "src/site-admin/config.ts"
+    },
+    {
+      "digest": "sha256:7e30af278c9fc8664bce7b1bdd7c92ce7ef03dcc1a7f5dc42925e64def61afee",
+      "ownership": "file",
+      "path": "src/site-admin/entry-policy.ts"
+    },
+    {
+      "digest": "sha256:25a38a991c8e3dcd1fb444bb209a889509f987e008b226f9989e37e2eadc9c53",
+      "ownership": "file",
+      "path": "src/site-admin/presentation-contract.json"
+    },
+    {
+      "digest": "sha256:1b2d4a3289772d32d08f1470f1620b4da0d51c4b350d8e4b131f8c8e3e28e559",
+      "ownership": "file",
+      "path": "src/site-admin/presentation.generated.ts"
+    },
+    {
+      "digest": "sha256:d6a173362cace6ecacfc5326a19d7aa8ce8e086d965b8a29445c6bd2644cb331",
+      "ownership": "file",
+      "path": "src/site-admin/presentation.ts"
+    }
+  ],
+  "compositionDigest": "sha256:97d97013f1748a4ce271e38ba7382fd49079bebf5394ce80bf7dbeef020f80ed",
+  "generationEpoch": "site-admin-host-compiler-1",
+  "generationRecipeVersion": 3,
+  "version": 3
+}

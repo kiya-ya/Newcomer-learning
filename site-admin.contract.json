@@ -1,0 +1,209 @@
+{
+  "version": 2,
+  "enabled": true,
+  "route": "/admin",
+  "required_edition": "ultra",
+  "entitlement_status": "user_confirmed",
+  "delivery_target": {
+    "mode": "dynamic_now"
+  },
+  "profile": "base",
+  "modules": {
+    "forms": false,
+    "seo": false,
+    "assets": false,
+    "lead": false,
+    "case": false,
+    "team": false,
+    "faq": false,
+    "service": false,
+    "testimonial": false,
+    "simple_booking": false
+  },
+  "managed_entities": [
+    "course_category",
+    "course",
+    "lesson",
+    "survey_question",
+    "survey_response",
+    "contact_message"
+  ],
+  "access_mode": "rbac",
+  "rbac_scope": "single_root",
+  "public_runtime": {
+    "forms": "direct_supabase",
+    "seo": "static_files"
+  },
+  "rbac_contract": {
+    "version": 1,
+    "delivery_target": {
+      "mode": "dynamic_now"
+    },
+    "roles": {
+      "system_role": {
+        "key": "super_admin",
+        "label": "超级管理员",
+        "is_system": true,
+        "is_default": false
+      },
+      "business_roles": [
+        {
+          "key": "member",
+          "label": "普通用户",
+          "is_system": false,
+          "is_default": true
+        }
+      ]
+    },
+    "business_entities": [
+      "course_category",
+      "course",
+      "lesson",
+      "survey_question",
+      "survey_response",
+      "contact_message"
+    ],
+    "resources": [
+      "course_category",
+      "course",
+      "lesson",
+      "survey_question",
+      "survey_response",
+      "contact_message"
+    ],
+    "permission_matrix": [
+      {
+        "role": "super_admin",
+        "resource": "course_category",
+        "actions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "visibility": "all"
+      },
+      {
+        "role": "super_admin",
+        "resource": "course",
+        "actions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "visibility": "all"
+      },
+      {
+        "role": "super_admin",
+        "resource": "lesson",
+        "actions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "visibility": "all"
+      },
+      {
+        "role": "super_admin",
+        "resource": "survey_question",
+        "actions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "visibility": "all"
+      },
+      {
+        "role": "super_admin",
+        "resource": "survey_response",
+        "actions": [
+          "read",
+          "update"
+        ],
+        "visibility": "all"
+      },
+      {
+        "role": "super_admin",
+        "resource": "contact_message",
+        "actions": [
+          "read",
+          "update"
+        ],
+        "visibility": "all"
+      }
+    ],
+    "data_scope": {
+      "mode": "single_root",
+      "explicit_organizations": []
+    },
+    "target_platform": {
+      "type": "web"
+    },
+    "administration_surface": {
+      "type": "same_app"
+    }
+  },
+  "bespoke_contract": null,
+  "data_adoption": {
+    "version": 1,
+    "entities": [
+      {
+        "id": "course_category",
+        "source_table": "course_categories",
+        "label": "课程分类",
+        "required_actions": [
+          "read",
+          "create",
+          "update"
+        ]
+      },
+      {
+        "id": "course",
+        "source_table": "courses",
+        "label": "课程",
+        "required_actions": [
+          "read",
+          "create",
+          "update"
+        ]
+      },
+      {
+        "id": "lesson",
+        "source_table": "lessons",
+        "label": "课时",
+        "required_actions": [
+          "read",
+          "create",
+          "update"
+        ]
+      },
+      {
+        "id": "survey_question",
+        "source_table": "survey_questions",
+        "label": "入职申请题库",
+        "required_actions": [
+          "read",
+          "create",
+          "update"
+        ]
+      },
+      {
+        "id": "survey_response",
+        "source_table": "survey_responses",
+        "label": "入职申请记录",
+        "required_actions": [
+          "read",
+          "update"
+        ]
+      },
+      {
+        "id": "contact_message",
+        "source_table": "contact_messages",
+        "label": "联系留言",
+        "required_actions": [
+          "read",
+          "update"
+        ]
+      }
+    ]
+  }
+}

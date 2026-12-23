@@ -1,0 +1,15 @@
+{
+  "browserValidator": [
+    "adopted-browser-evidence-v1"
+  ],
+  "completion": [
+    "delivery-session-v3"
+  ],
+  "componentRuntime": [
+    "adopted-entity-runtime-v1"
+  ],
+  "materializer": [
+    "resource-coverage-v1",
+    "source-adoption-v1"
+  ]
+}

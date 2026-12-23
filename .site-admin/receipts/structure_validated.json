@@ -1,0 +1,12 @@
+{
+  "artifacts": {
+    "compositionDigest": "sha256:97d97013f1748a4ce271e38ba7382fd49079bebf5394ce80bf7dbeef020f80ed",
+    "designDigest": "sha256:3a6b432d691a278dfee4d077d479b5e76202047b0c4976a4b3dc4f5ce4b65957",
+    "packageDigest": "sha256:56b9734a7beddcd8271a35f99c24dff67907eabe222ee50ce66863b6a0fbe513",
+    "sourceDigest": "sha256:02fcccf7384aa828395c99939a254ddc959346aaa84be47731cca009308aff68"
+  },
+  "bindingDigest": "sha256:4e5e30de93cdec6c072c41a6f42c5fb1243e86578f00748e7bb13df0cf56162a",
+  "stage": "STRUCTURE_VALIDATED",
+  "status": "STRUCTURE_VALIDATED",
+  "version": 1
+}

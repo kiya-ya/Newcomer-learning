@@ -1,0 +1,7 @@
+{
+  "adminEntry": "direct-only",
+  "authenticatedAdminEntry": "none",
+  "hostMode": "website-with-admin",
+  "memberEntry": "none",
+  "version": 1
+}

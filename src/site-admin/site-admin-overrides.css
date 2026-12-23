@@ -1,0 +1,3 @@
+/* Host-owned Site Admin overrides.
+   Keep selectors scoped by .wxz-host-site-admin and stable data-wxz-sa-* markers.
+   Do not target package-private .wxz-sa-* classes or DOM nesting. */

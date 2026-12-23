@@ -1,0 +1,144 @@
+{
+  "kind": "source-adoption-readback-v1",
+  "planId": "5687df81-a0d1-4495-837c-02f6b0b9fc5f",
+  "rbacReadback": {
+    "resources": {
+      "contact_message": [
+        "read",
+        "update"
+      ],
+      "course": [
+        "create",
+        "read",
+        "update"
+      ],
+      "course_category": [
+        "create",
+        "read",
+        "update"
+      ],
+      "lesson": [
+        "create",
+        "read",
+        "update"
+      ],
+      "site_admin": [
+        "access"
+      ],
+      "survey_question": [
+        "create",
+        "read",
+        "update"
+      ],
+      "survey_response": [
+        "read",
+        "update"
+      ]
+    }
+  },
+  "schemaReadback": {
+    "tables": {
+      "contact_messages": {
+        "columns": [
+          "id",
+          "name",
+          "contact",
+          "topic",
+          "message",
+          "status",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "primaryKey": "id"
+      },
+      "course_categories": {
+        "columns": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "sort_order",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "primaryKey": "id"
+      },
+      "courses": {
+        "columns": [
+          "id",
+          "title",
+          "slug",
+          "category_id",
+          "summary",
+          "description",
+          "key_points",
+          "suitable_for",
+          "cover_url",
+          "video_url",
+          "duration",
+          "instructor",
+          "sort_order",
+          "is_published",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "primaryKey": "id"
+      },
+      "lessons": {
+        "columns": [
+          "id",
+          "course_id",
+          "title",
+          "duration",
+          "video_url",
+          "sort_order",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "primaryKey": "id"
+      },
+      "survey_questions": {
+        "columns": [
+          "id",
+          "question_text",
+          "question_type",
+          "options",
+          "help_text",
+          "sort_order",
+          "is_active",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "primaryKey": "id"
+      },
+      "survey_responses": {
+        "columns": [
+          "id",
+          "name",
+          "phone",
+          "wechat",
+          "city",
+          "game_experience",
+          "interest_areas",
+          "availability",
+          "willingness",
+          "message",
+          "consent",
+          "source",
+          "status",
+          "is_deleted",
+          "created_at",
+          "updated_at",
+          "answers"
+        ],
+        "primaryKey": "id"
+      }
+    }
+  },
+  "snapshotSha256": "sha256:38a2434176c865c8df162fec5e6ff06103721490a49685ea7b67cdfcd429e79a"
+}

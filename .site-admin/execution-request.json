@@ -1,0 +1,75 @@
+{
+  "dataAdoption": {
+    "entities": [
+      {
+        "id": "course_category",
+        "label": "课程分类",
+        "required_actions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "source_table": "course_categories"
+      },
+      {
+        "id": "course",
+        "label": "课程",
+        "required_actions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "source_table": "courses"
+      },
+      {
+        "id": "lesson",
+        "label": "课时",
+        "required_actions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "source_table": "lessons"
+      },
+      {
+        "id": "survey_question",
+        "label": "入职申请题库",
+        "required_actions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "source_table": "survey_questions"
+      },
+      {
+        "id": "survey_response",
+        "label": "入职申请记录",
+        "required_actions": [
+          "read",
+          "update"
+        ],
+        "source_table": "survey_responses"
+      },
+      {
+        "id": "contact_message",
+        "label": "联系留言",
+        "required_actions": [
+          "read",
+          "update"
+        ],
+        "source_table": "contact_messages"
+      }
+    ],
+    "version": 1
+  },
+  "managedEntities": [
+    "course_category",
+    "course",
+    "lesson",
+    "survey_question",
+    "survey_response",
+    "contact_message"
+  ],
+  "siteAdminExecutionProtocol": 3,
+  "sourceRevision": "sha256:b487b6c776b937cd6cd7f517a237b9cfced083496e302a000e55c82ec0b173df"
+}

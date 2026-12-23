@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.2",
+  "registry_version": "2026-09-font-approved-v3",
+  "language": "zh-Hans",
+  "heading_script": "zh-Hans",
+  "selection": "selected",
+  "reason": "根据字形、实际标题、角色排版和有效气质词选择字体。",
+  "heading": {
+    "kind": "custom",
+    "registry_id": "lxgw-neo-xi-hei-regular",
+    "display_name": "霞鹜新晰黑",
+    "family": "LXGW Neo XiHei",
+    "asset": {
+      "weight": 400,
+      "style": "normal",
+      "format": "truetype",
+      "url": "https://resource-assets.wanwang.xin/design-fonts/lxgw-neo-xi-hei-regular/LXGWNeoXiHei.ttf",
+      "sha256": "893cfbec604768f03785ab4f369508de68c274273359a5cadee17e2852975d5c",
+      "bytes": 7471558
+    },
+    "default_weight": 400,
+    "application": {
+      "class_name": "wxz-font-heading",
+      "role_attribute": "data-font-role"
+    },
+    "languages": [
+      "zh-Hans",
+      "latin"
+    ],
+    "fallback": [
+      "PingFang SC",
+      "Microsoft YaHei",
+      "system-ui",
+      "sans-serif"
+    ],
+    "usage": [
+      "hero-h1",
+      "page-h1",
+      "section-h2",
+      "brand-short-title"
+    ]
+  },
+  "body": {
+    "kind": "system",
+    "registry_id": "system",
+    "family": "system-ui",
+    "asset": null,
+    "languages": [
+      "zh-Hans"
+    ],
+    "fallback": [
+      "PingFang SC",
+      "Microsoft YaHei",
+      "system-ui",
+      "sans-serif"
+    ],
+    "usage": [
+      "body",
+      "navigation",
+      "button",
+      "form",
+      "table",
+      "caption"
+    ]
+  },
+  "typography": {
+    "category": "any",
+    "width": "normal",
+    "weight": "auto",
+    "allowed_features": [],
+    "roles": {
+      "hero-h1": {
+        "text": "先了解点点开黑，再决定一起开黑",
+        "segments": [
+          "先了解点点开黑，",
+          "再决定一起开黑"
+        ],
+        "desktop_px": 70,
+        "mobile_px": 32,
+        "line_height": 1.16,
+        "letter_spacing_em": 0.005,
+        "max_width": {
+          "value": 10,
+          "unit": "ic"
+        },
+        "max_lines": 2,
+        "min_last_line_ratio": 0.45
+      },
+      "page-h1": {
+        "text": "公司政策与新人须知",
+        "desktop_px": 52,
+        "mobile_px": 30,
+        "line_height": 1.18,
+        "letter_spacing_em": -0.01,
+        "max_width": {
+          "value": 14,
+          "unit": "ic"
+        },
+        "max_lines": 2,
+        "min_last_line_ratio": 0.5
+      },
+      "section-h2": {
+        "text": "三步完成入门了解",
+        "desktop_px": 40,
+        "mobile_px": 26,
+        "line_height": 1.28,
+        "letter_spacing_em": -0.005,
+        "max_width": {
+          "value": 12,
+          "unit": "ic"
+        },
+        "max_lines": 2,
+        "min_last_line_ratio": 0.5
+      },
+      "brand-short-title": {
+        "text": "点点开黑",
+        "desktop_px": 20,
+        "mobile_px": 18,
+        "line_height": 1.4,
+        "letter_spacing_em": 0.02,
+        "max_width": {
+          "value": 4,
+          "unit": "ic"
+        },
+        "max_lines": 1,
+        "min_last_line_ratio": 1
+      }
+    },
+    "body": {
+      "size_px": 16,
+      "line_height": 1.8,
+      "letter_spacing_em": 0,
+      "max_width_ch": 62
+    }
+  },
+  "decision": {
+    "policy_version": "2026-10-typography-v3",
+    "method": "semantic",
+    "input": {
+      "mood": "nocturnal arena, restrained, precise, competitive, calm confidence, editorial",
+      "site_type": "conversion",
+      "content_type": "marketing",
+      "content_density": "medium",
+      "expression": "balanced",
+      "font_request": ""
+    },
+    "matched_mood_tokens": [
+      "quiet"
+    ],
+    "features": [],
+    "rejected": {
+      "source-han-mono-sc-regular": [
+        "shape intent",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape"
+      ],
+      "chill-bitmap-7px-regular": [
+        "shape intent",
+        "role / size / spacing / length / glyph coverage",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "chill-inorganic-compact-regular": [
+        "width",
+        "shape intent",
+        "role / size / spacing / length / glyph coverage",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "xiaolai-regular": [
+        "shape intent",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "ma-shan-zheng-regular": [
+        "shape intent",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "chill-organic-regular": [
+        "shape intent",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "lxgw-marker-gothic-regular": [
+        "shape intent",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "liu-jian-mao-cao-regular": [
+        "shape intent",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "smiley-sans-oblique": [
+        "width",
+        "shape intent",
+        "shape_intent needs source, reference and reason",
+        "balanced expression"
+      ],
+      "ark-pixel-font-12px-ja-regular": [
+        "shape intent",
+        "role / size / spacing / length / glyph coverage",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "slide-xiaxing-regular": [
+        "shape intent",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "slide-chunfeng-regular": [
+        "shape intent",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "zhi-mang-xing-regular": [
+        "shape intent",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "rrpl-regular": [
+        "shape intent",
+        "role / size / spacing / length / glyph coverage",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ],
+      "boutique-bitmap-7x7-scan-line": [
+        "shape intent",
+        "role / size / spacing / length / glyph coverage",
+        "shape_intent needs source, reference and reason",
+        "generic mood words cannot justify a strong font shape",
+        "balanced expression"
+      ]
+    },
+    "shape_evidence": null,
+    "history": [
+      {
+        "input": {
+          "mood": "nocturnal arena, restrained, precise, competitive, calm confidence, editorial",
+          "site_type": "conversion",
+          "content_type": "marketing",
+          "content_density": "medium",
+          "expression": "balanced",
+          "font_request": ""
+        },
+        "query_mood": "nocturnal arena, restrained, precise, competitive, calm confidence, editorial",
+        "source_sha256": "f1720a224e8cac7e7d9dd5e64cd4f16d52689d3d319f6fe2f4ec42f25fdc9097",
+        "typography_sha256": "529f6d7ebd1cef23ea069b08898d2222a5abddbb0db97d833057b5519e1b8fbb",
+        "revision_reason": "",
+        "selection": "selected",
+        "font_id": "lxgw-neo-xi-hei-regular"
+      },
+      {
+        "input": {
+          "mood": "nocturnal arena, restrained, precise, competitive, calm confidence, editorial",
+          "site_type": "conversion",
+          "content_type": "marketing",
+          "content_density": "medium",
+          "expression": "balanced",
+          "font_request": ""
+        },
+        "query_mood": "nocturnal arena, restrained, precise, competitive, calm confidence, editorial",
+        "source_sha256": "b2c898baf43dceed2e0009bbe3222ab6aca3889dd89acf4d7ab5336d6029918d",
+        "typography_sha256": "b0200d9fb2691da301862229b7f576e32b5f9dfc777268f0219ca023bbbde1e2",
+        "revision_reason": "PRD 更新为点点开黑新用户学习中心，品牌主色与标题文案调整，按实际页面同步排版计划",
+        "selection": "selected",
+        "font_id": "lxgw-neo-xi-hei-regular"
+      }
+    ]
+  }
+}

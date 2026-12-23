@@ -1,0 +1,1807 @@
+{
+  "contract": {
+    "allowedEdits": [
+      "src/pages/**/*.tsx",
+      "src/components/**/*.tsx",
+      "src/layout.tsx",
+      "src/site-admin/presentation.overrides.ts",
+      "src/site-admin/resource-presentation.ts",
+      "src/site-admin/site-admin-overrides.css",
+      "src/routes.tsx#outside-site-admin-managed-regions",
+      "src/index.css",
+      "design.md",
+      "src/**/*.ts",
+      "src/**/*.tsx",
+      "supabase/migrations/**/*.sql",
+      "prd.md"
+    ],
+    "contractDigest": "sha256:3dd6070063e8b3fc64f6552f420981904f5795300636cc9b0a9a955d8a116f6c",
+    "executionPolicy": {
+      "allowedReadSources": [
+        "site-admin.integration-plan.json.authoring",
+        "site-admin.host-tasks.json.contract.tasks",
+        "skill-public-references",
+        "host-owned-source-files-listed-by-pending-tasks",
+        "host-owned-source-files",
+        "public-package-declarations"
+      ],
+      "backendMutation": "database-tools",
+      "corsWorkaround": "forbidden",
+      "existingPublicContent": {
+        "blocksIndependentAdmin": false,
+        "instructions": "已有展示字段不是标准后台字段的子集。保留原组件、DTO、指标、行业、标签和多图；只在数据适配层替换已接通字段。标准模型没有的字段保留为按稳定记录ID关联的原展示元数据，不能删除、塞入正文或改为标准模板。只遍历数据库公开记录，不追加本地记录、不覆盖后台值、不按标题/数组下标匹配；新记录不套用旧指标。无法建立可靠身份映射时保留原展示并说明尚未接通，独立后台照常交付。不回退静态样例禁止的是查询失败/空集合后复活旧记录，不禁止保留未接管字段。交付前逐项比较原字段、图片、顺序和交互，不能用结构校验代替内容保留验收。",
+        "recordMembership": "database-published-records-only",
+        "strategy": "preserve-existing-renderer-and-dto",
+        "unmappedFields": "retain-by-stable-record-id",
+        "whenIdentityCannotBeMapped": "keep-original-display-and-report-unconnected-fields"
+      },
+      "forbiddenActions": [
+        "replace-existing-public-design-to-install-admin",
+        "append-unrequested-duplicate-public-content",
+        "remove-existing-display-fields-to-fit-standard-model",
+        "block-independent-admin-capabilities-on-unsupported-public-binding",
+        "inspect-node-modules-private-implementation",
+        "mount-a-second-auth-or-rbac-provider",
+        "create-a-second-supabase-client",
+        "add-cors-proxy-rewrite-retry-or-fallback",
+        "derive-supabase-base-url-from-window-location"
+      ],
+      "manualDependencyInstall": "forbidden",
+      "packagePrivateReads": "forbidden",
+      "protectedBackendArtifacts": [
+        {
+          "path": ".site-admin/deployment-capabilities.json",
+          "sha256": "sha256:96ead2f166679af542d6e84636d91ccd3e4fb1ebb6925b5e24cfd03fa67a8dae",
+          "size": 254
+        },
+        {
+          "path": ".site-admin/execution-request.json",
+          "sha256": "sha256:5869269eba8509294a84cd89cc9b71d7ec7c639cd6ee281c2c75e21137a26447",
+          "size": 1615
+        },
+        {
+          "path": ".site-admin/resource-discovery-input.json",
+          "sha256": "sha256:fc25710bf67f4a961799902315c744ab41e0570b16e0b3d053382e65e1986248",
+          "size": 193120
+        },
+        {
+          "path": "site-admin.adoption-plan.json",
+          "sha256": "sha256:a164e0aac9d664f8b73df75c9d79b3fd06bf09806fb8397e1ef7102c61da21da",
+          "size": 93627
+        },
+        {
+          "path": "site-admin.database-receipt.json",
+          "sha256": "sha256:c4d65262f69f7a8fba984c04b6fcd78a0389626a4ffc18fd0847e6d3d2ed3876",
+          "size": 231
+        },
+        {
+          "path": "site-admin.managed-eligibility.json",
+          "sha256": "sha256:4edc38d4e693de5dd138f8964cc1eebae145a96f4c6453d496631ac09c901305",
+          "size": 2911
+        },
+        {
+          "path": "site-admin.managed-entity-definitions.json",
+          "sha256": "sha256:3d3b089e6370a847e6788fa9cb8af160b67abbda354162cb657e34e9e7066dd2",
+          "size": 27137
+        },
+        {
+          "path": "supabase/migrations/00001_learning_center_tables.sql",
+          "sha256": "sha256:ebab7f31279574354b1a22624e4fb2d0ebd7fc233ff2d159b58cdcd0b07e9095",
+          "size": 26519
+        },
+        {
+          "path": "supabase/migrations/00002_contact_messages.sql",
+          "sha256": "sha256:eb02eba7b2b2fc4fc1660767cfb7c9e61ae12e31e98fc00a30fa9bf70086d9cd",
+          "size": 4910
+        },
+        {
+          "path": "supabase/migrations/00003_survey_question_bank.sql",
+          "sha256": "sha256:82dc3bd18fb6f244303ae32ecae5b4544e77c5bf817240c4251c2612bf271dbb",
+          "size": 6120
+        },
+        {
+          "path": "supabase/migrations/00004_survey_uid_wechat.sql",
+          "sha256": "sha256:e6f164c98ff24f9480dd81c47fdcbfddbef893e53aeb4e08aadeaf6dea9b78cc",
+          "size": 2586
+        },
+        {
+          "path": "supabase/migrations/00005_course_videos.sql",
+          "sha256": "sha256:1f47c5700eb90c558aa459c1d737253f903e2b2e5b21dd0f7f693ea99ecd0056",
+          "size": 2747
+        },
+        {
+          "path": "supabase/migrations/00006_prune_courses_and_covers.sql",
+          "sha256": "sha256:fe4b42f852b03f09880675ae9f4935b945328ee6e51f7a14f64323cebcdc7573",
+          "size": 1923
+        },
+        {
+          "path": "supabase/migrations/00007_survey_answers_receipt_text.sql",
+          "sha256": "sha256:f19d873f982468e10cf0e3fa144edc09c6de83b67da04e6e69d26c389d2591f3",
+          "size": 2229
+        },
+        {
+          "path": "supabase/migrations/00008_rbac_write_policies.sql",
+          "sha256": "sha256:7601628426c5f9daedfcf731e6765ab6188f839058145b46c0c24c2ad195d8fe",
+          "size": 7538
+        },
+        {
+          "path": "supabase/migrations/rbac_config_base.json",
+          "sha256": "sha256:f2270c34ad97c2bdab3c50d85ab2d90d4eb8f597bc6799ead2723c57238aa9a8",
+          "size": 1990
+        }
+      ],
+      "stage": "incremental-authoring",
+      "supabaseRuntime": {
+        "currentPageOrigin": "forbidden",
+        "dataAccess": "injected-supabase-client",
+        "formSubmission": "challenge-then-submit",
+        "formsBaasBaseUrl": "VITE_SUPABASE_URL",
+        "rbacBaseUrl": "VITE_SUPABASE_URL"
+      }
+    },
+    "finalizer": {
+      "command": "python3 <skill-dir>/scripts/finalize_frontend.py --workspace <workspace> --database-receipt <receipt>",
+      "successStatus": "STRUCTURE_VALIDATED",
+      "terminal": false
+    },
+    "hostIntegrationMode": "extend-existing-design",
+    "integrationPlanDigest": "sha256:806c9076d3ac5d7623b619de9f8d8c97da3d0b967e81feaa054f886f85bf5f65",
+    "lifecycle": "extend-existing-design",
+    "machineOwned": [
+      "site-admin.config.json",
+      "site-admin.integration-plan.json",
+      "site-admin.app-contract.json",
+      "site-admin.managed-artifacts.json",
+      "site-admin.frontend-inputs.json",
+      "site-admin.entry-policy.input.json",
+      "site-admin.presentation.input.json",
+      "site-admin.host-tasks.json",
+      "site-admin.bespoke-contract.json",
+      "site-admin.migration-contract.json",
+      "site-admin.seo-input.json",
+      "src/site-admin/config.ts",
+      "src/site-admin/SiteAdminProvider.tsx",
+      "src/site-admin/presentation.ts",
+      "src/site-admin/presentation.generated.ts",
+      "src/site-admin/presentation-contract.json",
+      "src/site-admin/entry-policy.ts",
+      "src/site-admin/integrations.tsx",
+      "src/pages/AppRoot.tsx",
+      "src/pages/PublicLayoutRoute.tsx",
+      "src/pages/site-admin/RootEntryRoute.tsx",
+      "src/pages/site-admin/HostRouteAdapters/*.tsx",
+      "src/routes.tsx#site-admin-managed-regions",
+      "src/main.tsx#site-admin-managed-regions",
+      "src/lib/supabase.ts#site-admin-managed-regions"
+    ],
+    "tasks": [
+      {
+        "allowedEdits": [
+          "src/pages/**/*.tsx",
+          "src/components/**/*.tsx",
+          "src/layout.tsx",
+          "src/site-admin/presentation.overrides.ts",
+          "src/site-admin/resource-presentation.ts",
+          "src/site-admin/site-admin-overrides.css",
+          "src/routes.tsx#outside-site-admin-managed-regions",
+          "src/index.css",
+          "design.md",
+          "src/**/*.ts",
+          "src/**/*.tsx",
+          "supabase/migrations/**/*.sql",
+          "prd.md"
+        ],
+        "authoring": {
+          "components": {
+            "AccountScreen": {
+              "allowedProps": [
+                "accountNavProps",
+                "actionsProps",
+                "aria-*",
+                "className",
+                "data-*",
+                "detailsProps",
+                "id",
+                "itemProps",
+                "loginPath",
+                "navigation",
+                "navigationDescriptionProps",
+                "navigationItemProps",
+                "navigationProps",
+                "role",
+                "showSessionActions",
+                "style",
+                "tabIndex",
+                "termProps",
+                "title",
+                "valueProps"
+              ],
+              "kind": "route-screen",
+              "propsType": "AccountScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "accountNavProps",
+                    "actionsProps",
+                    "aria-*",
+                    "className",
+                    "data-*",
+                    "detailsProps",
+                    "id",
+                    "itemProps",
+                    "loginPath",
+                    "navigation",
+                    "navigationDescriptionProps",
+                    "navigationItemProps",
+                    "navigationProps",
+                    "role",
+                    "showSessionActions",
+                    "style",
+                    "tabIndex",
+                    "termProps",
+                    "title",
+                    "valueProps"
+                  ],
+                  "props": {},
+                  "requiredHostProps": []
+                }
+              }
+            },
+            "AdminLoginScreen": {
+              "allowedProps": [
+                "adminLabel",
+                "adminLabelProps",
+                "allowPhone",
+                "applicationName",
+                "aria-*",
+                "brand",
+                "brandProps",
+                "className",
+                "data-*",
+                "defaultReturnTo",
+                "descriptionProps",
+                "emailInputProps",
+                "emailTabProps",
+                "errorProps",
+                "formProps",
+                "id",
+                "identifierLabelProps",
+                "identityMarkProps",
+                "identityNameProps",
+                "identityProps",
+                "logo",
+                "methodPanelProps",
+                "otpInputProps",
+                "otpLabelProps",
+                "phoneInputProps",
+                "phoneTabProps",
+                "resendButtonProps",
+                "role",
+                "sendButtonProps",
+                "style",
+                "suspendPublicUltron",
+                "tabIndex",
+                "tabsProps",
+                "title",
+                "verifyButtonProps"
+              ],
+              "kind": "route-screen",
+              "propsType": "AdminLoginScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "adminLabel",
+                    "adminLabelProps",
+                    "allowPhone",
+                    "applicationName",
+                    "aria-*",
+                    "brand",
+                    "brandProps",
+                    "className",
+                    "data-*",
+                    "defaultReturnTo",
+                    "descriptionProps",
+                    "emailInputProps",
+                    "emailTabProps",
+                    "errorProps",
+                    "formProps",
+                    "id",
+                    "identifierLabelProps",
+                    "identityMarkProps",
+                    "identityNameProps",
+                    "identityProps",
+                    "logo",
+                    "methodPanelProps",
+                    "otpInputProps",
+                    "otpLabelProps",
+                    "phoneInputProps",
+                    "phoneTabProps",
+                    "resendButtonProps",
+                    "role",
+                    "sendButtonProps",
+                    "style",
+                    "suspendPublicUltron",
+                    "tabIndex",
+                    "tabsProps",
+                    "title",
+                    "verifyButtonProps"
+                  ],
+                  "props": {},
+                  "requiredHostProps": []
+                }
+              }
+            },
+            "AdminShellScreen": {
+              "allowedProps": [
+                "accountNavProps",
+                "aria-*",
+                "className",
+                "data-*",
+                "defaultNavigationOpen",
+                "guarded",
+                "id",
+                "identity",
+                "navigation",
+                "navigationOpen",
+                "onNavigationOpenChange",
+                "role",
+                "showAccountActions",
+                "showSystemFeatures",
+                "slotProps",
+                "style",
+                "tabIndex",
+                "title",
+                "titleElement"
+              ],
+              "kind": "route-screen",
+              "propsType": "AdminShellScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "accountNavProps",
+                    "aria-*",
+                    "className",
+                    "data-*",
+                    "defaultNavigationOpen",
+                    "guarded",
+                    "id",
+                    "identity",
+                    "navigation",
+                    "navigationOpen",
+                    "onNavigationOpenChange",
+                    "role",
+                    "showAccountActions",
+                    "showSystemFeatures",
+                    "slotProps",
+                    "style",
+                    "tabIndex",
+                    "title",
+                    "titleElement"
+                  ],
+                  "props": {},
+                  "requiredHostProps": []
+                }
+              }
+            },
+            "DashboardScreen": {
+              "allowedProps": [
+                "aria-*",
+                "className",
+                "data-*",
+                "descriptionProps",
+                "id",
+                "items",
+                "renderItem",
+                "role",
+                "slotProps",
+                "style",
+                "tabIndex",
+                "title"
+              ],
+              "kind": "route-screen",
+              "propsType": "DashboardScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "aria-*",
+                    "className",
+                    "data-*",
+                    "descriptionProps",
+                    "id",
+                    "items",
+                    "renderItem",
+                    "role",
+                    "slotProps",
+                    "style",
+                    "tabIndex",
+                    "title"
+                  ],
+                  "props": {},
+                  "requiredHostProps": []
+                }
+              }
+            },
+            "ForbiddenScreen": {
+              "allowedProps": [
+                "actionsProps",
+                "aria-*",
+                "authNavProps",
+                "className",
+                "data-*",
+                "id",
+                "loginPath",
+                "role",
+                "showSessionActions",
+                "style",
+                "tabIndex",
+                "title"
+              ],
+              "kind": "route-screen",
+              "propsType": "ForbiddenScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "actionsProps",
+                    "aria-*",
+                    "authNavProps",
+                    "className",
+                    "data-*",
+                    "id",
+                    "loginPath",
+                    "role",
+                    "showSessionActions",
+                    "style",
+                    "tabIndex",
+                    "title"
+                  ],
+                  "props": {},
+                  "requiredHostProps": []
+                }
+              }
+            },
+            "LoginScreen": {
+              "allowedProps": [
+                "adminLabel",
+                "adminLabelProps",
+                "allowPhone",
+                "applicationName",
+                "aria-*",
+                "brand",
+                "brandProps",
+                "className",
+                "data-*",
+                "defaultReturnTo",
+                "descriptionProps",
+                "emailInputProps",
+                "emailTabProps",
+                "errorProps",
+                "formProps",
+                "id",
+                "identifierLabelProps",
+                "identityMarkProps",
+                "identityNameProps",
+                "identityProps",
+                "logo",
+                "methodPanelProps",
+                "otpInputProps",
+                "otpLabelProps",
+                "phoneInputProps",
+                "phoneTabProps",
+                "resendButtonProps",
+                "role",
+                "sendButtonProps",
+                "style",
+                "tabIndex",
+                "tabsProps",
+                "title",
+                "verifyButtonProps"
+              ],
+              "kind": "route-screen",
+              "propsType": "LoginScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "adminLabel",
+                    "adminLabelProps",
+                    "allowPhone",
+                    "applicationName",
+                    "aria-*",
+                    "brand",
+                    "brandProps",
+                    "className",
+                    "data-*",
+                    "defaultReturnTo",
+                    "descriptionProps",
+                    "emailInputProps",
+                    "emailTabProps",
+                    "errorProps",
+                    "formProps",
+                    "id",
+                    "identifierLabelProps",
+                    "identityMarkProps",
+                    "identityNameProps",
+                    "identityProps",
+                    "logo",
+                    "methodPanelProps",
+                    "otpInputProps",
+                    "otpLabelProps",
+                    "phoneInputProps",
+                    "phoneTabProps",
+                    "resendButtonProps",
+                    "role",
+                    "sendButtonProps",
+                    "style",
+                    "tabIndex",
+                    "tabsProps",
+                    "title",
+                    "verifyButtonProps"
+                  ],
+                  "props": {},
+                  "requiredHostProps": []
+                }
+              }
+            },
+            "PublicPageFrame": {
+              "allowedProps": [
+                "as",
+                "title",
+                "eyebrow",
+                "description",
+                "children",
+                "slotProps",
+                "className",
+                "style",
+                "data-*",
+                "aria-*"
+              ],
+              "kind": "page-frame",
+              "propsType": "PublicPageFrameProps",
+              "recipes": {
+                "page": {
+                  "constraints": [
+                    "owns-main-landmark",
+                    "owns-single-h1"
+                  ],
+                  "overridableProps": [
+                    "title",
+                    "eyebrow",
+                    "description",
+                    "children",
+                    "slotProps",
+                    "className",
+                    "style",
+                    "data-*",
+                    "aria-*"
+                  ],
+                  "props": {
+                    "as": "main"
+                  },
+                  "requiredHostProps": [
+                    "title",
+                    "children"
+                  ]
+                },
+                "section": {
+                  "constraints": [
+                    "host-page-owns-main-landmark"
+                  ],
+                  "overridableProps": [
+                    "title",
+                    "eyebrow",
+                    "description",
+                    "children",
+                    "slotProps",
+                    "className",
+                    "style",
+                    "data-*",
+                    "aria-*"
+                  ],
+                  "props": {
+                    "as": "section"
+                  },
+                  "requiredHostProps": [
+                    "title",
+                    "children"
+                  ]
+                }
+              }
+            },
+            "RbacAdminShellScreen": {
+              "allowedProps": [
+                "aria-*",
+                "className",
+                "data-*",
+                "id",
+                "layoutProps",
+                "mode",
+                "role",
+                "style",
+                "tabIndex",
+                "title"
+              ],
+              "kind": "route-screen",
+              "propsType": "RbacAdminShellScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "aria-*",
+                    "className",
+                    "data-*",
+                    "id",
+                    "layoutProps",
+                    "mode",
+                    "role",
+                    "style",
+                    "tabIndex",
+                    "title"
+                  ],
+                  "props": {},
+                  "requiredHostProps": []
+                }
+              }
+            },
+            "RbacMembersScreen": {
+              "allowedProps": [
+                "aria-*",
+                "className",
+                "data-*",
+                "id",
+                "pageProps",
+                "pageSlotProps",
+                "role",
+                "stateProps",
+                "style",
+                "tabIndex",
+                "title"
+              ],
+              "kind": "route-screen",
+              "propsType": "RbacMembersScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "aria-*",
+                    "className",
+                    "data-*",
+                    "id",
+                    "pageProps",
+                    "pageSlotProps",
+                    "role",
+                    "stateProps",
+                    "style",
+                    "tabIndex",
+                    "title"
+                  ],
+                  "props": {},
+                  "requiredHostProps": []
+                }
+              }
+            },
+            "RbacPermissionsScreen": {
+              "allowedProps": [
+                "aria-*",
+                "className",
+                "data-*",
+                "id",
+                "pageProps",
+                "pageSlotProps",
+                "protectFixedPermissions",
+                "role",
+                "stateProps",
+                "style",
+                "tabIndex",
+                "title"
+              ],
+              "kind": "route-screen",
+              "propsType": "RbacPermissionsScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "aria-*",
+                    "className",
+                    "data-*",
+                    "id",
+                    "pageProps",
+                    "pageSlotProps",
+                    "protectFixedPermissions",
+                    "role",
+                    "stateProps",
+                    "style",
+                    "tabIndex",
+                    "title"
+                  ],
+                  "props": {},
+                  "requiredHostProps": []
+                }
+              }
+            },
+            "RbacRolesScreen": {
+              "allowedProps": [
+                "aria-*",
+                "className",
+                "data-*",
+                "density",
+                "id",
+                "pageProps",
+                "pageSlotProps",
+                "role",
+                "stateProps",
+                "style",
+                "tabIndex",
+                "title"
+              ],
+              "kind": "route-screen",
+              "propsType": "RbacRolesScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "aria-*",
+                    "className",
+                    "data-*",
+                    "density",
+                    "id",
+                    "pageProps",
+                    "pageSlotProps",
+                    "role",
+                    "stateProps",
+                    "style",
+                    "tabIndex",
+                    "title"
+                  ],
+                  "props": {},
+                  "requiredHostProps": []
+                }
+              }
+            },
+            "WebsiteAssistantScreen": {
+              "allowedProps": [
+                "aria-*",
+                "className",
+                "data-*",
+                "id",
+                "loadEmbedUrl",
+                "role",
+                "slotProps",
+                "stateProps",
+                "style",
+                "tab",
+                "tabIndex",
+                "title"
+              ],
+              "kind": "route-screen",
+              "propsType": "WebsiteAssistantScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "aria-*",
+                    "className",
+                    "data-*",
+                    "id",
+                    "role",
+                    "slotProps",
+                    "stateProps",
+                    "style",
+                    "tabIndex",
+                    "title"
+                  ],
+                  "props": {},
+                  "requiredHostProps": [
+                    "loadEmbedUrl",
+                    "tab"
+                  ]
+                }
+              }
+            },
+            "WorkflowDetailScreen": {
+              "allowedProps": [
+                "aria-*",
+                "className",
+                "controller",
+                "data-*",
+                "dataSource",
+                "definition",
+                "id",
+                "recordId",
+                "renderDetails",
+                "renderHead",
+                "role",
+                "slotProps",
+                "style",
+                "tabIndex",
+                "title"
+              ],
+              "kind": "route-screen",
+              "propsType": "WorkflowDetailScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "aria-*",
+                    "className",
+                    "controller",
+                    "data-*",
+                    "dataSource",
+                    "id",
+                    "recordId",
+                    "renderDetails",
+                    "renderHead",
+                    "role",
+                    "slotProps",
+                    "style",
+                    "tabIndex",
+                    "title"
+                  ],
+                  "props": {},
+                  "requiredHostProps": [
+                    "definition"
+                  ]
+                }
+              }
+            },
+            "WorkflowListScreen": {
+              "allowedProps": [
+                "actionError",
+                "aria-*",
+                "className",
+                "controller",
+                "data-*",
+                "dataSource",
+                "definition",
+                "id",
+                "pageSize",
+                "renderItem",
+                "role",
+                "slotProps",
+                "style",
+                "tabIndex",
+                "title"
+              ],
+              "kind": "route-screen",
+              "propsType": "WorkflowListScreenProps",
+              "recipes": {
+                "host-wrapper": {
+                  "constraints": [
+                    "preserve-generated-route-guard-page-meta-and-marker",
+                    "use-public-props-slots-messages-and-data-sources-only",
+                    "do-not-copy-component-runtime-or-data-access"
+                  ],
+                  "overridableProps": [
+                    "actionError",
+                    "aria-*",
+                    "className",
+                    "controller",
+                    "data-*",
+                    "dataSource",
+                    "id",
+                    "pageSize",
+                    "renderItem",
+                    "role",
+                    "slotProps",
+                    "style",
+                    "tabIndex",
+                    "title"
+                  ],
+                  "props": {},
+                  "requiredHostProps": [
+                    "definition"
+                  ]
+                }
+              }
+            }
+          },
+          "presentationOverrides": {
+            "constraints": [
+              "edit-host-owned-presentation-overrides-only",
+              "never-edit-presentation-generated-or-presentation-composer"
+            ],
+            "example": {
+              "identity": {
+                "adminLabel": "管理后台",
+                "applicationName": "应用名称",
+                "logoText": "应用"
+              },
+              "recipes": {
+                "density": "comfortable"
+              }
+            },
+            "exportName": "siteAdminPresentationOverrides",
+            "typeName": "SiteAdminPresentationOverrides"
+          }
+        },
+        "files": [
+          "src/pages/site-admin/Admin/AdminLayoutRoute.tsx",
+          "src/pages/site-admin/Admin/DashboardRoute.tsx",
+          "src/pages/site-admin/Admin/ForbiddenRoute.tsx",
+          "src/pages/site-admin/Admin/LoginRoute.tsx",
+          "src/pages/site-admin/Admin/RbacLayoutRoute.tsx",
+          "src/pages/site-admin/Admin/RbacMembersRoute.tsx",
+          "src/pages/site-admin/Admin/RbacPermissionsRoute.tsx",
+          "src/pages/site-admin/Admin/RbacRolesRoute.tsx",
+          "src/pages/site-admin/Admin/WebsiteAssistantRoute.tsx",
+          "src/pages/site-admin/Auth/LoginRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedContactMessageDetailRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedContactMessageListRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedCourseCategoryDetailRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedCourseCategoryListRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedCourseDetailRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedCourseListRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedLessonDetailRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedLessonListRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedSurveyQuestionDetailRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedSurveyQuestionListRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedSurveyResponseDetailRoute.tsx",
+          "src/pages/site-admin/Managed/AdoptedSurveyResponseListRoute.tsx",
+          "src/pages/site-admin/Member/AccountRoute.tsx"
+        ],
+        "id": "route-wrappers",
+        "kind": "host-scaffold",
+        "recipeId": "contract-check",
+        "requirements": [
+          "all-wrapper-contracts-present"
+        ],
+        "routes": [
+          {
+            "guardMode": "session-wrapper",
+            "path": "src/pages/site-admin/Admin/AdminLayoutRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.layout",
+            "screenExport": "AdminShellScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Admin/DashboardRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.dashboard",
+            "screenExport": "DashboardScreen"
+          },
+          {
+            "guardMode": "none",
+            "path": "src/pages/site-admin/Admin/ForbiddenRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.forbidden",
+            "screenExport": "ForbiddenScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Admin/RbacLayoutRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.rbac.layout",
+            "screenExport": "RbacAdminShellScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Admin/RbacRolesRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.rbac.roles",
+            "screenExport": "RbacRolesScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Admin/RbacPermissionsRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.rbac.permissions",
+            "screenExport": "RbacPermissionsScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Admin/RbacMembersRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.rbac.members",
+            "screenExport": "RbacMembersScreen"
+          },
+          {
+            "guardMode": "none",
+            "path": "src/pages/site-admin/Auth/LoginRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "auth.login",
+            "screenExport": "LoginScreen"
+          },
+          {
+            "guardMode": "none",
+            "path": "src/pages/site-admin/Admin/LoginRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.login",
+            "screenExport": "AdminLoginScreen"
+          },
+          {
+            "guardMode": "none",
+            "path": "src/pages/site-admin/Member/AccountRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces",
+              "do-not-load-member-profile"
+            ],
+            "routeId": "member.account",
+            "screenExport": "AccountScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Admin/WebsiteAssistantRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.website_assistant",
+            "screenExport": "WebsiteAssistantScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedCourseCategoryListRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.course_category.list",
+            "screenExport": "WorkflowListScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedCourseCategoryDetailRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.course_category.detail",
+            "screenExport": "WorkflowDetailScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedCourseListRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.course.list",
+            "screenExport": "WorkflowListScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedCourseDetailRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.course.detail",
+            "screenExport": "WorkflowDetailScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedLessonListRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.lesson.list",
+            "screenExport": "WorkflowListScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedLessonDetailRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.lesson.detail",
+            "screenExport": "WorkflowDetailScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedSurveyQuestionListRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.survey_question.list",
+            "screenExport": "WorkflowListScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedSurveyQuestionDetailRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.survey_question.detail",
+            "screenExport": "WorkflowDetailScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedSurveyResponseListRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.survey_response.list",
+            "screenExport": "WorkflowListScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedSurveyResponseDetailRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.survey_response.detail",
+            "screenExport": "WorkflowDetailScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedContactMessageListRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.contact_message.list",
+            "screenExport": "WorkflowListScreen"
+          },
+          {
+            "guardMode": "wrapper",
+            "path": "src/pages/site-admin/Managed/AdoptedContactMessageDetailRoute.tsx",
+            "requirements": [
+              "keep-page-meta",
+              "keep-route-marker",
+              "preserve-resource-behavior",
+              "keep-compiler-selected-guard",
+              "compose-with-public-interfaces"
+            ],
+            "routeId": "admin.managed.contact_message.detail",
+            "screenExport": "WorkflowDetailScreen"
+          }
+        ]
+      },
+      {
+        "allowedEdits": [
+          "src/pages/**/*.tsx",
+          "src/components/**/*.tsx",
+          "src/layout.tsx",
+          "src/site-admin/presentation.overrides.ts",
+          "src/site-admin/resource-presentation.ts",
+          "src/site-admin/site-admin-overrides.css",
+          "src/routes.tsx#outside-site-admin-managed-regions",
+          "src/index.css",
+          "design.md",
+          "src/**/*.ts",
+          "src/**/*.tsx",
+          "supabase/migrations/**/*.sql",
+          "prd.md"
+        ],
+        "authoring": {
+          "components": {
+            "PublicPageFrame": {
+              "allowedProps": [
+                "as",
+                "title",
+                "eyebrow",
+                "description",
+                "children",
+                "slotProps",
+                "className",
+                "style",
+                "data-*",
+                "aria-*"
+              ],
+              "kind": "page-frame",
+              "propsType": "PublicPageFrameProps",
+              "recipes": {
+                "page": {
+                  "constraints": [
+                    "owns-main-landmark",
+                    "owns-single-h1"
+                  ],
+                  "overridableProps": [
+                    "title",
+                    "eyebrow",
+                    "description",
+                    "children",
+                    "slotProps",
+                    "className",
+                    "style",
+                    "data-*",
+                    "aria-*"
+                  ],
+                  "props": {
+                    "as": "main"
+                  },
+                  "requiredHostProps": [
+                    "title",
+                    "children"
+                  ]
+                },
+                "section": {
+                  "constraints": [
+                    "host-page-owns-main-landmark"
+                  ],
+                  "overridableProps": [
+                    "title",
+                    "eyebrow",
+                    "description",
+                    "children",
+                    "slotProps",
+                    "className",
+                    "style",
+                    "data-*",
+                    "aria-*"
+                  ],
+                  "props": {
+                    "as": "section"
+                  },
+                  "requiredHostProps": [
+                    "title",
+                    "children"
+                  ]
+                }
+              }
+            }
+          },
+          "presentationOverrides": {
+            "constraints": [
+              "edit-host-owned-presentation-overrides-only",
+              "never-edit-presentation-generated-or-presentation-composer"
+            ],
+            "example": {
+              "identity": {
+                "adminLabel": "管理后台",
+                "applicationName": "应用名称",
+                "logoText": "应用"
+              },
+              "recipes": {
+                "density": "comfortable"
+              }
+            },
+            "exportName": "siteAdminPresentationOverrides",
+            "typeName": "SiteAdminPresentationOverrides"
+          }
+        },
+        "entrypoint": "wxz-web-builder-react-components/supabase-site-admin",
+        "files": [
+          "src/components/**",
+          "src/pages/**",
+          "src/layout.tsx"
+        ],
+        "id": "entry-policy-integrity",
+        "kind": "host-entry-integrity",
+        "memberEntry": "none",
+        "placements": [],
+        "recipeId": "contract-check",
+        "requirements": [
+          "use-only-generated-policy-entry-wrappers",
+          "mount-selected-entry-once",
+          "do-not-mount-unselected-entry",
+          "do-not-compose-a-second-public-auth-navigation"
+        ]
+      },
+      {
+        "allowedEdits": [
+          "src/pages/**/*.tsx",
+          "src/components/**/*.tsx",
+          "src/layout.tsx",
+          "src/site-admin/presentation.overrides.ts",
+          "src/site-admin/resource-presentation.ts",
+          "src/site-admin/site-admin-overrides.css",
+          "src/routes.tsx#outside-site-admin-managed-regions",
+          "src/index.css",
+          "design.md",
+          "src/**/*.ts",
+          "src/**/*.tsx",
+          "supabase/migrations/**/*.sql",
+          "prd.md"
+        ],
+        "authoring": {
+          "components": {
+            "PublicPageFrame": {
+              "allowedProps": [
+                "as",
+                "title",
+                "eyebrow",
+                "description",
+                "children",
+                "slotProps",
+                "className",
+                "style",
+                "data-*",
+                "aria-*"
+              ],
+              "kind": "page-frame",
+              "propsType": "PublicPageFrameProps",
+              "recipes": {
+                "page": {
+                  "constraints": [
+                    "owns-main-landmark",
+                    "owns-single-h1"
+                  ],
+                  "overridableProps": [
+                    "title",
+                    "eyebrow",
+                    "description",
+                    "children",
+                    "slotProps",
+                    "className",
+                    "style",
+                    "data-*",
+                    "aria-*"
+                  ],
+                  "props": {
+                    "as": "main"
+                  },
+                  "requiredHostProps": [
+                    "title",
+                    "children"
+                  ]
+                },
+                "section": {
+                  "constraints": [
+                    "host-page-owns-main-landmark"
+                  ],
+                  "overridableProps": [
+                    "title",
+                    "eyebrow",
+                    "description",
+                    "children",
+                    "slotProps",
+                    "className",
+                    "style",
+                    "data-*",
+                    "aria-*"
+                  ],
+                  "props": {
+                    "as": "section"
+                  },
+                  "requiredHostProps": [
+                    "title",
+                    "children"
+                  ]
+                }
+              }
+            }
+          },
+          "presentationOverrides": {
+            "constraints": [
+              "edit-host-owned-presentation-overrides-only",
+              "never-edit-presentation-generated-or-presentation-composer"
+            ],
+            "example": {
+              "identity": {
+                "adminLabel": "管理后台",
+                "applicationName": "应用名称",
+                "logoText": "应用"
+              },
+              "recipes": {
+                "density": "comfortable"
+              }
+            },
+            "exportName": "siteAdminPresentationOverrides",
+            "typeName": "SiteAdminPresentationOverrides"
+          }
+        },
+        "files": [
+          "src/main.tsx",
+          "src/site-admin/SiteAdminProvider.tsx"
+        ],
+        "id": "runtime-provider-integrity",
+        "kind": "host-runtime-integrity",
+        "packageName": "wxz-web-builder-react-components",
+        "recipeId": "contract-check",
+        "requirements": [
+          "mount-one-site-admin-provider",
+          "keep-auth-and-rbac-provider-pair",
+          "do-not-add-a-second-auth-runtime",
+          "keep-provider-runtime-mode-consistent"
+        ],
+        "serviceRequirements": []
+      },
+      {
+        "allowedEdits": [
+          "src/pages/**/*.tsx",
+          "src/components/**/*.tsx",
+          "src/layout.tsx",
+          "src/site-admin/presentation.overrides.ts",
+          "src/site-admin/resource-presentation.ts",
+          "src/site-admin/site-admin-overrides.css",
+          "src/routes.tsx#outside-site-admin-managed-regions",
+          "src/index.css",
+          "design.md",
+          "src/**/*.ts",
+          "src/**/*.tsx",
+          "supabase/migrations/**/*.sql",
+          "prd.md"
+        ],
+        "authoring": {
+          "components": {
+            "PublicPageFrame": {
+              "allowedProps": [
+                "as",
+                "title",
+                "eyebrow",
+                "description",
+                "children",
+                "slotProps",
+                "className",
+                "style",
+                "data-*",
+                "aria-*"
+              ],
+              "kind": "page-frame",
+              "propsType": "PublicPageFrameProps",
+              "recipes": {
+                "page": {
+                  "constraints": [
+                    "owns-main-landmark",
+                    "owns-single-h1"
+                  ],
+                  "overridableProps": [
+                    "title",
+                    "eyebrow",
+                    "description",
+                    "children",
+                    "slotProps",
+                    "className",
+                    "style",
+                    "data-*",
+                    "aria-*"
+                  ],
+                  "props": {
+                    "as": "main"
+                  },
+                  "requiredHostProps": [
+                    "title",
+                    "children"
+                  ]
+                },
+                "section": {
+                  "constraints": [
+                    "host-page-owns-main-landmark"
+                  ],
+                  "overridableProps": [
+                    "title",
+                    "eyebrow",
+                    "description",
+                    "children",
+                    "slotProps",
+                    "className",
+                    "style",
+                    "data-*",
+                    "aria-*"
+                  ],
+                  "props": {
+                    "as": "section"
+                  },
+                  "requiredHostProps": [
+                    "title",
+                    "children"
+                  ]
+                }
+              }
+            }
+          },
+          "presentationOverrides": {
+            "constraints": [
+              "edit-host-owned-presentation-overrides-only",
+              "never-edit-presentation-generated-or-presentation-composer"
+            ],
+            "example": {
+              "identity": {
+                "adminLabel": "管理后台",
+                "applicationName": "应用名称",
+                "logoText": "应用"
+              },
+              "recipes": {
+                "density": "comfortable"
+              }
+            },
+            "exportName": "siteAdminPresentationOverrides",
+            "typeName": "SiteAdminPresentationOverrides"
+          }
+        },
+        "files": [
+          "src/pages/site-admin/Admin/AdminLayoutRoute.tsx"
+        ],
+        "id": "admin-session-guard",
+        "kind": "machine-contract",
+        "recipeId": "contract-check",
+        "requirements": [
+          "site-admin-guard-wraps-admin-shell"
+        ]
+      },
+      {
+        "allowedEdits": [
+          "src/pages/**/*.tsx",
+          "src/components/**/*.tsx",
+          "src/layout.tsx",
+          "src/site-admin/presentation.overrides.ts",
+          "src/site-admin/resource-presentation.ts",
+          "src/site-admin/site-admin-overrides.css",
+          "src/routes.tsx#outside-site-admin-managed-regions",
+          "src/index.css",
+          "design.md",
+          "src/**/*.ts",
+          "src/**/*.tsx",
+          "supabase/migrations/**/*.sql",
+          "prd.md"
+        ],
+        "authoring": {
+          "components": {
+            "PublicPageFrame": {
+              "allowedProps": [
+                "as",
+                "title",
+                "eyebrow",
+                "description",
+                "children",
+                "slotProps",
+                "className",
+                "style",
+                "data-*",
+                "aria-*"
+              ],
+              "kind": "page-frame",
+              "propsType": "PublicPageFrameProps",
+              "recipes": {
+                "page": {
+                  "constraints": [
+                    "owns-main-landmark",
+                    "owns-single-h1"
+                  ],
+                  "overridableProps": [
+                    "title",
+                    "eyebrow",
+                    "description",
+                    "children",
+                    "slotProps",
+                    "className",
+                    "style",
+                    "data-*",
+                    "aria-*"
+                  ],
+                  "props": {
+                    "as": "main"
+                  },
+                  "requiredHostProps": [
+                    "title",
+                    "children"
+                  ]
+                },
+                "section": {
+                  "constraints": [
+                    "host-page-owns-main-landmark"
+                  ],
+                  "overridableProps": [
+                    "title",
+                    "eyebrow",
+                    "description",
+                    "children",
+                    "slotProps",
+                    "className",
+                    "style",
+                    "data-*",
+                    "aria-*"
+                  ],
+                  "props": {
+                    "as": "section"
+                  },
+                  "requiredHostProps": [
+                    "title",
+                    "children"
+                  ]
+                }
+              }
+            }
+          },
+          "presentationOverrides": {
+            "constraints": [
+              "edit-host-owned-presentation-overrides-only",
+              "never-edit-presentation-generated-or-presentation-composer"
+            ],
+            "example": {
+              "identity": {
+                "adminLabel": "管理后台",
+                "applicationName": "应用名称",
+                "logoText": "应用"
+              },
+              "recipes": {
+                "density": "comfortable"
+              }
+            },
+            "exportName": "siteAdminPresentationOverrides",
+            "typeName": "SiteAdminPresentationOverrides"
+          }
+        },
+        "files": [
+          "src/index.css",
+          "design.md"
+        ],
+        "id": "presentation-sync",
+        "kind": "machine-contract",
+        "recipeId": "contract-check",
+        "requirements": [
+          "all-referenced-css-variables-exist",
+          "design-and-theme-digests-current"
+        ]
+      }
+    ],
+    "version": 2
+  },
+  "observedAtCompile": [
+    {
+      "id": "route-wrappers",
+      "missing": [],
+      "satisfied": true,
+      "status": "complete"
+    },
+    {
+      "id": "entry-policy-integrity",
+      "missing": [],
+      "satisfied": true,
+      "status": "complete"
+    },
+    {
+      "id": "runtime-provider-integrity",
+      "missing": [],
+      "satisfied": true,
+      "status": "complete"
+    },
+    {
+      "id": "admin-session-guard",
+      "missing": [],
+      "satisfied": true,
+      "status": "complete"
+    },
+    {
+      "id": "presentation-sync",
+      "missing": [],
+      "satisfied": true,
+      "status": "complete"
+    }
+  ],
+  "version": 2
+}

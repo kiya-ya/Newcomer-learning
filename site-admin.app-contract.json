@@ -1,0 +1,70 @@
+{
+  "compositionDigest": "sha256:97d97013f1748a4ce271e38ba7382fd49079bebf5394ce80bf7dbeef020f80ed",
+  "configDigest": "sha256:80b25f45d0ea775fbe68a6defae562a27895e4bb7fd233ae1186ce58ac731e4f",
+  "designDigest": "sha256:3a6b432d691a278dfee4d077d479b5e76202047b0c4976a4b3dc4f5ce4b65957",
+  "enabledCapabilities": [
+    "base.auth",
+    "base.admin",
+    "base.rbac"
+  ],
+  "entryPolicy": {
+    "adminEntry": "direct-only",
+    "authenticatedAdminEntry": "none",
+    "hostMode": "website-with-admin",
+    "memberEntry": "none",
+    "version": 1
+  },
+  "generationEpoch": "site-admin-host-compiler-1",
+  "generationRecipeVersion": 3,
+  "hostIntegrationMode": "extend-existing-design",
+  "integrationPlanVersion": 5,
+  "releaseId": "site-admin-host-compiler-1",
+  "requires": {
+    "apiManifestVersion": 1,
+    "componentApiVersion": 2,
+    "configVersion": 1,
+    "databaseRpcContractVersion": 3,
+    "entryPolicyVersion": 1,
+    "experienceContractVersion": 1,
+    "presentationContractVersion": 1,
+    "requiredCapabilities": {
+      "base": 1,
+      "existing_source_adoption": 1
+    },
+    "requiredComponentExports": [
+      "AccountScreen",
+      "AdminLoginScreen",
+      "AdminShellScreen",
+      "DEFAULT_SITE_ADMIN_DASHBOARD_ITEMS",
+      "DEFAULT_SITE_ADMIN_NAVIGATION",
+      "DashboardScreen",
+      "ForbiddenScreen",
+      "LoginScreen",
+      "PermissionGuard",
+      "RbacAdminShellScreen",
+      "RbacMembersScreen",
+      "RbacPermissionsScreen",
+      "RbacRolesScreen",
+      "SiteAdminAccessEntry",
+      "SiteAdminGuard",
+      "SiteAdminProvider",
+      "SiteAdminSystemFeatures",
+      "WebsiteAssistantScreen",
+      "WorkflowDetailScreen",
+      "WorkflowListScreen",
+      "createAdoptedEntityCollection",
+      "createAdoptedEntityDataSource",
+      "createAdoptedEntityWorkflow",
+      "createSiteAdminPresentation",
+      "createWebsiteAssistantUrlLoader",
+      "defineSiteAdminConfig",
+      "defineSiteAdminEntryPolicy",
+      "mergeSiteAdminPresentationInput"
+    ],
+    "routerPreset": "react-router-dom-6",
+    "semanticDomContractVersion": 1,
+    "siteAdminContractVersion": 1
+  },
+  "templateId": "wxz-web-builder-fe-template",
+  "version": 1
+}

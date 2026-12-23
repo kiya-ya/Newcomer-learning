@@ -1,0 +1,139 @@
+{
+  "designDigest": "sha256:3a6b432d691a278dfee4d077d479b5e76202047b0c4976a4b3dc4f5ce4b65957",
+  "designSourceDigests": {
+    "design.md": "sha256:bb64fe596ed184ff02fe9e8c62751662fde6415aaaf495f2f632c232ac80a084"
+  },
+  "designSources": [
+    "design.md"
+  ],
+  "experienceContractVersion": 1,
+  "identity": {
+    "adminLabel": "管理后台",
+    "applicationName": "点点开黑 新用户学习中心",
+    "logoText": "点点"
+  },
+  "recipes": {
+    "auth": "centered",
+    "contentWidth": "wide",
+    "density": "comfortable",
+    "editor": "sections",
+    "list": "table",
+    "navigation": "sidebar"
+  },
+  "requiredCssVariables": [
+    "--background",
+    "--border",
+    "--card",
+    "--destructive",
+    "--destructive-foreground",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--ring"
+  ],
+  "resources": {},
+  "scopeClassName": "wxz-host-site-admin",
+  "semanticDomContractVersion": 1,
+  "themeSourceDigests": {
+    "src/index.css": "sha256:e2243a38184c4a1e9331ac3677b1318ea4507bfbd03e8f9c72adae7537a712e8"
+  },
+  "themeSources": [
+    "src/index.css"
+  ],
+  "tokenDefinitions": {
+    "border": {
+      "required": true
+    },
+    "brand": {
+      "required": true
+    },
+    "brandForeground": {
+      "required": true
+    },
+    "canvas": {
+      "required": true
+    },
+    "danger": {
+      "required": true
+    },
+    "dangerForeground": {
+      "fallback": "#ffffff",
+      "required": false
+    },
+    "focusRing": {
+      "required": true
+    },
+    "fontSans": {
+      "fallback": "inherit",
+      "required": false
+    },
+    "foreground": {
+      "required": true
+    },
+    "foregroundMuted": {
+      "deriveFrom": [
+        "foreground",
+        "canvas"
+      ],
+      "required": false
+    },
+    "radiusLg": {
+      "fallback": "0.875rem",
+      "required": false
+    },
+    "radiusMd": {
+      "fallback": "0.625rem",
+      "required": false
+    },
+    "radiusSm": {
+      "fallback": "0.375rem",
+      "required": false
+    },
+    "shadowCard": {
+      "fallback": "0 12px 30px rgb(15 23 42 / 8%)",
+      "required": false
+    },
+    "success": {
+      "fallback": "#15803d",
+      "required": false
+    },
+    "surface": {
+      "required": true
+    },
+    "surfaceMuted": {
+      "deriveFrom": [
+        "surface",
+        "foreground"
+      ],
+      "required": false
+    },
+    "warning": {
+      "fallback": "#a16207",
+      "required": false
+    }
+  },
+  "tokens": {
+    "border": "hsl(var(--border))",
+    "brand": "hsl(var(--primary))",
+    "brandForeground": "hsl(var(--primary-foreground))",
+    "canvas": "hsl(var(--background))",
+    "danger": "hsl(var(--destructive))",
+    "dangerForeground": "hsl(var(--destructive-foreground))",
+    "focusRing": "hsl(var(--ring))",
+    "fontSans": "inherit",
+    "foreground": "hsl(var(--foreground))",
+    "foregroundMuted": "hsl(var(--muted-foreground))",
+    "radiusLg": "calc(var(--radius) + 4px)",
+    "radiusMd": "var(--radius)",
+    "radiusSm": "calc(var(--radius) - 2px)",
+    "shadowCard": "0 12px 30px rgb(15 23 42 / 8%)",
+    "success": "#167647",
+    "surface": "hsl(var(--card))",
+    "surfaceMuted": "hsl(var(--muted))",
+    "warning": "#9a6700"
+  },
+  "version": 1
+}

@@ -1,0 +1,12 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_SUPABASE_URL: "${VITE_SUPABASE_URL:?Set VITE_SUPABASE_URL in .env}"
+        VITE_SUPABASE_ANON_KEY: "${VITE_SUPABASE_ANON_KEY:?Set VITE_SUPABASE_ANON_KEY in .env}"
+    image: ${WEB_IMAGE:-diandian-kaihei-learning:latest}
+    container_name: diandian-kaihei-learning
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped

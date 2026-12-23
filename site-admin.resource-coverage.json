@@ -1,0 +1,44 @@
+{
+  "protocolVersion": 3,
+  "resources": [
+    {
+      "disposition": "managed",
+      "logicalId": "contact_message",
+      "ownerIdentity": null,
+      "physicalIdentity": "public.table.contact_messages"
+    },
+    {
+      "disposition": "managed",
+      "logicalId": "course_category",
+      "ownerIdentity": null,
+      "physicalIdentity": "public.table.course_categories"
+    },
+    {
+      "disposition": "managed",
+      "logicalId": "course",
+      "ownerIdentity": null,
+      "physicalIdentity": "public.table.courses"
+    },
+    {
+      "disposition": "managed",
+      "logicalId": "lesson",
+      "ownerIdentity": null,
+      "physicalIdentity": "public.table.lessons"
+    },
+    {
+      "disposition": "managed",
+      "logicalId": "survey_question",
+      "ownerIdentity": null,
+      "physicalIdentity": "public.table.survey_questions"
+    },
+    {
+      "disposition": "managed",
+      "logicalId": "survey_response",
+      "ownerIdentity": null,
+      "physicalIdentity": "public.table.survey_responses"
+    }
+  ],
+  "sourceRevision": "sha256:02fcccf7384aa828395c99939a254ddc959346aaa84be47731cca009308aff68",
+  "unresolved": [],
+  "version": 1
+}

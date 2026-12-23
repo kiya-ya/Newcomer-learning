@@ -1,0 +1,54 @@
+{
+  "resources": [
+    {
+      "disposition": "managed-candidate",
+      "logical_id": "course_category",
+      "namespace": "public",
+      "object_kind": "table",
+      "owner_identity": null,
+      "physical_id": "course_categories"
+    },
+    {
+      "disposition": "managed-candidate",
+      "logical_id": "course",
+      "namespace": "public",
+      "object_kind": "table",
+      "owner_identity": null,
+      "physical_id": "courses"
+    },
+    {
+      "disposition": "managed-candidate",
+      "logical_id": "lesson",
+      "namespace": "public",
+      "object_kind": "table",
+      "owner_identity": null,
+      "physical_id": "lessons"
+    },
+    {
+      "disposition": "managed-candidate",
+      "logical_id": "survey_question",
+      "namespace": "public",
+      "object_kind": "table",
+      "owner_identity": null,
+      "physical_id": "survey_questions"
+    },
+    {
+      "disposition": "managed-candidate",
+      "logical_id": "survey_response",
+      "namespace": "public",
+      "object_kind": "table",
+      "owner_identity": null,
+      "physical_id": "survey_responses"
+    },
+    {
+      "disposition": "managed-candidate",
+      "logical_id": "contact_message",
+      "namespace": "public",
+      "object_kind": "table",
+      "owner_identity": null,
+      "physical_id": "contact_messages"
+    }
+  ],
+  "sourceRevision": "sha256:02fcccf7384aa828395c99939a254ddc959346aaa84be47731cca009308aff68",
+  "version": 1
+}

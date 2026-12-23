@@ -1,0 +1,89 @@
+/* Generated from design.fonts.json. Regenerate instead of editing. */
+@font-face {
+  font-family: "LXGW Neo XiHei";
+  src: url("/fonts/893cfbec604768f03785ab4f369508de68c274273359a5cadee17e2852975d5c.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+h1[data-font-role="hero-h1"] {
+  font-family: "LXGW Neo XiHei", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+}
+h1[data-font-role="page-h1"] {
+  font-family: "LXGW Neo XiHei", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+}
+h2[data-font-role="section-h2"] {
+  font-family: "LXGW Neo XiHei", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+}
+:is(a,span,p,div)[data-font-role="brand-short-title"] {
+  font-family: "LXGW Neo XiHei", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+}
+.wxz-type-hero-h1, h1[data-font-role="hero-h1"] {
+  font-size: 32px;
+  line-height: 1.16;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.wxz-type-page-h1, h1[data-font-role="page-h1"] {
+  font-size: 30px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.wxz-type-section-h2, h2[data-font-role="section-h2"] {
+  font-size: 26px;
+  line-height: 1.28;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.wxz-type-brand-short-title, :is(a,span,p,div)[data-font-role="brand-short-title"] {
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  word-break: normal;
+  overflow-wrap: break-word;
+  white-space: nowrap;
+  min-inline-size: max-content;
+  flex-shrink: 0;
+}
+.wxz-type-segment {
+  display: inline-block;
+  max-width: 100%;
+}
+@media (min-width: 1024px) {
+  .wxz-type-hero-h1, h1[data-font-role="hero-h1"] { font-size: 70px; }
+  .wxz-type-page-h1, h1[data-font-role="page-h1"] { font-size: 52px; }
+  .wxz-type-section-h2, h2[data-font-role="section-h2"] { font-size: 40px; }
+  .wxz-type-brand-short-title, :is(a,span,p,div)[data-font-role="brand-short-title"] { font-size: 20px; }
+}
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0em;
+}
+.wxz-type-prose { max-width: 62ch; }
+:is(p,div).wxz-type-lead {
+  text-wrap: balance;
+  word-break: normal;
+  overflow-wrap: break-word;
+}

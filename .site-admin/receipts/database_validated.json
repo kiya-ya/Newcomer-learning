@@ -1,0 +1,9 @@
+{
+  "artifacts": {
+    "databaseDigest": "sha256:317d1b267e653cfce95c204614224bbe28d8416d64b7e4e0a4e110f2e6707b4c"
+  },
+  "bindingDigest": "sha256:4e5e30de93cdec6c072c41a6f42c5fb1243e86578f00748e7bb13df0cf56162a",
+  "stage": "DATABASE_VALIDATED",
+  "status": "DATABASE_VALIDATED",
+  "version": 1
+}

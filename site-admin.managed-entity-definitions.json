@@ -1,0 +1,1065 @@
+{
+  "entities": [
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:c6510606493a539a274ebb8443152133187207e246e8114a966a4830f33c490d",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "course_category"
+          },
+          "readableFields": [
+            "id",
+            "name",
+            "slug",
+            "description",
+            "sort_order",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "course_categories"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/course_category/:recordId",
+        "list": "/admin/managed/course_category"
+      },
+      "deferredActions": [
+        "create",
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:c6510606493a539a274ebb8443152133187207e246e8114a966a4830f33c490d"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "name",
+          "label": "name",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "slug",
+          "label": "slug",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "description",
+          "label": "description",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "sort_order",
+          "label": "sort_order",
+          "type": "number"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        }
+      ],
+      "id": "course_category",
+      "label": "课程分类",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:c6510606493a539a274ebb8443152133187207e246e8114a966a4830f33c490d",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "course_category"
+        },
+        "readableFields": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "sort_order",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "rowScope": "all",
+        "table": "course_categories"
+      },
+      "requiredActions": [
+        "read",
+        "create",
+        "update"
+      ],
+      "resource": "course_category",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "course_categories"
+    },
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:f0ee155e302f5decda350867d3eef2fe28d924c2e156c885f415302c4a0ac18a",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "course"
+          },
+          "readableFields": [
+            "id",
+            "title",
+            "slug",
+            "category_id",
+            "summary",
+            "description",
+            "key_points",
+            "suitable_for",
+            "cover_url",
+            "video_url",
+            "duration",
+            "instructor",
+            "sort_order",
+            "is_published",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "courses"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/course/:recordId",
+        "list": "/admin/managed/course"
+      },
+      "deferredActions": [
+        "create",
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:f0ee155e302f5decda350867d3eef2fe28d924c2e156c885f415302c4a0ac18a"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "title",
+          "label": "title",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "slug",
+          "label": "slug",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "category_id",
+          "label": "category_id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "summary",
+          "label": "summary",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "description",
+          "label": "description",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "key_points",
+          "label": "key_points",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "suitable_for",
+          "label": "suitable_for",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "cover_url",
+          "label": "cover_url",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "video_url",
+          "label": "video_url",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "duration",
+          "label": "duration",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "instructor",
+          "label": "instructor",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "sort_order",
+          "label": "sort_order",
+          "type": "number"
+        },
+        {
+          "editable": false,
+          "key": "is_published",
+          "label": "is_published",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        }
+      ],
+      "id": "course",
+      "label": "课程",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:f0ee155e302f5decda350867d3eef2fe28d924c2e156c885f415302c4a0ac18a",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "course"
+        },
+        "readableFields": [
+          "id",
+          "title",
+          "slug",
+          "category_id",
+          "summary",
+          "description",
+          "key_points",
+          "suitable_for",
+          "cover_url",
+          "video_url",
+          "duration",
+          "instructor",
+          "sort_order",
+          "is_published",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "rowScope": "all",
+        "table": "courses"
+      },
+      "requiredActions": [
+        "read",
+        "create",
+        "update"
+      ],
+      "resource": "course",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "courses"
+    },
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:198a58bd931ab1113fe13bbb93f28c553c94fdc74fc7c6194ae02e171c15c459",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "lesson"
+          },
+          "readableFields": [
+            "id",
+            "course_id",
+            "title",
+            "duration",
+            "video_url",
+            "sort_order",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "lessons"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/lesson/:recordId",
+        "list": "/admin/managed/lesson"
+      },
+      "deferredActions": [
+        "create",
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:198a58bd931ab1113fe13bbb93f28c553c94fdc74fc7c6194ae02e171c15c459"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "course_id",
+          "label": "course_id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "title",
+          "label": "title",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "duration",
+          "label": "duration",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "video_url",
+          "label": "video_url",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "sort_order",
+          "label": "sort_order",
+          "type": "number"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        }
+      ],
+      "id": "lesson",
+      "label": "课时",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:198a58bd931ab1113fe13bbb93f28c553c94fdc74fc7c6194ae02e171c15c459",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "lesson"
+        },
+        "readableFields": [
+          "id",
+          "course_id",
+          "title",
+          "duration",
+          "video_url",
+          "sort_order",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "rowScope": "all",
+        "table": "lessons"
+      },
+      "requiredActions": [
+        "read",
+        "create",
+        "update"
+      ],
+      "resource": "lesson",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "lessons"
+    },
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:fb960217409e7f27bf152800bdb563d99df793502de273a261e9449bf5b4b181",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "survey_question"
+          },
+          "readableFields": [
+            "id",
+            "question_text",
+            "question_type",
+            "options",
+            "help_text",
+            "sort_order",
+            "is_active",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "survey_questions"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/survey_question/:recordId",
+        "list": "/admin/managed/survey_question"
+      },
+      "deferredActions": [
+        "create",
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:fb960217409e7f27bf152800bdb563d99df793502de273a261e9449bf5b4b181"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "question_text",
+          "label": "question_text",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "question_type",
+          "label": "question_type",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "options",
+          "label": "options",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "help_text",
+          "label": "help_text",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "sort_order",
+          "label": "sort_order",
+          "type": "number"
+        },
+        {
+          "editable": false,
+          "key": "is_active",
+          "label": "is_active",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        }
+      ],
+      "id": "survey_question",
+      "label": "入职申请题库",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:fb960217409e7f27bf152800bdb563d99df793502de273a261e9449bf5b4b181",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "survey_question"
+        },
+        "readableFields": [
+          "id",
+          "question_text",
+          "question_type",
+          "options",
+          "help_text",
+          "sort_order",
+          "is_active",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "rowScope": "all",
+        "table": "survey_questions"
+      },
+      "requiredActions": [
+        "read",
+        "create",
+        "update"
+      ],
+      "resource": "survey_question",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "survey_questions"
+    },
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:94b1b1b742fb6965715ae3f54d2d19e02c0763e726f6badd7fcd9f1fe0f0d93e",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "survey_response"
+          },
+          "readableFields": [
+            "id",
+            "name",
+            "phone",
+            "wechat",
+            "city",
+            "game_experience",
+            "interest_areas",
+            "availability",
+            "willingness",
+            "message",
+            "consent",
+            "source",
+            "status",
+            "is_deleted",
+            "created_at",
+            "updated_at",
+            "answers"
+          ],
+          "rowScope": "all",
+          "table": "survey_responses"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/survey_response/:recordId",
+        "list": "/admin/managed/survey_response"
+      },
+      "deferredActions": [
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:94b1b1b742fb6965715ae3f54d2d19e02c0763e726f6badd7fcd9f1fe0f0d93e"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "name",
+          "label": "name",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "phone",
+          "label": "phone",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "wechat",
+          "label": "wechat",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "city",
+          "label": "city",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "game_experience",
+          "label": "game_experience",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "interest_areas",
+          "label": "interest_areas",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "availability",
+          "label": "availability",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "willingness",
+          "label": "willingness",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "message",
+          "label": "message",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "consent",
+          "label": "consent",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "source",
+          "label": "source",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "status",
+          "label": "status",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "answers",
+          "label": "answers",
+          "type": "text"
+        }
+      ],
+      "id": "survey_response",
+      "label": "入职申请记录",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:94b1b1b742fb6965715ae3f54d2d19e02c0763e726f6badd7fcd9f1fe0f0d93e",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "survey_response"
+        },
+        "readableFields": [
+          "id",
+          "name",
+          "phone",
+          "wechat",
+          "city",
+          "game_experience",
+          "interest_areas",
+          "availability",
+          "willingness",
+          "message",
+          "consent",
+          "source",
+          "status",
+          "is_deleted",
+          "created_at",
+          "updated_at",
+          "answers"
+        ],
+        "rowScope": "all",
+        "table": "survey_responses"
+      },
+      "requiredActions": [
+        "read",
+        "update"
+      ],
+      "resource": "survey_response",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "survey_responses"
+    },
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:b3ebb582240eaaabba038af7db88d291815649904659940b95a9504e784f6916",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "contact_message"
+          },
+          "readableFields": [
+            "id",
+            "name",
+            "contact",
+            "topic",
+            "message",
+            "status",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "contact_messages"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/contact_message/:recordId",
+        "list": "/admin/managed/contact_message"
+      },
+      "deferredActions": [
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:b3ebb582240eaaabba038af7db88d291815649904659940b95a9504e784f6916"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "name",
+          "label": "name",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "contact",
+          "label": "contact",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "topic",
+          "label": "topic",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "message",
+          "label": "message",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "status",
+          "label": "status",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        }
+      ],
+      "id": "contact_message",
+      "label": "联系留言",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:b3ebb582240eaaabba038af7db88d291815649904659940b95a9504e784f6916",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "contact_message"
+        },
+        "readableFields": [
+          "id",
+          "name",
+          "contact",
+          "topic",
+          "message",
+          "status",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "rowScope": "all",
+        "table": "contact_messages"
+      },
+      "requiredActions": [
+        "read",
+        "update"
+      ],
+      "resource": "contact_message",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "contact_messages"
+    }
+  ],
+  "version": 2
+}

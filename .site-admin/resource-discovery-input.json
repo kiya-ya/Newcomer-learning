@@ -1,0 +1,6573 @@
+{
+  "capturedAt": "2026-12-14T08:03:10.244296480Z",
+  "deploymentInstanceId": "sbx-08a91bd6-5aad-4adc-b55f-c804504776d1",
+  "facts": {
+    "auth_uid": {
+      "authenticated_execute": true,
+      "authenticated_inherits_owner": false,
+      "authenticated_schema_create": false,
+      "config_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "definition_sha256": "9190399d21faa8f8e7cc6c23350996318b53c0ba5eed8884bfad23617c98693b",
+      "identity_arguments": "",
+      "implementation": "supabase-jwt-sub-v1",
+      "language": "sql",
+      "name": "uid",
+      "owner": "supabase_auth_admin",
+      "result": "uuid",
+      "schema": "auth",
+      "security_definer": false,
+      "source": "\n    select\n    coalesce(\n            nullif(current_setting('request.jwt.claim.sub', true), ''),\n            (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')\n    )::uuid\n",
+      "status": "OBSERVED",
+      "volatility": "s"
+    },
+    "functions": [
+      {
+        "affected_actions": [
+          "create",
+          "update",
+          "delete"
+        ],
+        "arguments": "",
+        "authenticated_execute": true,
+        "authenticated_inherits_owner": false,
+        "authenticated_schema_create": false,
+        "config": [
+          "search_path=\"tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema\", pg_catalog"
+        ],
+        "config_sha256": "4ad3cb9712a1a08ebb1c5e1cec0421057953346a55fb3e652191d1d36a121d2b",
+        "default_parameter_count": 0,
+        "definition": " BEGIN NEW.updated_at = NOW(); RETURN NEW; END; ",
+        "definition_sha256": "1851dadaa422c8725d12bd9fbf6765812fc63d1e07ebd0cfb7c7751a5ebe6e62",
+        "dependencies": [
+          {
+            "external": false,
+            "identity": "language plpgsql",
+            "kind": "pg_language",
+            "oid": 14493
+          },
+          {
+            "external": false,
+            "identity": "schema tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+            "kind": "pg_namespace",
+            "oid": 2839091
+          }
+        ],
+        "dependency_tracking": "source_verification_required",
+        "grants": [
+          {
+            "grantable": false,
+            "grantee": "PUBLIC",
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "EXECUTE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "EXECUTE"
+          }
+        ],
+        "identity_arguments": "",
+        "language": "plpgsql",
+        "name": "fn_update_updated_at",
+        "oid": 2839547,
+        "owner": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+        "result": "trigger",
+        "return_schema": "pg_catalog",
+        "returns_set": false,
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "security_definer": false,
+        "variadic": 0
+      }
+    ],
+    "inspected_at": "2026-12-14T08:03:09.670070899Z",
+    "inspection_issues": [
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "course_categories"
+      },
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "courses"
+      },
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "lessons"
+      },
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "survey_questions"
+      },
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "survey_responses"
+      },
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "contact_messages"
+      },
+      {
+        "affected_actions": [
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "FUNCTION_DEPENDENCIES_UNRESOLVED",
+        "message": "String-body, procedural or external function dependencies require source verification",
+        "resource": "fn_update_updated_at"
+      }
+    ],
+    "inspection_scope": "available_source_facts",
+    "inspection_status": "INCOMPLETE",
+    "issues": [],
+    "object_count": 7,
+    "rbacSnapshot": {
+      "config": {
+        "org_tree": [
+          {
+            "name": "站点",
+            "path": "root"
+          }
+        ],
+        "resources": {
+          "contact_message": {
+            "grants": {
+              "super_admin": [
+                {
+                  "action": "update"
+                },
+                {
+                  "action": "read"
+                }
+              ]
+            }
+          },
+          "course": {
+            "grants": {
+              "super_admin": [
+                {
+                  "action": "create"
+                },
+                {
+                  "action": "read"
+                },
+                {
+                  "action": "update"
+                }
+              ]
+            }
+          },
+          "course_category": {
+            "grants": {
+              "super_admin": [
+                {
+                  "action": "create"
+                },
+                {
+                  "action": "update"
+                },
+                {
+                  "action": "read"
+                }
+              ]
+            }
+          },
+          "lesson": {
+            "grants": {
+              "super_admin": [
+                {
+                  "action": "create"
+                },
+                {
+                  "action": "read"
+                },
+                {
+                  "action": "update"
+                }
+              ]
+            }
+          },
+          "site_admin": {
+            "grants": {
+              "super_admin": [
+                {
+                  "action": "access"
+                }
+              ]
+            }
+          },
+          "survey_question": {
+            "grants": {
+              "super_admin": [
+                {
+                  "action": "create"
+                },
+                {
+                  "action": "update"
+                },
+                {
+                  "action": "read"
+                }
+              ]
+            }
+          },
+          "survey_response": {
+            "grants": {
+              "super_admin": [
+                {
+                  "action": "update"
+                },
+                {
+                  "action": "read"
+                }
+              ]
+            }
+          }
+        },
+        "roles": [
+          {
+            "is_default": false,
+            "is_system": true,
+            "label": "超级管理员",
+            "name": "super_admin"
+          },
+          {
+            "is_default": true,
+            "is_system": false,
+            "label": "普通用户",
+            "name": "member"
+          }
+        ]
+      },
+      "initialized": true,
+      "orgs": [
+        {
+          "created_at": "2026-12-14T07:58:02.684542Z",
+          "depth": 1,
+          "id": "40512960-4e4a-47d6-9bf0-94704838bea5",
+          "name": "站点",
+          "path": "root"
+        }
+      ],
+      "permissions": [
+        {
+          "action": "read",
+          "id": "3d4f1ddc-3e3a-4848-9c5b-9e100ae82381",
+          "resource": "contact_message"
+        },
+        {
+          "action": "update",
+          "id": "3ec62254-43dd-406f-ab4d-1292b631c6cd",
+          "resource": "contact_message"
+        },
+        {
+          "action": "create",
+          "id": "7c9d9f80-63e2-4073-8a2b-8fd4c1f1a1ef",
+          "resource": "course"
+        },
+        {
+          "action": "read",
+          "id": "d07ed402-4f86-42de-a144-a4dc92ec85cd",
+          "resource": "course"
+        },
+        {
+          "action": "update",
+          "id": "eff3c565-1c6d-4d88-beff-0a257b571978",
+          "resource": "course"
+        },
+        {
+          "action": "create",
+          "id": "0441267e-e88c-483d-8779-178db1d4f8c9",
+          "resource": "course_category"
+        },
+        {
+          "action": "read",
+          "id": "24d9e7f9-10d2-4f8f-ac65-4a3b44cb57d3",
+          "resource": "course_category"
+        },
+        {
+          "action": "update",
+          "id": "834d99e4-d8aa-479c-9c46-5651eb2eb95e",
+          "resource": "course_category"
+        },
+        {
+          "action": "create",
+          "id": "ee416ec1-be8f-481b-a871-62be51eef470",
+          "resource": "lesson"
+        },
+        {
+          "action": "read",
+          "id": "9b717f11-24f6-4133-a701-3cc4a4677a1c",
+          "resource": "lesson"
+        },
+        {
+          "action": "update",
+          "id": "8c81041c-bf27-4213-bb74-dd7f5e96d2cb",
+          "resource": "lesson"
+        },
+        {
+          "action": "access",
+          "id": "f818a9a0-bf3b-4db5-9884-c6fc5abe8873",
+          "resource": "site_admin"
+        },
+        {
+          "action": "create",
+          "id": "f2071012-21d5-4e74-8eab-cb925f9ddac8",
+          "resource": "survey_question"
+        },
+        {
+          "action": "read",
+          "id": "48c1cc66-f32d-447b-8168-567f8db603ed",
+          "resource": "survey_question"
+        },
+        {
+          "action": "update",
+          "id": "ff098df6-d2b8-494a-b7ab-ef213a5f76d4",
+          "resource": "survey_question"
+        },
+        {
+          "action": "read",
+          "id": "cc4d470d-d901-4e57-885b-5e2522588877",
+          "resource": "survey_response"
+        },
+        {
+          "action": "update",
+          "id": "25dcc231-a65d-41ee-8b18-f4c0496f222c",
+          "resource": "survey_response"
+        }
+      ],
+      "roles": [
+        {
+          "created_at": "2026-12-14T07:58:02.684542Z",
+          "id": "7042428e-275b-4dd9-872f-4ba70c3554b3",
+          "is_default": false,
+          "is_system": true,
+          "label": "超级管理员",
+          "name": "super_admin"
+        },
+        {
+          "created_at": "2026-12-14T07:58:02.684542Z",
+          "id": "569e243c-6c41-4e5c-910a-2a9b130fabeb",
+          "is_default": true,
+          "is_system": false,
+          "label": "普通用户",
+          "name": "member"
+        }
+      ],
+      "root_org_id": "40512960-4e4a-47d6-9bf0-94704838bea5"
+    },
+    "rbac_check": {
+      "authenticated_execute": true,
+      "authenticated_inherits_owner": false,
+      "authenticated_schema_create": false,
+      "identity_types": [
+        "text",
+        "text"
+      ],
+      "owner": "supabase_admin",
+      "source": "\nDECLARE\n  v_result BOOLEAN;\nBEGIN\n  SELECT EXISTS(\n    SELECT 1\n    FROM rbac_user_roles ur\n    JOIN _effective_role_permissions rp ON rp.role_id = ur.role_id\n    JOIN rbac_permissions perm ON perm.id = rp.permission_id\n    WHERE ur.user_id = auth.uid()\n      AND perm.resource = p_resource\n      AND perm.action   = p_action\n  ) INTO v_result;\n  RETURN v_result;\nEND;\n"
+    },
+    "roles": [
+      {
+        "bypass_rls": false,
+        "name": "anon",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "name": "authenticated",
+        "superuser": false
+      }
+    ],
+    "rpc_guard": {
+      "authenticated_inherits_owner": false,
+      "authenticated_schema_create": false,
+      "definition_sha256": "98a74892828adf24b78c06bf46ac7f5d3c73968cd6d675ef408b93138e4aa603",
+      "identity_arguments": "p_resource text, p_action text, p_target_id uuid, p_table text",
+      "identity_types": [
+        "text",
+        "text",
+        "uuid",
+        "text"
+      ],
+      "name": "_rpc_guard",
+      "owner": "supabase_admin",
+      "schema": "rbac",
+      "source": "\nDECLARE\n  v_row   JSONB;\n  v_table TEXT := COALESCE(p_table, p_resource || 's');\n  v_org_id UUID;\nBEGIN\n  IF NOT rbac.rbac_check(p_resource, p_action) THEN\n    RAISE EXCEPTION 'permission_denied: % on %', p_action, p_resource;\n  END IF;\n\n  EXECUTE format('SELECT to_jsonb(t) FROM %I t WHERE id = $1', v_table)\n    INTO v_row USING p_target_id;\n\n  IF v_row IS NULL THEN\n    RAISE EXCEPTION 'not_found: % % does not exist', p_resource, p_target_id;\n  END IF;\n\n  v_org_id := (v_row->>'org_id')::uuid;\n  IF v_org_id IS NOT NULL THEN\n    IF NOT rbac.in_org_scope(v_org_id, p_resource, p_action) THEN\n      RAISE EXCEPTION 'permission_denied: % out of org scope', p_resource;\n    END IF;\n  END IF;\n\n  RETURN v_row;\nEND;\n"
+    },
+    "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+    "snapshot_sha256": "b0a0e0d29147ffeb7ba75bc14bc9451f833ce71a1143b051b986adcb86fc0a9f",
+    "sourceUsage": {
+      "bindingRevision": "sha256:28fcf7b8102d69b70e62b9a4dda403c901bca2b225ae29a6cd2776c30d2665bd",
+      "calls": [
+        {
+          "callDigest": "sha256:0c6ae4b94ac91aeb3557a785e3b7e4ce4f35d1c78151c4548fe1f29a9fe26c89",
+          "file": "src/data/courseCategories.ts",
+          "kind": "table",
+          "line": 38,
+          "methods": [
+            "select",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:7bd13367037035207828596c7dec8535ac72198601beb14cc12cd6fbc248e05d",
+          "target": "course_categories"
+        },
+        {
+          "callDigest": "sha256:20f48b9feb701d7320d88b876d76718d1fc89aafdcc595be2d71c45088f60cad",
+          "file": "src/data/courseCategories.ts",
+          "kind": "table",
+          "line": 49,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:7bd13367037035207828596c7dec8535ac72198601beb14cc12cd6fbc248e05d",
+          "target": "course_categories"
+        },
+        {
+          "callDigest": "sha256:ffbaa4e332a09c76d044d11ce0fea3c0b11ea3e05d887c417876acda1281637a",
+          "file": "src/data/courseCategories.ts",
+          "kind": "table",
+          "line": 60,
+          "methods": [
+            "insert",
+            "select",
+            "single"
+          ],
+          "operation": "insert",
+          "sourceDigest": "sha256:7bd13367037035207828596c7dec8535ac72198601beb14cc12cd6fbc248e05d",
+          "target": "course_categories"
+        },
+        {
+          "callDigest": "sha256:a0f3161b0c350544dae9b4761d408fc7767047b29d4782dbff0dd7b72621a9db",
+          "file": "src/data/courseCategories.ts",
+          "kind": "table",
+          "line": 74,
+          "methods": [
+            "update",
+            "eq",
+            "eq",
+            "select",
+            "single"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:7bd13367037035207828596c7dec8535ac72198601beb14cc12cd6fbc248e05d",
+          "target": "course_categories"
+        },
+        {
+          "callDigest": "sha256:5f6b46e922a0bcd1af0271bcbcb1512f3476d1d7c4bec99e0c5a8aacf254b660",
+          "file": "src/data/courseCategories.ts",
+          "kind": "table",
+          "line": 87,
+          "methods": [
+            "update",
+            "eq",
+            "eq"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:7bd13367037035207828596c7dec8535ac72198601beb14cc12cd6fbc248e05d",
+          "target": "course_categories"
+        },
+        {
+          "callDigest": "sha256:d0ef114ccf345787d57d9ee408f18eaa50ece15fa434fad1dd9405cb9137d4f4",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 75,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:ae76e241a7f6fd893e42cde0580de1c74b056d9a20ad9c355decc5bc642bf0f4",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 92,
+          "methods": [
+            "select",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:fa0dcc5b8eb028ce73d19ff5e6fc4763228d6b1beb02bcc88aa4a3ecee211865",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 102,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:9c8ed92e48640a6eb17c7de3b8bb4335d496a98e55fbfcc6fe8693f2048d0163",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 115,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:fea2245f530efc9c5aee4c29c136919626b77a083297c53d00d0daf0c04afff9",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 126,
+          "methods": [
+            "insert",
+            "select",
+            "single"
+          ],
+          "operation": "insert",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:abc77d58481c7c33c2766b3ee3b2719525f3315fa3f6e530e747162ef4726f21",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 137,
+          "methods": [
+            "update",
+            "eq",
+            "eq",
+            "select",
+            "single"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:b7cc102914925144d5194b18ff3993ca7607a0416391b628d933f2614558f365",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 150,
+          "methods": [
+            "update",
+            "eq",
+            "eq"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:20ec087f9cc9137618cfd1e054f3842e4c276b572f7047696955b979e5c7e027",
+          "file": "src/data/lessons.ts",
+          "kind": "table",
+          "line": 42,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:077e1bf3ec8ca2f8b73ed91858ec147a312f7cdc830a7b04faa6a195bb94a9a2",
+          "target": "lessons"
+        },
+        {
+          "callDigest": "sha256:8b8a618bf8ca519f1d6937c8c2fe76d7384e5155027cd12c624e559a9e35fb1c",
+          "file": "src/data/lessons.ts",
+          "kind": "table",
+          "line": 54,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:077e1bf3ec8ca2f8b73ed91858ec147a312f7cdc830a7b04faa6a195bb94a9a2",
+          "target": "lessons"
+        },
+        {
+          "callDigest": "sha256:7f1daaecb4ad2a49d070fb60f57b148f0331ad1f68696dec1b5cb27931e2186f",
+          "file": "src/data/lessons.ts",
+          "kind": "table",
+          "line": 65,
+          "methods": [
+            "insert",
+            "select",
+            "single"
+          ],
+          "operation": "insert",
+          "sourceDigest": "sha256:077e1bf3ec8ca2f8b73ed91858ec147a312f7cdc830a7b04faa6a195bb94a9a2",
+          "target": "lessons"
+        },
+        {
+          "callDigest": "sha256:8ef9eace704b911a593c9b902056d352496cc7f99f55e666af48e53c3e6e82f8",
+          "file": "src/data/lessons.ts",
+          "kind": "table",
+          "line": 76,
+          "methods": [
+            "update",
+            "eq",
+            "eq",
+            "select",
+            "single"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:077e1bf3ec8ca2f8b73ed91858ec147a312f7cdc830a7b04faa6a195bb94a9a2",
+          "target": "lessons"
+        },
+        {
+          "callDigest": "sha256:c198ec0ace89275732e5cef36b5bfbb6aec23345aeca6e5be64b915c9007956a",
+          "file": "src/data/lessons.ts",
+          "kind": "table",
+          "line": 89,
+          "methods": [
+            "update",
+            "eq",
+            "eq"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:077e1bf3ec8ca2f8b73ed91858ec147a312f7cdc830a7b04faa6a195bb94a9a2",
+          "target": "lessons"
+        },
+        {
+          "callDigest": "sha256:736cc82206b3b3d247ff7b38d5fba06dbedb2d9f60b999c47807811925f3fa04",
+          "file": "src/data/surveyQuestions.ts",
+          "kind": "table",
+          "line": 36,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:351d337a63912db3aabef842492579d7aba097a344d53498e8449e80a1a11052",
+          "target": "survey_questions"
+        },
+        {
+          "callDigest": "sha256:621e2fc4187575245007f992ab54626b6c8f11678292c0a3714ed89b7cf802b5",
+          "file": "src/data/surveyResponses.ts",
+          "kind": "table",
+          "line": 143,
+          "methods": [
+            "insert"
+          ],
+          "operation": "insert",
+          "sourceDigest": "sha256:9410e74dd7fc5cf0030a9fe16043446618bf1f8efceff1c65ade74888f396b0d",
+          "target": "survey_responses"
+        },
+        {
+          "callDigest": "sha256:9c79e343d48b39eca7adfa3e5ddf9d9ce1de778f2d46c726a679d18b33d30e02",
+          "file": "src/data/surveyResponses.ts",
+          "kind": "table",
+          "line": 151,
+          "methods": [
+            "select",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:9410e74dd7fc5cf0030a9fe16043446618bf1f8efceff1c65ade74888f396b0d",
+          "target": "survey_responses"
+        },
+        {
+          "callDigest": "sha256:98bb8a1717b0a9af71b977875c3f27d089f3a4019771cc602cdf10931dcb4c17",
+          "file": "src/data/surveyResponses.ts",
+          "kind": "table",
+          "line": 162,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:9410e74dd7fc5cf0030a9fe16043446618bf1f8efceff1c65ade74888f396b0d",
+          "target": "survey_responses"
+        },
+        {
+          "callDigest": "sha256:66b8b2eb940b9990b59fc1eb84053d00cba5e1e43e8fe7e13288e2c8b89ce775",
+          "file": "src/data/surveyResponses.ts",
+          "kind": "table",
+          "line": 177,
+          "methods": [
+            "update",
+            "eq",
+            "eq",
+            "select",
+            "single"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:9410e74dd7fc5cf0030a9fe16043446618bf1f8efceff1c65ade74888f396b0d",
+          "target": "survey_responses"
+        },
+        {
+          "callDigest": "sha256:d1fce1be04a642896a23382c767326ce11a6dbeae55b754132bcd7b7b29c9498",
+          "file": "src/data/surveyResponses.ts",
+          "kind": "table",
+          "line": 190,
+          "methods": [
+            "update",
+            "eq",
+            "eq"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:9410e74dd7fc5cf0030a9fe16043446618bf1f8efceff1c65ade74888f396b0d",
+          "target": "survey_responses"
+        },
+        {
+          "callDigest": "sha256:11a60aab77c723e9a0111253653c79e1e6e19e3a2d115b0441445972cc98d7b9",
+          "file": "src/data/contactMessages.ts",
+          "kind": "table",
+          "line": 52,
+          "methods": [
+            "insert"
+          ],
+          "operation": "insert",
+          "sourceDigest": "sha256:ea61a084f9e4136305a1468c76cde45c07aef5e062e080a3c2e30f21e90c884b",
+          "target": "contact_messages"
+        },
+        {
+          "callDigest": "sha256:efaadf8062dd450af1abc5c824aebf1aca172a3ce695ef0ca45377d689a2f9dd",
+          "file": "src/data/contactMessages.ts",
+          "kind": "table",
+          "line": 58,
+          "methods": [
+            "select",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:ea61a084f9e4136305a1468c76cde45c07aef5e062e080a3c2e30f21e90c884b",
+          "target": "contact_messages"
+        },
+        {
+          "callDigest": "sha256:17811ef0f6d9045266158aac0b29cacc85e4138ff72037b53fc411a865cb2111",
+          "file": "src/data/contactMessages.ts",
+          "kind": "table",
+          "line": 69,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:ea61a084f9e4136305a1468c76cde45c07aef5e062e080a3c2e30f21e90c884b",
+          "target": "contact_messages"
+        },
+        {
+          "callDigest": "sha256:223f18237351c7b69c29857d12e8386af575ed1486343fa5907d328e9dacbb2d",
+          "file": "src/data/contactMessages.ts",
+          "kind": "table",
+          "line": 84,
+          "methods": [
+            "update",
+            "eq",
+            "eq",
+            "select",
+            "single"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:ea61a084f9e4136305a1468c76cde45c07aef5e062e080a3c2e30f21e90c884b",
+          "target": "contact_messages"
+        },
+        {
+          "callDigest": "sha256:c340ff6a15358a9c5936b5e2cae8dcca1720f3f124c1a65cfa03b4fd628a5936",
+          "file": "src/data/contactMessages.ts",
+          "kind": "table",
+          "line": 97,
+          "methods": [
+            "update",
+            "eq",
+            "eq"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:ea61a084f9e4136305a1468c76cde45c07aef5e062e080a3c2e30f21e90c884b",
+          "target": "contact_messages"
+        }
+      ],
+      "extractorVersion": "source-adoption-v1",
+      "moduleDependencies": {
+        "src/components/common/PageMeta.tsx": [],
+        "src/components/generated/BrandMark.tsx": [
+          "src/lib/utils.ts"
+        ],
+        "src/components/generated/CourseCard.tsx": [
+          "src/data/courses.ts"
+        ],
+        "src/components/generated/CourseVideo.tsx": [
+          "src/components/generated/VideoPlayer.tsx"
+        ],
+        "src/components/generated/Mascot.tsx": [
+          "src/lib/utils.ts"
+        ],
+        "src/components/generated/ScrollToTop.tsx": [],
+        "src/components/generated/SiteFooter.tsx": [
+          "src/components/generated/BrandMark.tsx",
+          "src/components/generated/brand-kit.tsx"
+        ],
+        "src/components/generated/SiteHeader.tsx": [
+          "src/components/generated/BrandMark.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/lib/utils.ts"
+        ],
+        "src/components/generated/VideoPlayer.tsx": [],
+        "src/components/generated/brand-kit.tsx": [
+          "src/lib/utils.ts"
+        ],
+        "src/data/contactMessages.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/data/courseCategories.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/data/courses.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/data/lessons.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/data/site.ts": [],
+        "src/data/surveyQuestions.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/data/surveyResponses.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/layout.tsx": [
+          "src/components/generated/ScrollToTop.tsx",
+          "src/components/generated/SiteFooter.tsx",
+          "src/components/generated/SiteHeader.tsx"
+        ],
+        "src/lib/courseProgress.ts": [],
+        "src/lib/supabase.ts": [],
+        "src/lib/utils.ts": [],
+        "src/main.tsx": [
+          "src/routes.tsx"
+        ],
+        "src/pages/Contact.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/Mascot.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/data/contactMessages.ts",
+          "src/data/site.ts",
+          "src/lib/utils.ts"
+        ],
+        "src/pages/CourseDetail.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/CourseCard.tsx",
+          "src/components/generated/CourseVideo.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/data/courseCategories.ts",
+          "src/data/courses.ts",
+          "src/data/lessons.ts",
+          "src/lib/courseProgress.ts"
+        ],
+        "src/pages/Courses.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/CourseCard.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/data/courseCategories.ts",
+          "src/data/courses.ts",
+          "src/lib/courseProgress.ts"
+        ],
+        "src/pages/Home.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/Mascot.tsx",
+          "src/components/generated/brand-kit.tsx"
+        ],
+        "src/pages/NotFound.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/Mascot.tsx",
+          "src/components/generated/brand-kit.tsx"
+        ],
+        "src/pages/Policy.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/Mascot.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/data/site.ts",
+          "src/lib/utils.ts"
+        ],
+        "src/pages/Survey.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/Mascot.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/data/site.ts",
+          "src/data/surveyQuestions.ts",
+          "src/data/surveyResponses.ts",
+          "src/lib/courseProgress.ts",
+          "src/lib/utils.ts"
+        ],
+        "src/routes.tsx": [
+          "src/layout.tsx",
+          "src/pages/Contact.tsx",
+          "src/pages/CourseDetail.tsx",
+          "src/pages/Courses.tsx",
+          "src/pages/Home.tsx",
+          "src/pages/NotFound.tsx",
+          "src/pages/Policy.tsx",
+          "src/pages/Survey.tsx"
+        ]
+      },
+      "processedUnits": [
+        "src/components/common/PageMeta.tsx",
+        "src/components/generated/BrandMark.tsx",
+        "src/components/generated/CourseCard.tsx",
+        "src/components/generated/CourseVideo.tsx",
+        "src/components/generated/Mascot.tsx",
+        "src/components/generated/ScrollToTop.tsx",
+        "src/components/generated/SiteFooter.tsx",
+        "src/components/generated/SiteHeader.tsx",
+        "src/components/generated/VideoPlayer.tsx",
+        "src/components/generated/brand-kit.tsx",
+        "src/data/contactMessages.ts",
+        "src/data/courseCategories.ts",
+        "src/data/courses.ts",
+        "src/data/lessons.ts",
+        "src/data/site.ts",
+        "src/data/surveyQuestions.ts",
+        "src/data/surveyResponses.ts",
+        "src/layout.tsx",
+        "src/lib/courseProgress.ts",
+        "src/lib/supabase.ts",
+        "src/lib/utils.ts",
+        "src/main.tsx",
+        "src/pages/Contact.tsx",
+        "src/pages/CourseDetail.tsx",
+        "src/pages/Courses.tsx",
+        "src/pages/Home.tsx",
+        "src/pages/NotFound.tsx",
+        "src/pages/Policy.tsx",
+        "src/pages/Survey.tsx",
+        "src/routes.tsx"
+      ],
+      "resources": [
+        {
+          "kind": "table",
+          "logicalId": "course_categories",
+          "namespace": "public",
+          "physicalId": "course_categories"
+        },
+        {
+          "kind": "table",
+          "logicalId": "courses",
+          "namespace": "public",
+          "physicalId": "courses"
+        },
+        {
+          "kind": "table",
+          "logicalId": "lessons",
+          "namespace": "public",
+          "physicalId": "lessons"
+        },
+        {
+          "kind": "table",
+          "logicalId": "survey_questions",
+          "namespace": "public",
+          "physicalId": "survey_questions"
+        },
+        {
+          "kind": "table",
+          "logicalId": "survey_responses",
+          "namespace": "public",
+          "physicalId": "survey_responses"
+        },
+        {
+          "kind": "table",
+          "logicalId": "contact_messages",
+          "namespace": "public",
+          "physicalId": "contact_messages"
+        }
+      ],
+      "sourceRevision": "sha256:b487b6c776b937cd6cd7f517a237b9cfced083496e302a000e55c82ec0b173df",
+      "status": "complete",
+      "unresolvedDependencies": [],
+      "version": 1
+    },
+    "status": "COMPLETE",
+    "tables": [
+      {
+        "auth_uid_dependencies": 0,
+        "authenticated_effective_privileges": {
+          "delete": false,
+          "insert": true,
+          "owns_table": false,
+          "schema_create": false,
+          "schema_usage": true,
+          "select": true,
+          "select_columns": [
+            "id",
+            "name",
+            "slug",
+            "description",
+            "sort_order",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "update": true,
+          "update_columns": [
+            "id",
+            "name",
+            "slug",
+            "description",
+            "sort_order",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        "columns": [
+          {
+            "default_expression": "gen_random_uuid()",
+            "generated": "",
+            "identity": "",
+            "name": "id",
+            "nullable": false,
+            "type": "uuid"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "name",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "slug",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "description",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "default_expression": "0",
+            "generated": "",
+            "identity": "",
+            "name": "sort_order",
+            "nullable": false,
+            "type": "integer"
+          },
+          {
+            "default_expression": "false",
+            "generated": "",
+            "identity": "",
+            "name": "is_deleted",
+            "nullable": false,
+            "type": "boolean"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "created_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "updated_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          }
+        ],
+        "constraints": [
+          {
+            "columns": [
+              "id"
+            ],
+            "definition": "PRIMARY KEY (id)",
+            "name": "course_categories_pkey",
+            "type": "p",
+            "validated": true
+          },
+          {
+            "columns": [
+              "slug"
+            ],
+            "definition": "UNIQUE (slug)",
+            "name": "course_categories_slug_key",
+            "type": "u",
+            "validated": true
+          }
+        ],
+        "external_function_dependencies": 1,
+        "external_read_function_dependencies": 4,
+        "grants": [
+          {
+            "grantable": false,
+            "grantee": "anon",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "UPDATE"
+          }
+        ],
+        "kind": "r",
+        "name": "course_categories",
+        "owner": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+        "policies": [
+          {
+            "check_expression": "rbac.rbac_check('course_category'::text, 'create'::text)",
+            "command": "a",
+            "name": "course_categories_insert_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ]
+          },
+          {
+            "command": "r",
+            "name": "course_categories_select_anon",
+            "permissive": true,
+            "roles": [
+              "anon"
+            ],
+            "using_expression": "(is_deleted = false)"
+          },
+          {
+            "command": "r",
+            "name": "course_categories_select_public_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "(is_deleted = false)"
+          },
+          {
+            "command": "r",
+            "name": "course_categories_select_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('course_category'::text, 'read'::text)"
+          },
+          {
+            "check_expression": "rbac.rbac_check('course_category'::text, 'update'::text)",
+            "command": "w",
+            "name": "course_categories_update_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('course_category'::text, 'update'::text)"
+          }
+        ],
+        "rls": {
+          "enabled": true,
+          "forced": false
+        },
+        "status": "COMPLETE",
+        "triggers": [
+          {
+            "definition": "CREATE TRIGGER trigger_update_course_categories_updated_at BEFORE UPDATE ON course_categories FOR EACH ROW EXECUTE FUNCTION fn_update_updated_at()",
+            "enabled": "O",
+            "function_oid": 2839547,
+            "name": "trigger_update_course_categories_updated_at"
+          }
+        ],
+        "views": []
+      },
+      {
+        "auth_uid_dependencies": 0,
+        "authenticated_effective_privileges": {
+          "delete": false,
+          "insert": true,
+          "owns_table": false,
+          "schema_create": false,
+          "schema_usage": true,
+          "select": true,
+          "select_columns": [
+            "id",
+            "title",
+            "slug",
+            "category_id",
+            "summary",
+            "description",
+            "key_points",
+            "suitable_for",
+            "cover_url",
+            "video_url",
+            "duration",
+            "instructor",
+            "sort_order",
+            "is_published",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "update": true,
+          "update_columns": [
+            "id",
+            "title",
+            "slug",
+            "category_id",
+            "summary",
+            "description",
+            "key_points",
+            "suitable_for",
+            "cover_url",
+            "video_url",
+            "duration",
+            "instructor",
+            "sort_order",
+            "is_published",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        "columns": [
+          {
+            "default_expression": "gen_random_uuid()",
+            "generated": "",
+            "identity": "",
+            "name": "id",
+            "nullable": false,
+            "type": "uuid"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "title",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "slug",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "category_id",
+            "nullable": true,
+            "type": "uuid"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "summary",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "description",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "default_expression": "''::text",
+            "generated": "",
+            "identity": "",
+            "name": "key_points",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "suitable_for",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "cover_url",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "video_url",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "duration",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "instructor",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "default_expression": "0",
+            "generated": "",
+            "identity": "",
+            "name": "sort_order",
+            "nullable": false,
+            "type": "integer"
+          },
+          {
+            "default_expression": "true",
+            "generated": "",
+            "identity": "",
+            "name": "is_published",
+            "nullable": false,
+            "type": "boolean"
+          },
+          {
+            "default_expression": "false",
+            "generated": "",
+            "identity": "",
+            "name": "is_deleted",
+            "nullable": false,
+            "type": "boolean"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "created_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "updated_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          }
+        ],
+        "constraints": [
+          {
+            "columns": [
+              "category_id"
+            ],
+            "definition": "FOREIGN KEY (category_id) REFERENCES course_categories(id) ON DELETE SET NULL",
+            "name": "courses_category_id_fkey",
+            "referenced_columns": [
+              "id"
+            ],
+            "referenced_schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+            "referenced_table": "course_categories",
+            "type": "f",
+            "validated": true
+          },
+          {
+            "columns": [
+              "id"
+            ],
+            "definition": "PRIMARY KEY (id)",
+            "name": "courses_pkey",
+            "type": "p",
+            "validated": true
+          },
+          {
+            "columns": [
+              "slug"
+            ],
+            "definition": "UNIQUE (slug)",
+            "name": "courses_slug_key",
+            "type": "u",
+            "validated": true
+          }
+        ],
+        "external_function_dependencies": 1,
+        "external_read_function_dependencies": 4,
+        "grants": [
+          {
+            "grantable": false,
+            "grantee": "anon",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "UPDATE"
+          }
+        ],
+        "kind": "r",
+        "name": "courses",
+        "owner": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+        "policies": [
+          {
+            "check_expression": "rbac.rbac_check('course'::text, 'create'::text)",
+            "command": "a",
+            "name": "courses_insert_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ]
+          },
+          {
+            "command": "r",
+            "name": "courses_select_anon",
+            "permissive": true,
+            "roles": [
+              "anon"
+            ],
+            "using_expression": "((is_published = true) AND (is_deleted = false))"
+          },
+          {
+            "command": "r",
+            "name": "courses_select_public_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "((is_published = true) AND (is_deleted = false))"
+          },
+          {
+            "command": "r",
+            "name": "courses_select_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('course'::text, 'read'::text)"
+          },
+          {
+            "check_expression": "rbac.rbac_check('course'::text, 'update'::text)",
+            "command": "w",
+            "name": "courses_update_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('course'::text, 'update'::text)"
+          }
+        ],
+        "rls": {
+          "enabled": true,
+          "forced": false
+        },
+        "status": "COMPLETE",
+        "triggers": [
+          {
+            "definition": "CREATE TRIGGER trigger_update_courses_updated_at BEFORE UPDATE ON courses FOR EACH ROW EXECUTE FUNCTION fn_update_updated_at()",
+            "enabled": "O",
+            "function_oid": 2839547,
+            "name": "trigger_update_courses_updated_at"
+          }
+        ],
+        "views": []
+      },
+      {
+        "auth_uid_dependencies": 0,
+        "authenticated_effective_privileges": {
+          "delete": false,
+          "insert": true,
+          "owns_table": false,
+          "schema_create": false,
+          "schema_usage": true,
+          "select": true,
+          "select_columns": [
+            "id",
+            "course_id",
+            "title",
+            "duration",
+            "video_url",
+            "sort_order",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "update": true,
+          "update_columns": [
+            "id",
+            "course_id",
+            "title",
+            "duration",
+            "video_url",
+            "sort_order",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        "columns": [
+          {
+            "default_expression": "gen_random_uuid()",
+            "generated": "",
+            "identity": "",
+            "name": "id",
+            "nullable": false,
+            "type": "uuid"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "course_id",
+            "nullable": false,
+            "type": "uuid"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "title",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "duration",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "video_url",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "default_expression": "0",
+            "generated": "",
+            "identity": "",
+            "name": "sort_order",
+            "nullable": false,
+            "type": "integer"
+          },
+          {
+            "default_expression": "false",
+            "generated": "",
+            "identity": "",
+            "name": "is_deleted",
+            "nullable": false,
+            "type": "boolean"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "created_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "updated_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          }
+        ],
+        "constraints": [
+          {
+            "columns": [
+              "course_id"
+            ],
+            "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE",
+            "name": "lessons_course_id_fkey",
+            "referenced_columns": [
+              "id"
+            ],
+            "referenced_schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+            "referenced_table": "courses",
+            "type": "f",
+            "validated": true
+          },
+          {
+            "columns": [
+              "id"
+            ],
+            "definition": "PRIMARY KEY (id)",
+            "name": "lessons_pkey",
+            "type": "p",
+            "validated": true
+          }
+        ],
+        "external_function_dependencies": 1,
+        "external_read_function_dependencies": 4,
+        "grants": [
+          {
+            "grantable": false,
+            "grantee": "anon",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "UPDATE"
+          }
+        ],
+        "kind": "r",
+        "name": "lessons",
+        "owner": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+        "policies": [
+          {
+            "check_expression": "rbac.rbac_check('lesson'::text, 'create'::text)",
+            "command": "a",
+            "name": "lessons_insert_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ]
+          },
+          {
+            "command": "r",
+            "name": "lessons_select_anon",
+            "permissive": true,
+            "roles": [
+              "anon"
+            ],
+            "using_expression": "((is_deleted = false) AND (EXISTS ( SELECT 1\n   FROM courses c\n  WHERE ((c.id = lessons.course_id) AND (c.is_published = true) AND (c.is_deleted = false)))))"
+          },
+          {
+            "command": "r",
+            "name": "lessons_select_public_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "((is_deleted = false) AND (EXISTS ( SELECT 1\n   FROM courses c\n  WHERE ((c.id = lessons.course_id) AND (c.is_published = true) AND (c.is_deleted = false)))))"
+          },
+          {
+            "command": "r",
+            "name": "lessons_select_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('lesson'::text, 'read'::text)"
+          },
+          {
+            "check_expression": "rbac.rbac_check('lesson'::text, 'update'::text)",
+            "command": "w",
+            "name": "lessons_update_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('lesson'::text, 'update'::text)"
+          }
+        ],
+        "rls": {
+          "enabled": true,
+          "forced": false
+        },
+        "status": "COMPLETE",
+        "triggers": [
+          {
+            "definition": "CREATE TRIGGER trigger_update_lessons_updated_at BEFORE UPDATE ON lessons FOR EACH ROW EXECUTE FUNCTION fn_update_updated_at()",
+            "enabled": "O",
+            "function_oid": 2839547,
+            "name": "trigger_update_lessons_updated_at"
+          }
+        ],
+        "views": []
+      },
+      {
+        "auth_uid_dependencies": 0,
+        "authenticated_effective_privileges": {
+          "delete": false,
+          "insert": true,
+          "owns_table": false,
+          "schema_create": false,
+          "schema_usage": true,
+          "select": true,
+          "select_columns": [
+            "id",
+            "question_text",
+            "question_type",
+            "options",
+            "help_text",
+            "sort_order",
+            "is_active",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "update": true,
+          "update_columns": [
+            "id",
+            "question_text",
+            "question_type",
+            "options",
+            "help_text",
+            "sort_order",
+            "is_active",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        "columns": [
+          {
+            "default_expression": "gen_random_uuid()",
+            "generated": "",
+            "identity": "",
+            "name": "id",
+            "nullable": false,
+            "type": "uuid"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "question_text",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "default_expression": "'choice'::text",
+            "generated": "",
+            "identity": "",
+            "name": "question_type",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "default_expression": "'是,否,不确定'::text",
+            "generated": "",
+            "identity": "",
+            "name": "options",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "help_text",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "default_expression": "0",
+            "generated": "",
+            "identity": "",
+            "name": "sort_order",
+            "nullable": false,
+            "type": "integer"
+          },
+          {
+            "default_expression": "true",
+            "generated": "",
+            "identity": "",
+            "name": "is_active",
+            "nullable": false,
+            "type": "boolean"
+          },
+          {
+            "default_expression": "false",
+            "generated": "",
+            "identity": "",
+            "name": "is_deleted",
+            "nullable": false,
+            "type": "boolean"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "created_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "updated_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          }
+        ],
+        "constraints": [
+          {
+            "columns": [
+              "id"
+            ],
+            "definition": "PRIMARY KEY (id)",
+            "name": "survey_questions_pkey",
+            "type": "p",
+            "validated": true
+          },
+          {
+            "columns": [
+              "question_type"
+            ],
+            "definition": "CHECK (question_type = ANY (ARRAY['choice'::text, 'text'::text]))",
+            "name": "survey_questions_question_type_check",
+            "type": "c",
+            "validated": true
+          }
+        ],
+        "external_function_dependencies": 1,
+        "external_read_function_dependencies": 4,
+        "grants": [
+          {
+            "grantable": false,
+            "grantee": "anon",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "UPDATE"
+          }
+        ],
+        "kind": "r",
+        "name": "survey_questions",
+        "owner": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+        "policies": [
+          {
+            "check_expression": "rbac.rbac_check('survey_question'::text, 'create'::text)",
+            "command": "a",
+            "name": "survey_questions_insert_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ]
+          },
+          {
+            "command": "r",
+            "name": "survey_questions_select_anon",
+            "permissive": true,
+            "roles": [
+              "anon"
+            ],
+            "using_expression": "((is_active = true) AND (is_deleted = false))"
+          },
+          {
+            "command": "r",
+            "name": "survey_questions_select_public_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "((is_active = true) AND (is_deleted = false))"
+          },
+          {
+            "command": "r",
+            "name": "survey_questions_select_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('survey_question'::text, 'read'::text)"
+          },
+          {
+            "check_expression": "rbac.rbac_check('survey_question'::text, 'update'::text)",
+            "command": "w",
+            "name": "survey_questions_update_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('survey_question'::text, 'update'::text)"
+          }
+        ],
+        "rls": {
+          "enabled": true,
+          "forced": false
+        },
+        "status": "COMPLETE",
+        "triggers": [
+          {
+            "definition": "CREATE TRIGGER trigger_update_survey_questions_updated_at BEFORE UPDATE ON survey_questions FOR EACH ROW EXECUTE FUNCTION fn_update_updated_at()",
+            "enabled": "O",
+            "function_oid": 2839547,
+            "name": "trigger_update_survey_questions_updated_at"
+          }
+        ],
+        "views": []
+      },
+      {
+        "auth_uid_dependencies": 0,
+        "authenticated_effective_privileges": {
+          "delete": false,
+          "insert": false,
+          "owns_table": false,
+          "schema_create": false,
+          "schema_usage": true,
+          "select": true,
+          "select_columns": [
+            "id",
+            "name",
+            "phone",
+            "wechat",
+            "city",
+            "game_experience",
+            "interest_areas",
+            "availability",
+            "willingness",
+            "message",
+            "consent",
+            "source",
+            "status",
+            "is_deleted",
+            "created_at",
+            "updated_at",
+            "answers"
+          ],
+          "update": true,
+          "update_columns": [
+            "id",
+            "name",
+            "phone",
+            "wechat",
+            "city",
+            "game_experience",
+            "interest_areas",
+            "availability",
+            "willingness",
+            "message",
+            "consent",
+            "source",
+            "status",
+            "is_deleted",
+            "created_at",
+            "updated_at",
+            "answers"
+          ]
+        },
+        "columns": [
+          {
+            "default_expression": "gen_random_uuid()",
+            "generated": "",
+            "identity": "",
+            "name": "id",
+            "nullable": false,
+            "type": "uuid"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "name",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "phone",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "wechat",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "city",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "game_experience",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "default_expression": "''::text",
+            "generated": "",
+            "identity": "",
+            "name": "interest_areas",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "availability",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "willingness",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "message",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "default_expression": "false",
+            "generated": "",
+            "identity": "",
+            "name": "consent",
+            "nullable": false,
+            "type": "boolean"
+          },
+          {
+            "default_expression": "'web'::text",
+            "generated": "",
+            "identity": "",
+            "name": "source",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "default_expression": "'新提交'::text",
+            "generated": "",
+            "identity": "",
+            "name": "status",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "default_expression": "false",
+            "generated": "",
+            "identity": "",
+            "name": "is_deleted",
+            "nullable": false,
+            "type": "boolean"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "created_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "updated_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          },
+          {
+            "default_expression": "'[]'::text",
+            "generated": "",
+            "identity": "",
+            "name": "answers",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "constraints": [
+          {
+            "columns": [
+              "wechat"
+            ],
+            "definition": "CHECK (btrim(wechat) <> ''::text)",
+            "name": "chk_survey_responses_wechat_not_blank",
+            "type": "c",
+            "validated": true
+          },
+          {
+            "columns": [
+              "id"
+            ],
+            "definition": "PRIMARY KEY (id)",
+            "name": "survey_responses_pkey",
+            "type": "p",
+            "validated": true
+          },
+          {
+            "columns": [
+              "willingness"
+            ],
+            "definition": "CHECK (willingness = ANY (ARRAY['愿意'::text, '考虑中'::text, '暂不愿意'::text]))",
+            "name": "survey_responses_willingness_check",
+            "type": "c",
+            "validated": true
+          }
+        ],
+        "external_function_dependencies": 1,
+        "external_read_function_dependencies": 3,
+        "grants": [
+          {
+            "grantable": false,
+            "grantee": "anon",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "UPDATE"
+          }
+        ],
+        "kind": "r",
+        "name": "survey_responses",
+        "owner": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+        "policies": [
+          {
+            "check_expression": "((consent = true) AND (length(TRIM(BOTH FROM name)) > 0) AND (length(TRIM(BOTH FROM wechat)) > 0))",
+            "command": "a",
+            "name": "survey_responses_insert_anon",
+            "permissive": true,
+            "roles": [
+              "anon"
+            ]
+          },
+          {
+            "command": "r",
+            "name": "survey_responses_select_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('survey_response'::text, 'read'::text)"
+          },
+          {
+            "check_expression": "rbac.rbac_check('survey_response'::text, 'update'::text)",
+            "command": "w",
+            "name": "survey_responses_update_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('survey_response'::text, 'update'::text)"
+          }
+        ],
+        "rls": {
+          "enabled": true,
+          "forced": false
+        },
+        "status": "COMPLETE",
+        "triggers": [
+          {
+            "definition": "CREATE TRIGGER trigger_update_survey_responses_updated_at BEFORE UPDATE ON survey_responses FOR EACH ROW EXECUTE FUNCTION fn_update_updated_at()",
+            "enabled": "O",
+            "function_oid": 2839547,
+            "name": "trigger_update_survey_responses_updated_at"
+          }
+        ],
+        "views": []
+      },
+      {
+        "auth_uid_dependencies": 0,
+        "authenticated_effective_privileges": {
+          "delete": false,
+          "insert": false,
+          "owns_table": false,
+          "schema_create": false,
+          "schema_usage": true,
+          "select": true,
+          "select_columns": [
+            "id",
+            "name",
+            "contact",
+            "topic",
+            "message",
+            "status",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "update": true,
+          "update_columns": [
+            "id",
+            "name",
+            "contact",
+            "topic",
+            "message",
+            "status",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ]
+        },
+        "columns": [
+          {
+            "default_expression": "gen_random_uuid()",
+            "generated": "",
+            "identity": "",
+            "name": "id",
+            "nullable": false,
+            "type": "uuid"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "name",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "contact",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "topic",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "generated": "",
+            "identity": "",
+            "name": "message",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "default_expression": "'新留言'::text",
+            "generated": "",
+            "identity": "",
+            "name": "status",
+            "nullable": false,
+            "type": "text"
+          },
+          {
+            "default_expression": "false",
+            "generated": "",
+            "identity": "",
+            "name": "is_deleted",
+            "nullable": false,
+            "type": "boolean"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "created_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          },
+          {
+            "default_expression": "now()",
+            "generated": "",
+            "identity": "",
+            "name": "updated_at",
+            "nullable": false,
+            "type": "timestamp with time zone"
+          }
+        ],
+        "constraints": [
+          {
+            "columns": [
+              "id"
+            ],
+            "definition": "PRIMARY KEY (id)",
+            "name": "contact_messages_pkey",
+            "type": "p",
+            "validated": true
+          }
+        ],
+        "external_function_dependencies": 1,
+        "external_read_function_dependencies": 3,
+        "grants": [
+          {
+            "grantable": false,
+            "grantee": "anon",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticated",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "authenticator",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "service_role",
+            "privilege": "UPDATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "DELETE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "INSERT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "REFERENCES"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "SELECT"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRIGGER"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "TRUNCATE"
+          },
+          {
+            "grantable": false,
+            "grantee": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+            "privilege": "UPDATE"
+          }
+        ],
+        "kind": "r",
+        "name": "contact_messages",
+        "owner": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_role",
+        "policies": [
+          {
+            "check_expression": "((length(TRIM(BOTH FROM name)) > 0) AND (length(TRIM(BOTH FROM contact)) >= 5) AND (length(TRIM(BOTH FROM message)) > 0))",
+            "command": "a",
+            "name": "contact_messages_insert_anon",
+            "permissive": true,
+            "roles": [
+              "anon"
+            ]
+          },
+          {
+            "command": "r",
+            "name": "contact_messages_select_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('contact_message'::text, 'read'::text)"
+          },
+          {
+            "check_expression": "rbac.rbac_check('contact_message'::text, 'update'::text)",
+            "command": "w",
+            "name": "contact_messages_update_rbac_authenticated",
+            "permissive": true,
+            "roles": [
+              "authenticated"
+            ],
+            "using_expression": "rbac.rbac_check('contact_message'::text, 'update'::text)"
+          }
+        ],
+        "rls": {
+          "enabled": true,
+          "forced": false
+        },
+        "status": "COMPLETE",
+        "triggers": [
+          {
+            "definition": "CREATE TRIGGER trigger_update_contact_messages_updated_at BEFORE UPDATE ON contact_messages FOR EACH ROW EXECUTE FUNCTION fn_update_updated_at()",
+            "enabled": "O",
+            "function_oid": 2839547,
+            "name": "trigger_update_contact_messages_updated_at"
+          }
+        ],
+        "views": []
+      }
+    ],
+    "tenant_id": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99",
+    "version": 1
+  },
+  "kind": "source-adoption-readback-v1",
+  "plan": {
+    "backend_changes": [],
+    "binding_status": "BOUND",
+    "created_at": "2026-12-14T08:02:29.561672229Z",
+    "decision_notes": {
+      "entities": {
+        "contact_message": {
+          "rowScope": "all"
+        },
+        "course": {
+          "rowScope": "all"
+        },
+        "course_category": {
+          "rowScope": "all"
+        },
+        "lesson": {
+          "rowScope": "all"
+        },
+        "survey_question": {
+          "rowScope": "all"
+        },
+        "survey_response": {
+          "rowScope": "all"
+        }
+      }
+    },
+    "decisions": {},
+    "definitions_sha256": "sha256:5028cd9ce38d9ecdf0337b0e3431f6fc4f2bd1de92201bf27ef67954c3b1404a",
+    "entities": [
+      {
+        "actions": {
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:c6510606493a539a274ebb8443152133187207e246e8114a966a4830f33c490d",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "course_category"
+            },
+            "readableFields": [
+              "id",
+              "name",
+              "slug",
+              "description",
+              "sort_order",
+              "is_deleted",
+              "created_at",
+              "updated_at"
+            ],
+            "rowScope": "all",
+            "table": "course_categories"
+          }
+        },
+        "adminRoutes": {
+          "detail": "/admin/managed/course_category/:recordId",
+          "list": "/admin/managed/course_category"
+        },
+        "deferredActions": [
+          "create",
+          "update"
+        ],
+        "enabledActions": [
+          "read"
+        ],
+        "evidenceRefs": [
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+          "server:source-select:sha256:c6510606493a539a274ebb8443152133187207e246e8114a966a4830f33c490d"
+        ],
+        "fields": [
+          {
+            "editable": false,
+            "key": "id",
+            "label": "id",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "name",
+            "label": "name",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "slug",
+            "label": "slug",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "description",
+            "label": "description",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "sort_order",
+            "label": "sort_order",
+            "type": "number"
+          },
+          {
+            "editable": false,
+            "key": "is_deleted",
+            "label": "is_deleted",
+            "type": "boolean"
+          },
+          {
+            "editable": false,
+            "key": "created_at",
+            "label": "created_at",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "updated_at",
+            "label": "updated_at",
+            "type": "text"
+          }
+        ],
+        "id": "course_category",
+        "label": "课程分类",
+        "lifecycle": {
+          "mode": "none"
+        },
+        "primaryKey": "id",
+        "primaryKeyType": "uuid",
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:c6510606493a539a274ebb8443152133187207e246e8114a966a4830f33c490d",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "course_category"
+          },
+          "readableFields": [
+            "id",
+            "name",
+            "slug",
+            "description",
+            "sort_order",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "course_categories"
+        },
+        "requiredActions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "resource": "course_category",
+        "source": {
+          "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+          "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+        },
+        "sourceMode": "existing",
+        "table": "course_categories"
+      },
+      {
+        "actions": {
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:f0ee155e302f5decda350867d3eef2fe28d924c2e156c885f415302c4a0ac18a",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "course"
+            },
+            "readableFields": [
+              "id",
+              "title",
+              "slug",
+              "category_id",
+              "summary",
+              "description",
+              "key_points",
+              "suitable_for",
+              "cover_url",
+              "video_url",
+              "duration",
+              "instructor",
+              "sort_order",
+              "is_published",
+              "is_deleted",
+              "created_at",
+              "updated_at"
+            ],
+            "rowScope": "all",
+            "table": "courses"
+          }
+        },
+        "adminRoutes": {
+          "detail": "/admin/managed/course/:recordId",
+          "list": "/admin/managed/course"
+        },
+        "deferredActions": [
+          "create",
+          "update"
+        ],
+        "enabledActions": [
+          "read"
+        ],
+        "evidenceRefs": [
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+          "server:source-select:sha256:f0ee155e302f5decda350867d3eef2fe28d924c2e156c885f415302c4a0ac18a"
+        ],
+        "fields": [
+          {
+            "editable": false,
+            "key": "id",
+            "label": "id",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "title",
+            "label": "title",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "slug",
+            "label": "slug",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "category_id",
+            "label": "category_id",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "summary",
+            "label": "summary",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "description",
+            "label": "description",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "key_points",
+            "label": "key_points",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "suitable_for",
+            "label": "suitable_for",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "cover_url",
+            "label": "cover_url",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "video_url",
+            "label": "video_url",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "duration",
+            "label": "duration",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "instructor",
+            "label": "instructor",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "sort_order",
+            "label": "sort_order",
+            "type": "number"
+          },
+          {
+            "editable": false,
+            "key": "is_published",
+            "label": "is_published",
+            "type": "boolean"
+          },
+          {
+            "editable": false,
+            "key": "is_deleted",
+            "label": "is_deleted",
+            "type": "boolean"
+          },
+          {
+            "editable": false,
+            "key": "created_at",
+            "label": "created_at",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "updated_at",
+            "label": "updated_at",
+            "type": "text"
+          }
+        ],
+        "id": "course",
+        "label": "课程",
+        "lifecycle": {
+          "mode": "none"
+        },
+        "primaryKey": "id",
+        "primaryKeyType": "uuid",
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:f0ee155e302f5decda350867d3eef2fe28d924c2e156c885f415302c4a0ac18a",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "course"
+          },
+          "readableFields": [
+            "id",
+            "title",
+            "slug",
+            "category_id",
+            "summary",
+            "description",
+            "key_points",
+            "suitable_for",
+            "cover_url",
+            "video_url",
+            "duration",
+            "instructor",
+            "sort_order",
+            "is_published",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "courses"
+        },
+        "requiredActions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "resource": "course",
+        "source": {
+          "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+          "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+        },
+        "sourceMode": "existing",
+        "table": "courses"
+      },
+      {
+        "actions": {
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:198a58bd931ab1113fe13bbb93f28c553c94fdc74fc7c6194ae02e171c15c459",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "lesson"
+            },
+            "readableFields": [
+              "id",
+              "course_id",
+              "title",
+              "duration",
+              "video_url",
+              "sort_order",
+              "is_deleted",
+              "created_at",
+              "updated_at"
+            ],
+            "rowScope": "all",
+            "table": "lessons"
+          }
+        },
+        "adminRoutes": {
+          "detail": "/admin/managed/lesson/:recordId",
+          "list": "/admin/managed/lesson"
+        },
+        "deferredActions": [
+          "create",
+          "update"
+        ],
+        "enabledActions": [
+          "read"
+        ],
+        "evidenceRefs": [
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+          "server:source-select:sha256:198a58bd931ab1113fe13bbb93f28c553c94fdc74fc7c6194ae02e171c15c459"
+        ],
+        "fields": [
+          {
+            "editable": false,
+            "key": "id",
+            "label": "id",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "course_id",
+            "label": "course_id",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "title",
+            "label": "title",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "duration",
+            "label": "duration",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "video_url",
+            "label": "video_url",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "sort_order",
+            "label": "sort_order",
+            "type": "number"
+          },
+          {
+            "editable": false,
+            "key": "is_deleted",
+            "label": "is_deleted",
+            "type": "boolean"
+          },
+          {
+            "editable": false,
+            "key": "created_at",
+            "label": "created_at",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "updated_at",
+            "label": "updated_at",
+            "type": "text"
+          }
+        ],
+        "id": "lesson",
+        "label": "课时",
+        "lifecycle": {
+          "mode": "none"
+        },
+        "primaryKey": "id",
+        "primaryKeyType": "uuid",
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:198a58bd931ab1113fe13bbb93f28c553c94fdc74fc7c6194ae02e171c15c459",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "lesson"
+          },
+          "readableFields": [
+            "id",
+            "course_id",
+            "title",
+            "duration",
+            "video_url",
+            "sort_order",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "lessons"
+        },
+        "requiredActions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "resource": "lesson",
+        "source": {
+          "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+          "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+        },
+        "sourceMode": "existing",
+        "table": "lessons"
+      },
+      {
+        "actions": {
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:fb960217409e7f27bf152800bdb563d99df793502de273a261e9449bf5b4b181",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "survey_question"
+            },
+            "readableFields": [
+              "id",
+              "question_text",
+              "question_type",
+              "options",
+              "help_text",
+              "sort_order",
+              "is_active",
+              "is_deleted",
+              "created_at",
+              "updated_at"
+            ],
+            "rowScope": "all",
+            "table": "survey_questions"
+          }
+        },
+        "adminRoutes": {
+          "detail": "/admin/managed/survey_question/:recordId",
+          "list": "/admin/managed/survey_question"
+        },
+        "deferredActions": [
+          "create",
+          "update"
+        ],
+        "enabledActions": [
+          "read"
+        ],
+        "evidenceRefs": [
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+          "server:source-select:sha256:fb960217409e7f27bf152800bdb563d99df793502de273a261e9449bf5b4b181"
+        ],
+        "fields": [
+          {
+            "editable": false,
+            "key": "id",
+            "label": "id",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "question_text",
+            "label": "question_text",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "question_type",
+            "label": "question_type",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "options",
+            "label": "options",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "help_text",
+            "label": "help_text",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "sort_order",
+            "label": "sort_order",
+            "type": "number"
+          },
+          {
+            "editable": false,
+            "key": "is_active",
+            "label": "is_active",
+            "type": "boolean"
+          },
+          {
+            "editable": false,
+            "key": "is_deleted",
+            "label": "is_deleted",
+            "type": "boolean"
+          },
+          {
+            "editable": false,
+            "key": "created_at",
+            "label": "created_at",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "updated_at",
+            "label": "updated_at",
+            "type": "text"
+          }
+        ],
+        "id": "survey_question",
+        "label": "入职申请题库",
+        "lifecycle": {
+          "mode": "none"
+        },
+        "primaryKey": "id",
+        "primaryKeyType": "uuid",
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:fb960217409e7f27bf152800bdb563d99df793502de273a261e9449bf5b4b181",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "survey_question"
+          },
+          "readableFields": [
+            "id",
+            "question_text",
+            "question_type",
+            "options",
+            "help_text",
+            "sort_order",
+            "is_active",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "survey_questions"
+        },
+        "requiredActions": [
+          "read",
+          "create",
+          "update"
+        ],
+        "resource": "survey_question",
+        "source": {
+          "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+          "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+        },
+        "sourceMode": "existing",
+        "table": "survey_questions"
+      },
+      {
+        "actions": {
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:94b1b1b742fb6965715ae3f54d2d19e02c0763e726f6badd7fcd9f1fe0f0d93e",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "survey_response"
+            },
+            "readableFields": [
+              "id",
+              "name",
+              "phone",
+              "wechat",
+              "city",
+              "game_experience",
+              "interest_areas",
+              "availability",
+              "willingness",
+              "message",
+              "consent",
+              "source",
+              "status",
+              "is_deleted",
+              "created_at",
+              "updated_at",
+              "answers"
+            ],
+            "rowScope": "all",
+            "table": "survey_responses"
+          }
+        },
+        "adminRoutes": {
+          "detail": "/admin/managed/survey_response/:recordId",
+          "list": "/admin/managed/survey_response"
+        },
+        "deferredActions": [
+          "update"
+        ],
+        "enabledActions": [
+          "read"
+        ],
+        "evidenceRefs": [
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+          "server:source-select:sha256:94b1b1b742fb6965715ae3f54d2d19e02c0763e726f6badd7fcd9f1fe0f0d93e"
+        ],
+        "fields": [
+          {
+            "editable": false,
+            "key": "id",
+            "label": "id",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "name",
+            "label": "name",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "phone",
+            "label": "phone",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "wechat",
+            "label": "wechat",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "city",
+            "label": "city",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "game_experience",
+            "label": "game_experience",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "interest_areas",
+            "label": "interest_areas",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "availability",
+            "label": "availability",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "willingness",
+            "label": "willingness",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "message",
+            "label": "message",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "consent",
+            "label": "consent",
+            "type": "boolean"
+          },
+          {
+            "editable": false,
+            "key": "source",
+            "label": "source",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "status",
+            "label": "status",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "is_deleted",
+            "label": "is_deleted",
+            "type": "boolean"
+          },
+          {
+            "editable": false,
+            "key": "created_at",
+            "label": "created_at",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "updated_at",
+            "label": "updated_at",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "answers",
+            "label": "answers",
+            "type": "text"
+          }
+        ],
+        "id": "survey_response",
+        "label": "入职申请记录",
+        "lifecycle": {
+          "mode": "none"
+        },
+        "primaryKey": "id",
+        "primaryKeyType": "uuid",
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:94b1b1b742fb6965715ae3f54d2d19e02c0763e726f6badd7fcd9f1fe0f0d93e",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "survey_response"
+          },
+          "readableFields": [
+            "id",
+            "name",
+            "phone",
+            "wechat",
+            "city",
+            "game_experience",
+            "interest_areas",
+            "availability",
+            "willingness",
+            "message",
+            "consent",
+            "source",
+            "status",
+            "is_deleted",
+            "created_at",
+            "updated_at",
+            "answers"
+          ],
+          "rowScope": "all",
+          "table": "survey_responses"
+        },
+        "requiredActions": [
+          "read",
+          "update"
+        ],
+        "resource": "survey_response",
+        "source": {
+          "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+          "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+        },
+        "sourceMode": "existing",
+        "table": "survey_responses"
+      },
+      {
+        "actions": {
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:b3ebb582240eaaabba038af7db88d291815649904659940b95a9504e784f6916",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "contact_message"
+            },
+            "readableFields": [
+              "id",
+              "name",
+              "contact",
+              "topic",
+              "message",
+              "status",
+              "is_deleted",
+              "created_at",
+              "updated_at"
+            ],
+            "rowScope": "all",
+            "table": "contact_messages"
+          }
+        },
+        "adminRoutes": {
+          "detail": "/admin/managed/contact_message/:recordId",
+          "list": "/admin/managed/contact_message"
+        },
+        "deferredActions": [
+          "update"
+        ],
+        "enabledActions": [
+          "read"
+        ],
+        "evidenceRefs": [
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+          "server:source-select:sha256:b3ebb582240eaaabba038af7db88d291815649904659940b95a9504e784f6916"
+        ],
+        "fields": [
+          {
+            "editable": false,
+            "key": "id",
+            "label": "id",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "name",
+            "label": "name",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "contact",
+            "label": "contact",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "topic",
+            "label": "topic",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "message",
+            "label": "message",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "status",
+            "label": "status",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "is_deleted",
+            "label": "is_deleted",
+            "type": "boolean"
+          },
+          {
+            "editable": false,
+            "key": "created_at",
+            "label": "created_at",
+            "type": "text"
+          },
+          {
+            "editable": false,
+            "key": "updated_at",
+            "label": "updated_at",
+            "type": "text"
+          }
+        ],
+        "id": "contact_message",
+        "label": "联系留言",
+        "lifecycle": {
+          "mode": "none"
+        },
+        "primaryKey": "id",
+        "primaryKeyType": "uuid",
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:b3ebb582240eaaabba038af7db88d291815649904659940b95a9504e784f6916",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "contact_message"
+          },
+          "readableFields": [
+            "id",
+            "name",
+            "contact",
+            "topic",
+            "message",
+            "status",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "contact_messages"
+        },
+        "requiredActions": [
+          "read",
+          "update"
+        ],
+        "resource": "contact_message",
+        "source": {
+          "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+          "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+        },
+        "sourceMode": "existing",
+        "table": "contact_messages"
+      }
+    ],
+    "inspection_issues": [
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "course_categories"
+      },
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "courses"
+      },
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "lessons"
+      },
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "survey_questions"
+      },
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "survey_responses"
+      },
+      {
+        "affected_actions": [
+          "read",
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "EXTERNAL_FUNCTION_DEPENDENCY",
+        "message": "A table rule references functions outside the bound schema",
+        "resource": "contact_messages"
+      },
+      {
+        "affected_actions": [
+          "create",
+          "update",
+          "delete"
+        ],
+        "code": "FUNCTION_DEPENDENCIES_UNRESOLVED",
+        "message": "String-body, procedural or external function dependencies require source verification",
+        "resource": "fn_update_updated_at"
+      }
+    ],
+    "installation": [
+      {
+        "disposition": "ADOPT_EXISTING",
+        "entity": "course_category",
+        "seed": "not-applicable",
+        "table": "course_categories"
+      },
+      {
+        "disposition": "ADOPT_EXISTING",
+        "entity": "course",
+        "seed": "not-applicable",
+        "table": "courses"
+      },
+      {
+        "disposition": "ADOPT_EXISTING",
+        "entity": "lesson",
+        "seed": "not-applicable",
+        "table": "lessons"
+      },
+      {
+        "disposition": "ADOPT_EXISTING",
+        "entity": "survey_question",
+        "seed": "not-applicable",
+        "table": "survey_questions"
+      },
+      {
+        "disposition": "ADOPT_EXISTING",
+        "entity": "survey_response",
+        "seed": "not-applicable",
+        "table": "survey_responses"
+      },
+      {
+        "disposition": "ADOPT_EXISTING",
+        "entity": "contact_message",
+        "seed": "not-applicable",
+        "table": "contact_messages"
+      }
+    ],
+    "installation_checkpoint": {
+      "binding_status": "BOUND",
+      "decision_notes": {
+        "entities": {
+          "contact_message": {
+            "rowScope": "all"
+          },
+          "course": {
+            "rowScope": "all"
+          },
+          "course_category": {
+            "rowScope": "all"
+          },
+          "lesson": {
+            "rowScope": "all"
+          },
+          "survey_question": {
+            "rowScope": "all"
+          },
+          "survey_response": {
+            "rowScope": "all"
+          }
+        }
+      },
+      "decisions": {},
+      "entities": [
+        {
+          "actions": {
+            "read": {
+              "allowedRoles": [
+                "super_admin"
+              ],
+              "backendVerified": true,
+              "deniedRoles": [
+                "member"
+              ],
+              "evidenceRefs": [
+                "server:source-select:sha256:18e85b6c24f459b5a9e68bac6c689d66fac87e7840bc10664ad253998f26856c",
+                "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+              ],
+              "kind": "table",
+              "permission": {
+                "action": "read",
+                "resource": "course_category"
+              },
+              "readableFields": [
+                "id",
+                "name",
+                "slug",
+                "description",
+                "sort_order",
+                "is_deleted",
+                "created_at",
+                "updated_at"
+              ],
+              "rowScope": "all",
+              "table": "course_categories"
+            }
+          },
+          "adminRoutes": {
+            "detail": "/admin/managed/course_category/:recordId",
+            "list": "/admin/managed/course_category"
+          },
+          "deferredActions": [
+            "create",
+            "update"
+          ],
+          "enabledActions": [
+            "read"
+          ],
+          "evidenceRefs": [
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+            "server:source-select:sha256:18e85b6c24f459b5a9e68bac6c689d66fac87e7840bc10664ad253998f26856c"
+          ],
+          "fields": [
+            {
+              "editable": false,
+              "key": "id",
+              "label": "id",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "name",
+              "label": "name",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "slug",
+              "label": "slug",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "description",
+              "label": "description",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "sort_order",
+              "label": "sort_order",
+              "type": "number"
+            },
+            {
+              "editable": false,
+              "key": "is_deleted",
+              "label": "is_deleted",
+              "type": "boolean"
+            },
+            {
+              "editable": false,
+              "key": "created_at",
+              "label": "created_at",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "updated_at",
+              "label": "updated_at",
+              "type": "text"
+            }
+          ],
+          "id": "course_category",
+          "label": "课程分类",
+          "lifecycle": {
+            "mode": "none"
+          },
+          "primaryKey": "id",
+          "primaryKeyType": "uuid",
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:18e85b6c24f459b5a9e68bac6c689d66fac87e7840bc10664ad253998f26856c",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "course_category"
+            },
+            "readableFields": [
+              "id",
+              "name",
+              "slug",
+              "description",
+              "sort_order",
+              "is_deleted",
+              "created_at",
+              "updated_at"
+            ],
+            "rowScope": "all",
+            "table": "course_categories"
+          },
+          "requiredActions": [
+            "read",
+            "create",
+            "update"
+          ],
+          "resource": "course_category",
+          "source": {
+            "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+            "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+          },
+          "sourceMode": "existing",
+          "table": "course_categories"
+        },
+        {
+          "actions": {
+            "read": {
+              "allowedRoles": [
+                "super_admin"
+              ],
+              "backendVerified": true,
+              "deniedRoles": [
+                "member"
+              ],
+              "evidenceRefs": [
+                "server:source-select:sha256:a07834319ce6222080a78fa18e853f5a08f5096d6244223c75f9b89bb0737264",
+                "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+              ],
+              "kind": "table",
+              "permission": {
+                "action": "read",
+                "resource": "course"
+              },
+              "readableFields": [
+                "id",
+                "title",
+                "slug",
+                "category_id",
+                "summary",
+                "description",
+                "key_points",
+                "suitable_for",
+                "cover_url",
+                "video_url",
+                "duration",
+                "instructor",
+                "sort_order",
+                "is_published",
+                "is_deleted",
+                "created_at",
+                "updated_at"
+              ],
+              "rowScope": "all",
+              "table": "courses"
+            }
+          },
+          "adminRoutes": {
+            "detail": "/admin/managed/course/:recordId",
+            "list": "/admin/managed/course"
+          },
+          "deferredActions": [
+            "create",
+            "update"
+          ],
+          "enabledActions": [
+            "read"
+          ],
+          "evidenceRefs": [
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+            "server:source-select:sha256:a07834319ce6222080a78fa18e853f5a08f5096d6244223c75f9b89bb0737264"
+          ],
+          "fields": [
+            {
+              "editable": false,
+              "key": "id",
+              "label": "id",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "title",
+              "label": "title",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "slug",
+              "label": "slug",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "category_id",
+              "label": "category_id",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "summary",
+              "label": "summary",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "description",
+              "label": "description",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "key_points",
+              "label": "key_points",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "suitable_for",
+              "label": "suitable_for",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "cover_url",
+              "label": "cover_url",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "video_url",
+              "label": "video_url",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "duration",
+              "label": "duration",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "instructor",
+              "label": "instructor",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "sort_order",
+              "label": "sort_order",
+              "type": "number"
+            },
+            {
+              "editable": false,
+              "key": "is_published",
+              "label": "is_published",
+              "type": "boolean"
+            },
+            {
+              "editable": false,
+              "key": "is_deleted",
+              "label": "is_deleted",
+              "type": "boolean"
+            },
+            {
+              "editable": false,
+              "key": "created_at",
+              "label": "created_at",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "updated_at",
+              "label": "updated_at",
+              "type": "text"
+            }
+          ],
+          "id": "course",
+          "label": "课程",
+          "lifecycle": {
+            "mode": "none"
+          },
+          "primaryKey": "id",
+          "primaryKeyType": "uuid",
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:a07834319ce6222080a78fa18e853f5a08f5096d6244223c75f9b89bb0737264",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "course"
+            },
+            "readableFields": [
+              "id",
+              "title",
+              "slug",
+              "category_id",
+              "summary",
+              "description",
+              "key_points",
+              "suitable_for",
+              "cover_url",
+              "video_url",
+              "duration",
+              "instructor",
+              "sort_order",
+              "is_published",
+              "is_deleted",
+              "created_at",
+              "updated_at"
+            ],
+            "rowScope": "all",
+            "table": "courses"
+          },
+          "requiredActions": [
+            "read",
+            "create",
+            "update"
+          ],
+          "resource": "course",
+          "source": {
+            "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+            "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+          },
+          "sourceMode": "existing",
+          "table": "courses"
+        },
+        {
+          "actions": {
+            "read": {
+              "allowedRoles": [
+                "super_admin"
+              ],
+              "backendVerified": true,
+              "deniedRoles": [
+                "member"
+              ],
+              "evidenceRefs": [
+                "server:source-select:sha256:61f0eb8550ce681ef7be4ed9238cb40695a7e196b659dc74e1dda0f58fdcba0e",
+                "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+              ],
+              "kind": "table",
+              "permission": {
+                "action": "read",
+                "resource": "lesson"
+              },
+              "readableFields": [
+                "id",
+                "course_id",
+                "title",
+                "duration",
+                "video_url",
+                "sort_order",
+                "is_deleted",
+                "created_at",
+                "updated_at"
+              ],
+              "rowScope": "all",
+              "table": "lessons"
+            }
+          },
+          "adminRoutes": {
+            "detail": "/admin/managed/lesson/:recordId",
+            "list": "/admin/managed/lesson"
+          },
+          "deferredActions": [
+            "create",
+            "update"
+          ],
+          "enabledActions": [
+            "read"
+          ],
+          "evidenceRefs": [
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+            "server:source-select:sha256:61f0eb8550ce681ef7be4ed9238cb40695a7e196b659dc74e1dda0f58fdcba0e"
+          ],
+          "fields": [
+            {
+              "editable": false,
+              "key": "id",
+              "label": "id",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "course_id",
+              "label": "course_id",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "title",
+              "label": "title",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "duration",
+              "label": "duration",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "video_url",
+              "label": "video_url",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "sort_order",
+              "label": "sort_order",
+              "type": "number"
+            },
+            {
+              "editable": false,
+              "key": "is_deleted",
+              "label": "is_deleted",
+              "type": "boolean"
+            },
+            {
+              "editable": false,
+              "key": "created_at",
+              "label": "created_at",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "updated_at",
+              "label": "updated_at",
+              "type": "text"
+            }
+          ],
+          "id": "lesson",
+          "label": "课时",
+          "lifecycle": {
+            "mode": "none"
+          },
+          "primaryKey": "id",
+          "primaryKeyType": "uuid",
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:61f0eb8550ce681ef7be4ed9238cb40695a7e196b659dc74e1dda0f58fdcba0e",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "lesson"
+            },
+            "readableFields": [
+              "id",
+              "course_id",
+              "title",
+              "duration",
+              "video_url",
+              "sort_order",
+              "is_deleted",
+              "created_at",
+              "updated_at"
+            ],
+            "rowScope": "all",
+            "table": "lessons"
+          },
+          "requiredActions": [
+            "read",
+            "create",
+            "update"
+          ],
+          "resource": "lesson",
+          "source": {
+            "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+            "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+          },
+          "sourceMode": "existing",
+          "table": "lessons"
+        },
+        {
+          "actions": {
+            "read": {
+              "allowedRoles": [
+                "super_admin"
+              ],
+              "backendVerified": true,
+              "deniedRoles": [
+                "member"
+              ],
+              "evidenceRefs": [
+                "server:source-select:sha256:cff1e4054c533afd1c6f09397172932625d9c2834fd63f3abdde5adc89def8e2",
+                "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+              ],
+              "kind": "table",
+              "permission": {
+                "action": "read",
+                "resource": "survey_question"
+              },
+              "readableFields": [
+                "id",
+                "question_text",
+                "question_type",
+                "options",
+                "help_text",
+                "sort_order",
+                "is_active",
+                "is_deleted",
+                "created_at",
+                "updated_at"
+              ],
+              "rowScope": "all",
+              "table": "survey_questions"
+            }
+          },
+          "adminRoutes": {
+            "detail": "/admin/managed/survey_question/:recordId",
+            "list": "/admin/managed/survey_question"
+          },
+          "deferredActions": [
+            "create",
+            "update"
+          ],
+          "enabledActions": [
+            "read"
+          ],
+          "evidenceRefs": [
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+            "server:source-select:sha256:cff1e4054c533afd1c6f09397172932625d9c2834fd63f3abdde5adc89def8e2"
+          ],
+          "fields": [
+            {
+              "editable": false,
+              "key": "id",
+              "label": "id",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "question_text",
+              "label": "question_text",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "question_type",
+              "label": "question_type",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "options",
+              "label": "options",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "help_text",
+              "label": "help_text",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "sort_order",
+              "label": "sort_order",
+              "type": "number"
+            },
+            {
+              "editable": false,
+              "key": "is_active",
+              "label": "is_active",
+              "type": "boolean"
+            },
+            {
+              "editable": false,
+              "key": "is_deleted",
+              "label": "is_deleted",
+              "type": "boolean"
+            },
+            {
+              "editable": false,
+              "key": "created_at",
+              "label": "created_at",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "updated_at",
+              "label": "updated_at",
+              "type": "text"
+            }
+          ],
+          "id": "survey_question",
+          "label": "入职申请题库",
+          "lifecycle": {
+            "mode": "none"
+          },
+          "primaryKey": "id",
+          "primaryKeyType": "uuid",
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:cff1e4054c533afd1c6f09397172932625d9c2834fd63f3abdde5adc89def8e2",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "survey_question"
+            },
+            "readableFields": [
+              "id",
+              "question_text",
+              "question_type",
+              "options",
+              "help_text",
+              "sort_order",
+              "is_active",
+              "is_deleted",
+              "created_at",
+              "updated_at"
+            ],
+            "rowScope": "all",
+            "table": "survey_questions"
+          },
+          "requiredActions": [
+            "read",
+            "create",
+            "update"
+          ],
+          "resource": "survey_question",
+          "source": {
+            "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+            "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+          },
+          "sourceMode": "existing",
+          "table": "survey_questions"
+        },
+        {
+          "actions": {
+            "read": {
+              "allowedRoles": [
+                "super_admin"
+              ],
+              "backendVerified": true,
+              "deniedRoles": [
+                "member"
+              ],
+              "evidenceRefs": [
+                "server:source-select:sha256:d01df36d00c34ce4a3be7ceb217ef3b51d60de732474273e4c5aa3c70d7ee459",
+                "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+              ],
+              "kind": "table",
+              "permission": {
+                "action": "read",
+                "resource": "survey_response"
+              },
+              "readableFields": [
+                "id",
+                "name",
+                "phone",
+                "wechat",
+                "city",
+                "game_experience",
+                "interest_areas",
+                "availability",
+                "willingness",
+                "message",
+                "consent",
+                "source",
+                "status",
+                "is_deleted",
+                "created_at",
+                "updated_at",
+                "answers"
+              ],
+              "rowScope": "all",
+              "table": "survey_responses"
+            }
+          },
+          "adminRoutes": {
+            "detail": "/admin/managed/survey_response/:recordId",
+            "list": "/admin/managed/survey_response"
+          },
+          "deferredActions": [
+            "update"
+          ],
+          "enabledActions": [
+            "read"
+          ],
+          "evidenceRefs": [
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+            "server:source-select:sha256:d01df36d00c34ce4a3be7ceb217ef3b51d60de732474273e4c5aa3c70d7ee459"
+          ],
+          "fields": [
+            {
+              "editable": false,
+              "key": "id",
+              "label": "id",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "name",
+              "label": "name",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "phone",
+              "label": "phone",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "wechat",
+              "label": "wechat",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "city",
+              "label": "city",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "game_experience",
+              "label": "game_experience",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "interest_areas",
+              "label": "interest_areas",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "availability",
+              "label": "availability",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "willingness",
+              "label": "willingness",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "message",
+              "label": "message",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "consent",
+              "label": "consent",
+              "type": "boolean"
+            },
+            {
+              "editable": false,
+              "key": "source",
+              "label": "source",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "status",
+              "label": "status",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "is_deleted",
+              "label": "is_deleted",
+              "type": "boolean"
+            },
+            {
+              "editable": false,
+              "key": "created_at",
+              "label": "created_at",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "updated_at",
+              "label": "updated_at",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "answers",
+              "label": "answers",
+              "type": "text"
+            }
+          ],
+          "id": "survey_response",
+          "label": "入职申请记录",
+          "lifecycle": {
+            "mode": "none"
+          },
+          "primaryKey": "id",
+          "primaryKeyType": "uuid",
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:d01df36d00c34ce4a3be7ceb217ef3b51d60de732474273e4c5aa3c70d7ee459",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "survey_response"
+            },
+            "readableFields": [
+              "id",
+              "name",
+              "phone",
+              "wechat",
+              "city",
+              "game_experience",
+              "interest_areas",
+              "availability",
+              "willingness",
+              "message",
+              "consent",
+              "source",
+              "status",
+              "is_deleted",
+              "created_at",
+              "updated_at",
+              "answers"
+            ],
+            "rowScope": "all",
+            "table": "survey_responses"
+          },
+          "requiredActions": [
+            "read",
+            "update"
+          ],
+          "resource": "survey_response",
+          "source": {
+            "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+            "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+          },
+          "sourceMode": "existing",
+          "table": "survey_responses"
+        },
+        {
+          "actions": {
+            "read": {
+              "allowedRoles": [
+                "super_admin"
+              ],
+              "backendVerified": true,
+              "deniedRoles": [
+                "member"
+              ],
+              "evidenceRefs": [
+                "server:source-select:sha256:55acac1b66d6a393bfefcb28442f82456327fbc380f5a6c0c738f295d0a3232d",
+                "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+              ],
+              "kind": "table",
+              "permission": {
+                "action": "read",
+                "resource": "contact_message"
+              },
+              "readableFields": [
+                "id",
+                "name",
+                "contact",
+                "topic",
+                "message",
+                "status",
+                "is_deleted",
+                "created_at",
+                "updated_at"
+              ],
+              "rowScope": "all",
+              "table": "contact_messages"
+            }
+          },
+          "adminRoutes": {
+            "detail": "/admin/managed/contact_message/:recordId",
+            "list": "/admin/managed/contact_message"
+          },
+          "deferredActions": [
+            "update"
+          ],
+          "enabledActions": [
+            "read"
+          ],
+          "evidenceRefs": [
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+            "server:source-select:sha256:55acac1b66d6a393bfefcb28442f82456327fbc380f5a6c0c738f295d0a3232d"
+          ],
+          "fields": [
+            {
+              "editable": false,
+              "key": "id",
+              "label": "id",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "name",
+              "label": "name",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "contact",
+              "label": "contact",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "topic",
+              "label": "topic",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "message",
+              "label": "message",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "status",
+              "label": "status",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "is_deleted",
+              "label": "is_deleted",
+              "type": "boolean"
+            },
+            {
+              "editable": false,
+              "key": "created_at",
+              "label": "created_at",
+              "type": "text"
+            },
+            {
+              "editable": false,
+              "key": "updated_at",
+              "label": "updated_at",
+              "type": "text"
+            }
+          ],
+          "id": "contact_message",
+          "label": "联系留言",
+          "lifecycle": {
+            "mode": "none"
+          },
+          "primaryKey": "id",
+          "primaryKeyType": "uuid",
+          "read": {
+            "allowedRoles": [
+              "super_admin"
+            ],
+            "backendVerified": true,
+            "deniedRoles": [
+              "member"
+            ],
+            "evidenceRefs": [
+              "server:source-select:sha256:55acac1b66d6a393bfefcb28442f82456327fbc380f5a6c0c738f295d0a3232d",
+              "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+            ],
+            "kind": "table",
+            "permission": {
+              "action": "read",
+              "resource": "contact_message"
+            },
+            "readableFields": [
+              "id",
+              "name",
+              "contact",
+              "topic",
+              "message",
+              "status",
+              "is_deleted",
+              "created_at",
+              "updated_at"
+            ],
+            "rowScope": "all",
+            "table": "contact_messages"
+          },
+          "requiredActions": [
+            "read",
+            "update"
+          ],
+          "resource": "contact_message",
+          "source": {
+            "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+            "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+          },
+          "sourceMode": "existing",
+          "table": "contact_messages"
+        }
+      ],
+      "installed_bundle": {
+        "bundle_sha256": "sha256:99a0e87a889663c2098e385be22161f2332567be5ce458830c69df9205d7dec5",
+        "root_org_id": "40512960-4e4a-47d6-9bf0-94704838bea5",
+        "selected_manifest_ids": [
+          "profile:base"
+        ],
+        "status": "EXECUTED"
+      },
+      "request": {
+        "access_mode": "rbac",
+        "data_adoption": {
+          "entities": [
+            {
+              "id": "course_category",
+              "label": "课程分类",
+              "required_actions": [
+                "read",
+                "create",
+                "update"
+              ],
+              "source_table": "course_categories"
+            },
+            {
+              "id": "course",
+              "label": "课程",
+              "required_actions": [
+                "read",
+                "create",
+                "update"
+              ],
+              "source_table": "courses"
+            },
+            {
+              "id": "lesson",
+              "label": "课时",
+              "required_actions": [
+                "read",
+                "create",
+                "update"
+              ],
+              "source_table": "lessons"
+            },
+            {
+              "id": "survey_question",
+              "label": "入职申请题库",
+              "required_actions": [
+                "read",
+                "create",
+                "update"
+              ],
+              "source_table": "survey_questions"
+            },
+            {
+              "id": "survey_response",
+              "label": "入职申请记录",
+              "required_actions": [
+                "read",
+                "update"
+              ],
+              "source_table": "survey_responses"
+            },
+            {
+              "id": "contact_message",
+              "label": "联系留言",
+              "required_actions": [
+                "read",
+                "update"
+              ],
+              "source_table": "contact_messages"
+            }
+          ],
+          "version": 1
+        },
+        "delivery_target": {
+          "mode": "dynamic_now"
+        },
+        "enabled": true,
+        "entitlement_status": "user_confirmed",
+        "managed_entities": [
+          "course_category",
+          "course",
+          "lesson",
+          "survey_question",
+          "survey_response",
+          "contact_message"
+        ],
+        "modules": {
+          "assets": false,
+          "case": false,
+          "faq": false,
+          "forms": false,
+          "lead": false,
+          "seo": false,
+          "service": false,
+          "simple_booking": false,
+          "team": false,
+          "testimonial": false
+        },
+        "profile": "base",
+        "public_runtime": {
+          "forms": "direct_supabase",
+          "seo": "static_files"
+        },
+        "rbac_contract": {
+          "administration_surface": {
+            "type": "same_app"
+          },
+          "business_entities": [
+            "course_category",
+            "course",
+            "lesson",
+            "survey_question",
+            "survey_response",
+            "contact_message"
+          ],
+          "data_scope": {
+            "explicit_organizations": [],
+            "mode": "single_root"
+          },
+          "delivery_target": {
+            "mode": "dynamic_now"
+          },
+          "permission_matrix": [
+            {
+              "actions": [
+                "read",
+                "create",
+                "update"
+              ],
+              "resource": "course_category",
+              "role": "super_admin",
+              "visibility": "all"
+            },
+            {
+              "actions": [
+                "read",
+                "create",
+                "update"
+              ],
+              "resource": "course",
+              "role": "super_admin",
+              "visibility": "all"
+            },
+            {
+              "actions": [
+                "read",
+                "create",
+                "update"
+              ],
+              "resource": "lesson",
+              "role": "super_admin",
+              "visibility": "all"
+            },
+            {
+              "actions": [
+                "read",
+                "create",
+                "update"
+              ],
+              "resource": "survey_question",
+              "role": "super_admin",
+              "visibility": "all"
+            },
+            {
+              "actions": [
+                "read",
+                "update"
+              ],
+              "resource": "survey_response",
+              "role": "super_admin",
+              "visibility": "all"
+            },
+            {
+              "actions": [
+                "read",
+                "update"
+              ],
+              "resource": "contact_message",
+              "role": "super_admin",
+              "visibility": "all"
+            }
+          ],
+          "resources": [
+            "course_category",
+            "course",
+            "lesson",
+            "survey_question",
+            "survey_response",
+            "contact_message"
+          ],
+          "roles": {
+            "business_roles": [
+              {
+                "is_default": true,
+                "is_system": false,
+                "key": "member",
+                "label": "普通用户"
+              }
+            ],
+            "system_role": {
+              "is_default": false,
+              "is_system": true,
+              "key": "super_admin",
+              "label": "超级管理员"
+            }
+          },
+          "target_platform": {
+            "type": "web"
+          },
+          "version": 1
+        },
+        "rbac_scope": "single_root",
+        "required_edition": "ultra",
+        "route": "/admin",
+        "version": 2
+      },
+      "root_org_id": "40512960-4e4a-47d6-9bf0-94704838bea5",
+      "website_id": "WS20261208103840000001"
+    },
+    "installed_bundle": {
+      "bundle_sha256": "sha256:99a0e87a889663c2098e385be22161f2332567be5ce458830c69df9205d7dec5",
+      "root_org_id": "40512960-4e4a-47d6-9bf0-94704838bea5",
+      "selected_manifest_ids": [
+        "profile:base"
+      ],
+      "status": "EXECUTED"
+    },
+    "issues": [
+      {
+        "action": "create",
+        "entity": "course_category",
+        "issueKind": "backend-required",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "course_category",
+        "issueKind": "backend-required",
+        "required": false
+      },
+      {
+        "action": "create",
+        "entity": "course",
+        "issueKind": "backend-required",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "course",
+        "issueKind": "backend-required",
+        "required": false
+      },
+      {
+        "action": "create",
+        "entity": "lesson",
+        "issueKind": "backend-required",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "lesson",
+        "issueKind": "backend-required",
+        "required": false
+      },
+      {
+        "action": "create",
+        "entity": "survey_question",
+        "issueKind": "backend-required",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "survey_question",
+        "issueKind": "backend-required",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "survey_response",
+        "issueKind": "backend-required",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "contact_message",
+        "issueKind": "backend-required",
+        "required": false
+      },
+      {
+        "action": "create",
+        "entity": "course_category",
+        "issueKind": "backend_enforcement_unverified",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "course_category",
+        "issueKind": "backend_enforcement_unverified",
+        "required": false
+      },
+      {
+        "action": "create",
+        "entity": "course",
+        "issueKind": "backend_enforcement_unverified",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "course",
+        "issueKind": "backend_enforcement_unverified",
+        "required": false
+      },
+      {
+        "action": "create",
+        "entity": "lesson",
+        "issueKind": "backend_enforcement_unverified",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "lesson",
+        "issueKind": "backend_enforcement_unverified",
+        "required": false
+      },
+      {
+        "action": "create",
+        "entity": "survey_question",
+        "issueKind": "backend_enforcement_unverified",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "survey_question",
+        "issueKind": "backend_enforcement_unverified",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "survey_response",
+        "issueKind": "backend_enforcement_unverified",
+        "required": false
+      },
+      {
+        "action": "update",
+        "entity": "contact_message",
+        "issueKind": "backend_enforcement_unverified",
+        "required": false
+      }
+    ],
+    "plan_id": "5687df81-a0d1-4495-837c-02f6b0b9fc5f",
+    "request": {
+      "access_mode": "rbac",
+      "data_adoption": {
+        "entities": [
+          {
+            "id": "course_category",
+            "label": "课程分类",
+            "required_actions": [
+              "read",
+              "create",
+              "update"
+            ],
+            "source_table": "course_categories"
+          },
+          {
+            "id": "course",
+            "label": "课程",
+            "required_actions": [
+              "read",
+              "create",
+              "update"
+            ],
+            "source_table": "courses"
+          },
+          {
+            "id": "lesson",
+            "label": "课时",
+            "required_actions": [
+              "read",
+              "create",
+              "update"
+            ],
+            "source_table": "lessons"
+          },
+          {
+            "id": "survey_question",
+            "label": "入职申请题库",
+            "required_actions": [
+              "read",
+              "create",
+              "update"
+            ],
+            "source_table": "survey_questions"
+          },
+          {
+            "id": "survey_response",
+            "label": "入职申请记录",
+            "required_actions": [
+              "read",
+              "update"
+            ],
+            "source_table": "survey_responses"
+          },
+          {
+            "id": "contact_message",
+            "label": "联系留言",
+            "required_actions": [
+              "read",
+              "update"
+            ],
+            "source_table": "contact_messages"
+          }
+        ],
+        "version": 1
+      },
+      "delivery_target": {
+        "mode": "dynamic_now"
+      },
+      "enabled": true,
+      "entitlement_status": "user_confirmed",
+      "managed_entities": [
+        "course_category",
+        "course",
+        "lesson",
+        "survey_question",
+        "survey_response",
+        "contact_message"
+      ],
+      "modules": {
+        "assets": false,
+        "case": false,
+        "faq": false,
+        "forms": false,
+        "lead": false,
+        "seo": false,
+        "service": false,
+        "simple_booking": false,
+        "team": false,
+        "testimonial": false
+      },
+      "profile": "base",
+      "public_runtime": {
+        "forms": "direct_supabase",
+        "seo": "static_files"
+      },
+      "rbac_contract": {
+        "administration_surface": {
+          "type": "same_app"
+        },
+        "business_entities": [
+          "course_category",
+          "course",
+          "lesson",
+          "survey_question",
+          "survey_response",
+          "contact_message"
+        ],
+        "data_scope": {
+          "explicit_organizations": [],
+          "mode": "single_root"
+        },
+        "delivery_target": {
+          "mode": "dynamic_now"
+        },
+        "permission_matrix": [
+          {
+            "actions": [
+              "read",
+              "create",
+              "update"
+            ],
+            "resource": "course_category",
+            "role": "super_admin",
+            "visibility": "all"
+          },
+          {
+            "actions": [
+              "read",
+              "create",
+              "update"
+            ],
+            "resource": "course",
+            "role": "super_admin",
+            "visibility": "all"
+          },
+          {
+            "actions": [
+              "read",
+              "create",
+              "update"
+            ],
+            "resource": "lesson",
+            "role": "super_admin",
+            "visibility": "all"
+          },
+          {
+            "actions": [
+              "read",
+              "create",
+              "update"
+            ],
+            "resource": "survey_question",
+            "role": "super_admin",
+            "visibility": "all"
+          },
+          {
+            "actions": [
+              "read",
+              "update"
+            ],
+            "resource": "survey_response",
+            "role": "super_admin",
+            "visibility": "all"
+          },
+          {
+            "actions": [
+              "read",
+              "update"
+            ],
+            "resource": "contact_message",
+            "role": "super_admin",
+            "visibility": "all"
+          }
+        ],
+        "resources": [
+          "course_category",
+          "course",
+          "lesson",
+          "survey_question",
+          "survey_response",
+          "contact_message"
+        ],
+        "roles": {
+          "business_roles": [
+            {
+              "is_default": true,
+              "is_system": false,
+              "key": "member",
+              "label": "普通用户"
+            }
+          ],
+          "system_role": {
+            "is_default": false,
+            "is_system": true,
+            "key": "super_admin",
+            "label": "超级管理员"
+          }
+        },
+        "target_platform": {
+          "type": "web"
+        },
+        "version": 1
+      },
+      "rbac_scope": "single_root",
+      "required_edition": "ultra",
+      "route": "/admin",
+      "version": 2
+    },
+    "root_org_id": "40512960-4e4a-47d6-9bf0-94704838bea5",
+    "snapshot_sha256": "sha256:38a2434176c865c8df162fec5e6ff06103721490a49685ea7b67cdfcd429e79a",
+    "source_snapshot_sha256": "b0a0e0d29147ffeb7ba75bc14bc9451f833ce71a1143b051b986adcb86fc0a9f",
+    "source_usage": {
+      "bindingRevision": "sha256:28fcf7b8102d69b70e62b9a4dda403c901bca2b225ae29a6cd2776c30d2665bd",
+      "calls": [
+        {
+          "callDigest": "sha256:0c6ae4b94ac91aeb3557a785e3b7e4ce4f35d1c78151c4548fe1f29a9fe26c89",
+          "file": "src/data/courseCategories.ts",
+          "kind": "table",
+          "line": 38,
+          "methods": [
+            "select",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:7bd13367037035207828596c7dec8535ac72198601beb14cc12cd6fbc248e05d",
+          "target": "course_categories"
+        },
+        {
+          "callDigest": "sha256:20f48b9feb701d7320d88b876d76718d1fc89aafdcc595be2d71c45088f60cad",
+          "file": "src/data/courseCategories.ts",
+          "kind": "table",
+          "line": 49,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:7bd13367037035207828596c7dec8535ac72198601beb14cc12cd6fbc248e05d",
+          "target": "course_categories"
+        },
+        {
+          "callDigest": "sha256:ffbaa4e332a09c76d044d11ce0fea3c0b11ea3e05d887c417876acda1281637a",
+          "file": "src/data/courseCategories.ts",
+          "kind": "table",
+          "line": 60,
+          "methods": [
+            "insert",
+            "select",
+            "single"
+          ],
+          "operation": "insert",
+          "sourceDigest": "sha256:7bd13367037035207828596c7dec8535ac72198601beb14cc12cd6fbc248e05d",
+          "target": "course_categories"
+        },
+        {
+          "callDigest": "sha256:a0f3161b0c350544dae9b4761d408fc7767047b29d4782dbff0dd7b72621a9db",
+          "file": "src/data/courseCategories.ts",
+          "kind": "table",
+          "line": 74,
+          "methods": [
+            "update",
+            "eq",
+            "eq",
+            "select",
+            "single"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:7bd13367037035207828596c7dec8535ac72198601beb14cc12cd6fbc248e05d",
+          "target": "course_categories"
+        },
+        {
+          "callDigest": "sha256:5f6b46e922a0bcd1af0271bcbcb1512f3476d1d7c4bec99e0c5a8aacf254b660",
+          "file": "src/data/courseCategories.ts",
+          "kind": "table",
+          "line": 87,
+          "methods": [
+            "update",
+            "eq",
+            "eq"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:7bd13367037035207828596c7dec8535ac72198601beb14cc12cd6fbc248e05d",
+          "target": "course_categories"
+        },
+        {
+          "callDigest": "sha256:d0ef114ccf345787d57d9ee408f18eaa50ece15fa434fad1dd9405cb9137d4f4",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 75,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:ae76e241a7f6fd893e42cde0580de1c74b056d9a20ad9c355decc5bc642bf0f4",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 92,
+          "methods": [
+            "select",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:fa0dcc5b8eb028ce73d19ff5e6fc4763228d6b1beb02bcc88aa4a3ecee211865",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 102,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:9c8ed92e48640a6eb17c7de3b8bb4335d496a98e55fbfcc6fe8693f2048d0163",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 115,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:fea2245f530efc9c5aee4c29c136919626b77a083297c53d00d0daf0c04afff9",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 126,
+          "methods": [
+            "insert",
+            "select",
+            "single"
+          ],
+          "operation": "insert",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:abc77d58481c7c33c2766b3ee3b2719525f3315fa3f6e530e747162ef4726f21",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 137,
+          "methods": [
+            "update",
+            "eq",
+            "eq",
+            "select",
+            "single"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:b7cc102914925144d5194b18ff3993ca7607a0416391b628d933f2614558f365",
+          "file": "src/data/courses.ts",
+          "kind": "table",
+          "line": 150,
+          "methods": [
+            "update",
+            "eq",
+            "eq"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:c3a5ccb54becc1493de6f739960b7b2cd473eadff8ae225ef969acc087e5c72d",
+          "target": "courses"
+        },
+        {
+          "callDigest": "sha256:20ec087f9cc9137618cfd1e054f3842e4c276b572f7047696955b979e5c7e027",
+          "file": "src/data/lessons.ts",
+          "kind": "table",
+          "line": 42,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:077e1bf3ec8ca2f8b73ed91858ec147a312f7cdc830a7b04faa6a195bb94a9a2",
+          "target": "lessons"
+        },
+        {
+          "callDigest": "sha256:8b8a618bf8ca519f1d6937c8c2fe76d7384e5155027cd12c624e559a9e35fb1c",
+          "file": "src/data/lessons.ts",
+          "kind": "table",
+          "line": 54,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:077e1bf3ec8ca2f8b73ed91858ec147a312f7cdc830a7b04faa6a195bb94a9a2",
+          "target": "lessons"
+        },
+        {
+          "callDigest": "sha256:7f1daaecb4ad2a49d070fb60f57b148f0331ad1f68696dec1b5cb27931e2186f",
+          "file": "src/data/lessons.ts",
+          "kind": "table",
+          "line": 65,
+          "methods": [
+            "insert",
+            "select",
+            "single"
+          ],
+          "operation": "insert",
+          "sourceDigest": "sha256:077e1bf3ec8ca2f8b73ed91858ec147a312f7cdc830a7b04faa6a195bb94a9a2",
+          "target": "lessons"
+        },
+        {
+          "callDigest": "sha256:8ef9eace704b911a593c9b902056d352496cc7f99f55e666af48e53c3e6e82f8",
+          "file": "src/data/lessons.ts",
+          "kind": "table",
+          "line": 76,
+          "methods": [
+            "update",
+            "eq",
+            "eq",
+            "select",
+            "single"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:077e1bf3ec8ca2f8b73ed91858ec147a312f7cdc830a7b04faa6a195bb94a9a2",
+          "target": "lessons"
+        },
+        {
+          "callDigest": "sha256:c198ec0ace89275732e5cef36b5bfbb6aec23345aeca6e5be64b915c9007956a",
+          "file": "src/data/lessons.ts",
+          "kind": "table",
+          "line": 89,
+          "methods": [
+            "update",
+            "eq",
+            "eq"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:077e1bf3ec8ca2f8b73ed91858ec147a312f7cdc830a7b04faa6a195bb94a9a2",
+          "target": "lessons"
+        },
+        {
+          "callDigest": "sha256:736cc82206b3b3d247ff7b38d5fba06dbedb2d9f60b999c47807811925f3fa04",
+          "file": "src/data/surveyQuestions.ts",
+          "kind": "table",
+          "line": 36,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:351d337a63912db3aabef842492579d7aba097a344d53498e8449e80a1a11052",
+          "target": "survey_questions"
+        },
+        {
+          "callDigest": "sha256:621e2fc4187575245007f992ab54626b6c8f11678292c0a3714ed89b7cf802b5",
+          "file": "src/data/surveyResponses.ts",
+          "kind": "table",
+          "line": 143,
+          "methods": [
+            "insert"
+          ],
+          "operation": "insert",
+          "sourceDigest": "sha256:9410e74dd7fc5cf0030a9fe16043446618bf1f8efceff1c65ade74888f396b0d",
+          "target": "survey_responses"
+        },
+        {
+          "callDigest": "sha256:9c79e343d48b39eca7adfa3e5ddf9d9ce1de778f2d46c726a679d18b33d30e02",
+          "file": "src/data/surveyResponses.ts",
+          "kind": "table",
+          "line": 151,
+          "methods": [
+            "select",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:9410e74dd7fc5cf0030a9fe16043446618bf1f8efceff1c65ade74888f396b0d",
+          "target": "survey_responses"
+        },
+        {
+          "callDigest": "sha256:98bb8a1717b0a9af71b977875c3f27d089f3a4019771cc602cdf10931dcb4c17",
+          "file": "src/data/surveyResponses.ts",
+          "kind": "table",
+          "line": 162,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:9410e74dd7fc5cf0030a9fe16043446618bf1f8efceff1c65ade74888f396b0d",
+          "target": "survey_responses"
+        },
+        {
+          "callDigest": "sha256:66b8b2eb940b9990b59fc1eb84053d00cba5e1e43e8fe7e13288e2c8b89ce775",
+          "file": "src/data/surveyResponses.ts",
+          "kind": "table",
+          "line": 177,
+          "methods": [
+            "update",
+            "eq",
+            "eq",
+            "select",
+            "single"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:9410e74dd7fc5cf0030a9fe16043446618bf1f8efceff1c65ade74888f396b0d",
+          "target": "survey_responses"
+        },
+        {
+          "callDigest": "sha256:d1fce1be04a642896a23382c767326ce11a6dbeae55b754132bcd7b7b29c9498",
+          "file": "src/data/surveyResponses.ts",
+          "kind": "table",
+          "line": 190,
+          "methods": [
+            "update",
+            "eq",
+            "eq"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:9410e74dd7fc5cf0030a9fe16043446618bf1f8efceff1c65ade74888f396b0d",
+          "target": "survey_responses"
+        },
+        {
+          "callDigest": "sha256:11a60aab77c723e9a0111253653c79e1e6e19e3a2d115b0441445972cc98d7b9",
+          "file": "src/data/contactMessages.ts",
+          "kind": "table",
+          "line": 52,
+          "methods": [
+            "insert"
+          ],
+          "operation": "insert",
+          "sourceDigest": "sha256:ea61a084f9e4136305a1468c76cde45c07aef5e062e080a3c2e30f21e90c884b",
+          "target": "contact_messages"
+        },
+        {
+          "callDigest": "sha256:efaadf8062dd450af1abc5c824aebf1aca172a3ce695ef0ca45377d689a2f9dd",
+          "file": "src/data/contactMessages.ts",
+          "kind": "table",
+          "line": 58,
+          "methods": [
+            "select",
+            "eq",
+            "order"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:ea61a084f9e4136305a1468c76cde45c07aef5e062e080a3c2e30f21e90c884b",
+          "target": "contact_messages"
+        },
+        {
+          "callDigest": "sha256:17811ef0f6d9045266158aac0b29cacc85e4138ff72037b53fc411a865cb2111",
+          "file": "src/data/contactMessages.ts",
+          "kind": "table",
+          "line": 69,
+          "methods": [
+            "select",
+            "eq",
+            "eq",
+            "maybeSingle"
+          ],
+          "operation": "read",
+          "sourceDigest": "sha256:ea61a084f9e4136305a1468c76cde45c07aef5e062e080a3c2e30f21e90c884b",
+          "target": "contact_messages"
+        },
+        {
+          "callDigest": "sha256:223f18237351c7b69c29857d12e8386af575ed1486343fa5907d328e9dacbb2d",
+          "file": "src/data/contactMessages.ts",
+          "kind": "table",
+          "line": 84,
+          "methods": [
+            "update",
+            "eq",
+            "eq",
+            "select",
+            "single"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:ea61a084f9e4136305a1468c76cde45c07aef5e062e080a3c2e30f21e90c884b",
+          "target": "contact_messages"
+        },
+        {
+          "callDigest": "sha256:c340ff6a15358a9c5936b5e2cae8dcca1720f3f124c1a65cfa03b4fd628a5936",
+          "file": "src/data/contactMessages.ts",
+          "kind": "table",
+          "line": 97,
+          "methods": [
+            "update",
+            "eq",
+            "eq"
+          ],
+          "operation": "update",
+          "sourceDigest": "sha256:ea61a084f9e4136305a1468c76cde45c07aef5e062e080a3c2e30f21e90c884b",
+          "target": "contact_messages"
+        }
+      ],
+      "extractorVersion": "source-adoption-v1",
+      "moduleDependencies": {
+        "src/components/common/PageMeta.tsx": [],
+        "src/components/generated/BrandMark.tsx": [
+          "src/lib/utils.ts"
+        ],
+        "src/components/generated/CourseCard.tsx": [
+          "src/data/courses.ts"
+        ],
+        "src/components/generated/CourseVideo.tsx": [
+          "src/components/generated/VideoPlayer.tsx"
+        ],
+        "src/components/generated/Mascot.tsx": [
+          "src/lib/utils.ts"
+        ],
+        "src/components/generated/ScrollToTop.tsx": [],
+        "src/components/generated/SiteFooter.tsx": [
+          "src/components/generated/BrandMark.tsx",
+          "src/components/generated/brand-kit.tsx"
+        ],
+        "src/components/generated/SiteHeader.tsx": [
+          "src/components/generated/BrandMark.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/lib/utils.ts"
+        ],
+        "src/components/generated/VideoPlayer.tsx": [],
+        "src/components/generated/brand-kit.tsx": [
+          "src/lib/utils.ts"
+        ],
+        "src/data/contactMessages.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/data/courseCategories.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/data/courses.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/data/lessons.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/data/site.ts": [],
+        "src/data/surveyQuestions.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/data/surveyResponses.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "src/layout.tsx": [
+          "src/components/generated/ScrollToTop.tsx",
+          "src/components/generated/SiteFooter.tsx",
+          "src/components/generated/SiteHeader.tsx"
+        ],
+        "src/lib/courseProgress.ts": [],
+        "src/lib/supabase.ts": [],
+        "src/lib/utils.ts": [],
+        "src/main.tsx": [
+          "src/routes.tsx"
+        ],
+        "src/pages/Contact.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/Mascot.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/data/contactMessages.ts",
+          "src/data/site.ts",
+          "src/lib/utils.ts"
+        ],
+        "src/pages/CourseDetail.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/CourseCard.tsx",
+          "src/components/generated/CourseVideo.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/data/courseCategories.ts",
+          "src/data/courses.ts",
+          "src/data/lessons.ts",
+          "src/lib/courseProgress.ts"
+        ],
+        "src/pages/Courses.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/CourseCard.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/data/courseCategories.ts",
+          "src/data/courses.ts",
+          "src/lib/courseProgress.ts"
+        ],
+        "src/pages/Home.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/Mascot.tsx",
+          "src/components/generated/brand-kit.tsx"
+        ],
+        "src/pages/NotFound.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/Mascot.tsx",
+          "src/components/generated/brand-kit.tsx"
+        ],
+        "src/pages/Policy.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/Mascot.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/data/site.ts",
+          "src/lib/utils.ts"
+        ],
+        "src/pages/Survey.tsx": [
+          "src/components/common/PageMeta.tsx",
+          "src/components/generated/Mascot.tsx",
+          "src/components/generated/brand-kit.tsx",
+          "src/data/site.ts",
+          "src/data/surveyQuestions.ts",
+          "src/data/surveyResponses.ts",
+          "src/lib/courseProgress.ts",
+          "src/lib/utils.ts"
+        ],
+        "src/routes.tsx": [
+          "src/layout.tsx",
+          "src/pages/Contact.tsx",
+          "src/pages/CourseDetail.tsx",
+          "src/pages/Courses.tsx",
+          "src/pages/Home.tsx",
+          "src/pages/NotFound.tsx",
+          "src/pages/Policy.tsx",
+          "src/pages/Survey.tsx"
+        ]
+      },
+      "processedUnits": [
+        "src/components/common/PageMeta.tsx",
+        "src/components/generated/BrandMark.tsx",
+        "src/components/generated/CourseCard.tsx",
+        "src/components/generated/CourseVideo.tsx",
+        "src/components/generated/Mascot.tsx",
+        "src/components/generated/ScrollToTop.tsx",
+        "src/components/generated/SiteFooter.tsx",
+        "src/components/generated/SiteHeader.tsx",
+        "src/components/generated/VideoPlayer.tsx",
+        "src/components/generated/brand-kit.tsx",
+        "src/data/contactMessages.ts",
+        "src/data/courseCategories.ts",
+        "src/data/courses.ts",
+        "src/data/lessons.ts",
+        "src/data/site.ts",
+        "src/data/surveyQuestions.ts",
+        "src/data/surveyResponses.ts",
+        "src/layout.tsx",
+        "src/lib/courseProgress.ts",
+        "src/lib/supabase.ts",
+        "src/lib/utils.ts",
+        "src/main.tsx",
+        "src/pages/Contact.tsx",
+        "src/pages/CourseDetail.tsx",
+        "src/pages/Courses.tsx",
+        "src/pages/Home.tsx",
+        "src/pages/NotFound.tsx",
+        "src/pages/Policy.tsx",
+        "src/pages/Survey.tsx",
+        "src/routes.tsx"
+      ],
+      "resources": [
+        {
+          "kind": "table",
+          "logicalId": "course_categories",
+          "namespace": "public",
+          "physicalId": "course_categories"
+        },
+        {
+          "kind": "table",
+          "logicalId": "courses",
+          "namespace": "public",
+          "physicalId": "courses"
+        },
+        {
+          "kind": "table",
+          "logicalId": "lessons",
+          "namespace": "public",
+          "physicalId": "lessons"
+        },
+        {
+          "kind": "table",
+          "logicalId": "survey_questions",
+          "namespace": "public",
+          "physicalId": "survey_questions"
+        },
+        {
+          "kind": "table",
+          "logicalId": "survey_responses",
+          "namespace": "public",
+          "physicalId": "survey_responses"
+        },
+        {
+          "kind": "table",
+          "logicalId": "contact_messages",
+          "namespace": "public",
+          "physicalId": "contact_messages"
+        }
+      ],
+      "sourceRevision": "sha256:b487b6c776b937cd6cd7f517a237b9cfced083496e302a000e55c82ec0b173df",
+      "status": "complete",
+      "unresolvedDependencies": [],
+      "version": 1
+    },
+    "status": "READY",
+    "version": 1,
+    "warnings": [
+      {
+        "blocking": false,
+        "code": "SITE_ADMIN_DECISION_NOT_AUTOCHECKED",
+        "next": "continue_with_model",
+        "path": "decisions.entities"
+      }
+    ],
+    "website_id": "WS20261208103840000001"
+  },
+  "snapshotSha256": "sha256:38a2434176c865c8df162fec5e6ff06103721490a49685ea7b67cdfcd429e79a"
+}

@@ -1,0 +1,3177 @@
+{
+  "acceptance": {
+    "completionChecks": [
+      "verify_site_admin_access"
+    ],
+    "evidenceKinds": [
+      "runtime-readback",
+      "role-allow-deny",
+      "browser-flow",
+      "visual"
+    ],
+    "operationMatrix": [
+      {
+        "action": "access",
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "deniedRoles": [
+          "member"
+        ],
+        "resource": "site_admin",
+        "routeIds": [
+          "admin.layout",
+          "admin.dashboard",
+          "admin.rbac.layout",
+          "admin.rbac.roles",
+          "admin.rbac.permissions",
+          "admin.rbac.members",
+          "admin.website_assistant"
+        ]
+      },
+      {
+        "action": "read",
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "deniedRoles": [
+          "member"
+        ],
+        "resource": "course_category",
+        "routeIds": [
+          "admin.managed.course_category.list",
+          "admin.managed.course_category.detail"
+        ]
+      },
+      {
+        "action": "read",
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "deniedRoles": [
+          "member"
+        ],
+        "resource": "course",
+        "routeIds": [
+          "admin.managed.course.list",
+          "admin.managed.course.detail"
+        ]
+      },
+      {
+        "action": "read",
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "deniedRoles": [
+          "member"
+        ],
+        "resource": "lesson",
+        "routeIds": [
+          "admin.managed.lesson.list",
+          "admin.managed.lesson.detail"
+        ]
+      },
+      {
+        "action": "read",
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "deniedRoles": [
+          "member"
+        ],
+        "resource": "survey_question",
+        "routeIds": [
+          "admin.managed.survey_question.list",
+          "admin.managed.survey_question.detail"
+        ]
+      },
+      {
+        "action": "read",
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "deniedRoles": [
+          "member"
+        ],
+        "resource": "survey_response",
+        "routeIds": [
+          "admin.managed.survey_response.list",
+          "admin.managed.survey_response.detail"
+        ]
+      },
+      {
+        "action": "read",
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "deniedRoles": [
+          "member"
+        ],
+        "resource": "contact_message",
+        "routeIds": [
+          "admin.managed.contact_message.list",
+          "admin.managed.contact_message.detail"
+        ]
+      }
+    ],
+    "requiredRouteIds": [
+      "admin.layout",
+      "admin.dashboard",
+      "admin.forbidden",
+      "admin.rbac.layout",
+      "admin.rbac.roles",
+      "admin.rbac.permissions",
+      "admin.rbac.members",
+      "auth.login",
+      "admin.login",
+      "member.account",
+      "admin.website_assistant",
+      "admin.managed.course_category.list",
+      "admin.managed.course_category.detail",
+      "admin.managed.course.list",
+      "admin.managed.course.detail",
+      "admin.managed.lesson.list",
+      "admin.managed.lesson.detail",
+      "admin.managed.survey_question.list",
+      "admin.managed.survey_question.detail",
+      "admin.managed.survey_response.list",
+      "admin.managed.survey_response.detail",
+      "admin.managed.contact_message.list",
+      "admin.managed.contact_message.detail"
+    ],
+    "routeProbes": [
+      {
+        "id": "admin.layout",
+        "path": "/admin",
+        "screenMarker": "admin.layout"
+      },
+      {
+        "id": "admin.dashboard",
+        "path": "/admin",
+        "screenMarker": "admin.dashboard"
+      },
+      {
+        "id": "admin.forbidden",
+        "path": "/admin/forbidden",
+        "screenMarker": "admin.forbidden"
+      },
+      {
+        "id": "admin.rbac.layout",
+        "path": "/admin/rbac",
+        "screenMarker": "admin.rbac.layout"
+      },
+      {
+        "id": "admin.rbac.roles",
+        "path": "/admin/rbac/roles",
+        "screenMarker": "admin.rbac.roles"
+      },
+      {
+        "id": "admin.rbac.permissions",
+        "path": "/admin/rbac/permission",
+        "screenMarker": "admin.rbac.permissions"
+      },
+      {
+        "id": "admin.rbac.members",
+        "path": "/admin/rbac/members",
+        "screenMarker": "admin.rbac.members"
+      },
+      {
+        "id": "auth.login",
+        "path": "/login",
+        "screenMarker": "auth.login"
+      },
+      {
+        "id": "admin.login",
+        "path": "/admin/login",
+        "screenMarker": "admin.login"
+      },
+      {
+        "id": "member.account",
+        "path": "/account",
+        "screenMarker": "member.account"
+      },
+      {
+        "id": "admin.website_assistant",
+        "path": "/admin/website-assistant/:tab",
+        "screenMarker": "admin.website_assistant"
+      },
+      {
+        "id": "admin.managed.course_category.list",
+        "path": "/admin/managed/course_category",
+        "screenMarker": "admin.managed.course_category.list"
+      },
+      {
+        "id": "admin.managed.course_category.detail",
+        "path": "/admin/managed/course_category/:recordId",
+        "screenMarker": "admin.managed.course_category.detail"
+      },
+      {
+        "id": "admin.managed.course.list",
+        "path": "/admin/managed/course",
+        "screenMarker": "admin.managed.course.list"
+      },
+      {
+        "id": "admin.managed.course.detail",
+        "path": "/admin/managed/course/:recordId",
+        "screenMarker": "admin.managed.course.detail"
+      },
+      {
+        "id": "admin.managed.lesson.list",
+        "path": "/admin/managed/lesson",
+        "screenMarker": "admin.managed.lesson.list"
+      },
+      {
+        "id": "admin.managed.lesson.detail",
+        "path": "/admin/managed/lesson/:recordId",
+        "screenMarker": "admin.managed.lesson.detail"
+      },
+      {
+        "id": "admin.managed.survey_question.list",
+        "path": "/admin/managed/survey_question",
+        "screenMarker": "admin.managed.survey_question.list"
+      },
+      {
+        "id": "admin.managed.survey_question.detail",
+        "path": "/admin/managed/survey_question/:recordId",
+        "screenMarker": "admin.managed.survey_question.detail"
+      },
+      {
+        "id": "admin.managed.survey_response.list",
+        "path": "/admin/managed/survey_response",
+        "screenMarker": "admin.managed.survey_response.list"
+      },
+      {
+        "id": "admin.managed.survey_response.detail",
+        "path": "/admin/managed/survey_response/:recordId",
+        "screenMarker": "admin.managed.survey_response.detail"
+      },
+      {
+        "id": "admin.managed.contact_message.list",
+        "path": "/admin/managed/contact_message",
+        "screenMarker": "admin.managed.contact_message.list"
+      },
+      {
+        "id": "admin.managed.contact_message.detail",
+        "path": "/admin/managed/contact_message/:recordId",
+        "screenMarker": "admin.managed.contact_message.detail"
+      }
+    ],
+    "version": 2
+  },
+  "adoptedEntities": [
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:c6510606493a539a274ebb8443152133187207e246e8114a966a4830f33c490d",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "course_category"
+          },
+          "readableFields": [
+            "id",
+            "name",
+            "slug",
+            "description",
+            "sort_order",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "course_categories"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/course_category/:recordId",
+        "list": "/admin/managed/course_category"
+      },
+      "deferredActions": [
+        "create",
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:c6510606493a539a274ebb8443152133187207e246e8114a966a4830f33c490d"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "name",
+          "label": "name",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "slug",
+          "label": "slug",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "description",
+          "label": "description",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "sort_order",
+          "label": "sort_order",
+          "type": "number"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        }
+      ],
+      "id": "course_category",
+      "label": "课程分类",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:c6510606493a539a274ebb8443152133187207e246e8114a966a4830f33c490d",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "course_category"
+        },
+        "readableFields": [
+          "id",
+          "name",
+          "slug",
+          "description",
+          "sort_order",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "rowScope": "all",
+        "table": "course_categories"
+      },
+      "requiredActions": [
+        "read",
+        "create",
+        "update"
+      ],
+      "resource": "course_category",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "course_categories"
+    },
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:f0ee155e302f5decda350867d3eef2fe28d924c2e156c885f415302c4a0ac18a",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "course"
+          },
+          "readableFields": [
+            "id",
+            "title",
+            "slug",
+            "category_id",
+            "summary",
+            "description",
+            "key_points",
+            "suitable_for",
+            "cover_url",
+            "video_url",
+            "duration",
+            "instructor",
+            "sort_order",
+            "is_published",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "courses"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/course/:recordId",
+        "list": "/admin/managed/course"
+      },
+      "deferredActions": [
+        "create",
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:f0ee155e302f5decda350867d3eef2fe28d924c2e156c885f415302c4a0ac18a"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "title",
+          "label": "title",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "slug",
+          "label": "slug",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "category_id",
+          "label": "category_id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "summary",
+          "label": "summary",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "description",
+          "label": "description",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "key_points",
+          "label": "key_points",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "suitable_for",
+          "label": "suitable_for",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "cover_url",
+          "label": "cover_url",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "video_url",
+          "label": "video_url",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "duration",
+          "label": "duration",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "instructor",
+          "label": "instructor",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "sort_order",
+          "label": "sort_order",
+          "type": "number"
+        },
+        {
+          "editable": false,
+          "key": "is_published",
+          "label": "is_published",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        }
+      ],
+      "id": "course",
+      "label": "课程",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:f0ee155e302f5decda350867d3eef2fe28d924c2e156c885f415302c4a0ac18a",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "course"
+        },
+        "readableFields": [
+          "id",
+          "title",
+          "slug",
+          "category_id",
+          "summary",
+          "description",
+          "key_points",
+          "suitable_for",
+          "cover_url",
+          "video_url",
+          "duration",
+          "instructor",
+          "sort_order",
+          "is_published",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "rowScope": "all",
+        "table": "courses"
+      },
+      "requiredActions": [
+        "read",
+        "create",
+        "update"
+      ],
+      "resource": "course",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "courses"
+    },
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:198a58bd931ab1113fe13bbb93f28c553c94fdc74fc7c6194ae02e171c15c459",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "lesson"
+          },
+          "readableFields": [
+            "id",
+            "course_id",
+            "title",
+            "duration",
+            "video_url",
+            "sort_order",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "lessons"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/lesson/:recordId",
+        "list": "/admin/managed/lesson"
+      },
+      "deferredActions": [
+        "create",
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:198a58bd931ab1113fe13bbb93f28c553c94fdc74fc7c6194ae02e171c15c459"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "course_id",
+          "label": "course_id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "title",
+          "label": "title",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "duration",
+          "label": "duration",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "video_url",
+          "label": "video_url",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "sort_order",
+          "label": "sort_order",
+          "type": "number"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        }
+      ],
+      "id": "lesson",
+      "label": "课时",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:198a58bd931ab1113fe13bbb93f28c553c94fdc74fc7c6194ae02e171c15c459",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "lesson"
+        },
+        "readableFields": [
+          "id",
+          "course_id",
+          "title",
+          "duration",
+          "video_url",
+          "sort_order",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "rowScope": "all",
+        "table": "lessons"
+      },
+      "requiredActions": [
+        "read",
+        "create",
+        "update"
+      ],
+      "resource": "lesson",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "lessons"
+    },
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:fb960217409e7f27bf152800bdb563d99df793502de273a261e9449bf5b4b181",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "survey_question"
+          },
+          "readableFields": [
+            "id",
+            "question_text",
+            "question_type",
+            "options",
+            "help_text",
+            "sort_order",
+            "is_active",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "survey_questions"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/survey_question/:recordId",
+        "list": "/admin/managed/survey_question"
+      },
+      "deferredActions": [
+        "create",
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:fb960217409e7f27bf152800bdb563d99df793502de273a261e9449bf5b4b181"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "question_text",
+          "label": "question_text",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "question_type",
+          "label": "question_type",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "options",
+          "label": "options",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "help_text",
+          "label": "help_text",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "sort_order",
+          "label": "sort_order",
+          "type": "number"
+        },
+        {
+          "editable": false,
+          "key": "is_active",
+          "label": "is_active",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        }
+      ],
+      "id": "survey_question",
+      "label": "入职申请题库",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:fb960217409e7f27bf152800bdb563d99df793502de273a261e9449bf5b4b181",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "survey_question"
+        },
+        "readableFields": [
+          "id",
+          "question_text",
+          "question_type",
+          "options",
+          "help_text",
+          "sort_order",
+          "is_active",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "rowScope": "all",
+        "table": "survey_questions"
+      },
+      "requiredActions": [
+        "read",
+        "create",
+        "update"
+      ],
+      "resource": "survey_question",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "survey_questions"
+    },
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:94b1b1b742fb6965715ae3f54d2d19e02c0763e726f6badd7fcd9f1fe0f0d93e",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "survey_response"
+          },
+          "readableFields": [
+            "id",
+            "name",
+            "phone",
+            "wechat",
+            "city",
+            "game_experience",
+            "interest_areas",
+            "availability",
+            "willingness",
+            "message",
+            "consent",
+            "source",
+            "status",
+            "is_deleted",
+            "created_at",
+            "updated_at",
+            "answers"
+          ],
+          "rowScope": "all",
+          "table": "survey_responses"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/survey_response/:recordId",
+        "list": "/admin/managed/survey_response"
+      },
+      "deferredActions": [
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:94b1b1b742fb6965715ae3f54d2d19e02c0763e726f6badd7fcd9f1fe0f0d93e"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "name",
+          "label": "name",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "phone",
+          "label": "phone",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "wechat",
+          "label": "wechat",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "city",
+          "label": "city",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "game_experience",
+          "label": "game_experience",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "interest_areas",
+          "label": "interest_areas",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "availability",
+          "label": "availability",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "willingness",
+          "label": "willingness",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "message",
+          "label": "message",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "consent",
+          "label": "consent",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "source",
+          "label": "source",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "status",
+          "label": "status",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "answers",
+          "label": "answers",
+          "type": "text"
+        }
+      ],
+      "id": "survey_response",
+      "label": "入职申请记录",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:94b1b1b742fb6965715ae3f54d2d19e02c0763e726f6badd7fcd9f1fe0f0d93e",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "survey_response"
+        },
+        "readableFields": [
+          "id",
+          "name",
+          "phone",
+          "wechat",
+          "city",
+          "game_experience",
+          "interest_areas",
+          "availability",
+          "willingness",
+          "message",
+          "consent",
+          "source",
+          "status",
+          "is_deleted",
+          "created_at",
+          "updated_at",
+          "answers"
+        ],
+        "rowScope": "all",
+        "table": "survey_responses"
+      },
+      "requiredActions": [
+        "read",
+        "update"
+      ],
+      "resource": "survey_response",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "survey_responses"
+    },
+    {
+      "actions": {
+        "read": {
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "backendVerified": true,
+          "deniedRoles": [
+            "member"
+          ],
+          "evidenceRefs": [
+            "server:source-select:sha256:b3ebb582240eaaabba038af7db88d291815649904659940b95a9504e784f6916",
+            "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+          ],
+          "kind": "table",
+          "permission": {
+            "action": "read",
+            "resource": "contact_message"
+          },
+          "readableFields": [
+            "id",
+            "name",
+            "contact",
+            "topic",
+            "message",
+            "status",
+            "is_deleted",
+            "created_at",
+            "updated_at"
+          ],
+          "rowScope": "all",
+          "table": "contact_messages"
+        }
+      },
+      "adminRoutes": {
+        "detail": "/admin/managed/contact_message/:recordId",
+        "list": "/admin/managed/contact_message"
+      },
+      "deferredActions": [
+        "update"
+      ],
+      "enabledActions": [
+        "read"
+      ],
+      "evidenceRefs": [
+        "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f",
+        "server:source-select:sha256:b3ebb582240eaaabba038af7db88d291815649904659940b95a9504e784f6916"
+      ],
+      "fields": [
+        {
+          "editable": false,
+          "key": "id",
+          "label": "id",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "name",
+          "label": "name",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "contact",
+          "label": "contact",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "topic",
+          "label": "topic",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "message",
+          "label": "message",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "status",
+          "label": "status",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "is_deleted",
+          "label": "is_deleted",
+          "type": "boolean"
+        },
+        {
+          "editable": false,
+          "key": "created_at",
+          "label": "created_at",
+          "type": "text"
+        },
+        {
+          "editable": false,
+          "key": "updated_at",
+          "label": "updated_at",
+          "type": "text"
+        }
+      ],
+      "id": "contact_message",
+      "label": "联系留言",
+      "lifecycle": {
+        "mode": "none"
+      },
+      "primaryKey": "id",
+      "primaryKeyType": "uuid",
+      "read": {
+        "allowedRoles": [
+          "super_admin"
+        ],
+        "backendVerified": true,
+        "deniedRoles": [
+          "member"
+        ],
+        "evidenceRefs": [
+          "server:source-select:sha256:b3ebb582240eaaabba038af7db88d291815649904659940b95a9504e784f6916",
+          "server:rbac-entry:sha256:857bf496dbc2d725a2c0bdee99990a975876730a791dc8c32a9640c07903c87f"
+        ],
+        "kind": "table",
+        "permission": {
+          "action": "read",
+          "resource": "contact_message"
+        },
+        "readableFields": [
+          "id",
+          "name",
+          "contact",
+          "topic",
+          "message",
+          "status",
+          "is_deleted",
+          "created_at",
+          "updated_at"
+        ],
+        "rowScope": "all",
+        "table": "contact_messages"
+      },
+      "requiredActions": [
+        "read",
+        "update"
+      ],
+      "resource": "contact_message",
+      "source": {
+        "schema": "tenant_f66caa9f-9e83-4f67-ac49-5b45bc27bc99_schema",
+        "tenantId": "f66caa9f-9e83-4f67-ac49-5b45bc27bc99"
+      },
+      "sourceMode": "existing",
+      "table": "contact_messages"
+    }
+  ],
+  "authoring": {
+    "apiManifestDigest": "sha256:f2a7807e4a126d26aa1e6efa69b67483143f53711965b084f0f5657a3a4ce4fe",
+    "components": {
+      "AccountScreen": {
+        "allowedProps": [
+          "accountNavProps",
+          "actionsProps",
+          "aria-*",
+          "className",
+          "data-*",
+          "detailsProps",
+          "id",
+          "itemProps",
+          "loginPath",
+          "navigation",
+          "navigationDescriptionProps",
+          "navigationItemProps",
+          "navigationProps",
+          "role",
+          "showSessionActions",
+          "style",
+          "tabIndex",
+          "termProps",
+          "title",
+          "valueProps"
+        ],
+        "kind": "route-screen",
+        "propsType": "AccountScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "accountNavProps",
+              "actionsProps",
+              "aria-*",
+              "className",
+              "data-*",
+              "detailsProps",
+              "id",
+              "itemProps",
+              "loginPath",
+              "navigation",
+              "navigationDescriptionProps",
+              "navigationItemProps",
+              "navigationProps",
+              "role",
+              "showSessionActions",
+              "style",
+              "tabIndex",
+              "termProps",
+              "title",
+              "valueProps"
+            ],
+            "props": {},
+            "requiredHostProps": []
+          }
+        }
+      },
+      "AdminLoginScreen": {
+        "allowedProps": [
+          "adminLabel",
+          "adminLabelProps",
+          "allowPhone",
+          "applicationName",
+          "aria-*",
+          "brand",
+          "brandProps",
+          "className",
+          "data-*",
+          "defaultReturnTo",
+          "descriptionProps",
+          "emailInputProps",
+          "emailTabProps",
+          "errorProps",
+          "formProps",
+          "id",
+          "identifierLabelProps",
+          "identityMarkProps",
+          "identityNameProps",
+          "identityProps",
+          "logo",
+          "methodPanelProps",
+          "otpInputProps",
+          "otpLabelProps",
+          "phoneInputProps",
+          "phoneTabProps",
+          "resendButtonProps",
+          "role",
+          "sendButtonProps",
+          "style",
+          "suspendPublicUltron",
+          "tabIndex",
+          "tabsProps",
+          "title",
+          "verifyButtonProps"
+        ],
+        "kind": "route-screen",
+        "propsType": "AdminLoginScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "adminLabel",
+              "adminLabelProps",
+              "allowPhone",
+              "applicationName",
+              "aria-*",
+              "brand",
+              "brandProps",
+              "className",
+              "data-*",
+              "defaultReturnTo",
+              "descriptionProps",
+              "emailInputProps",
+              "emailTabProps",
+              "errorProps",
+              "formProps",
+              "id",
+              "identifierLabelProps",
+              "identityMarkProps",
+              "identityNameProps",
+              "identityProps",
+              "logo",
+              "methodPanelProps",
+              "otpInputProps",
+              "otpLabelProps",
+              "phoneInputProps",
+              "phoneTabProps",
+              "resendButtonProps",
+              "role",
+              "sendButtonProps",
+              "style",
+              "suspendPublicUltron",
+              "tabIndex",
+              "tabsProps",
+              "title",
+              "verifyButtonProps"
+            ],
+            "props": {},
+            "requiredHostProps": []
+          }
+        }
+      },
+      "AdminShellScreen": {
+        "allowedProps": [
+          "accountNavProps",
+          "aria-*",
+          "className",
+          "data-*",
+          "defaultNavigationOpen",
+          "guarded",
+          "id",
+          "identity",
+          "navigation",
+          "navigationOpen",
+          "onNavigationOpenChange",
+          "role",
+          "showAccountActions",
+          "showSystemFeatures",
+          "slotProps",
+          "style",
+          "tabIndex",
+          "title",
+          "titleElement"
+        ],
+        "kind": "route-screen",
+        "propsType": "AdminShellScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "accountNavProps",
+              "aria-*",
+              "className",
+              "data-*",
+              "defaultNavigationOpen",
+              "guarded",
+              "id",
+              "identity",
+              "navigation",
+              "navigationOpen",
+              "onNavigationOpenChange",
+              "role",
+              "showAccountActions",
+              "showSystemFeatures",
+              "slotProps",
+              "style",
+              "tabIndex",
+              "title",
+              "titleElement"
+            ],
+            "props": {},
+            "requiredHostProps": []
+          }
+        }
+      },
+      "DashboardScreen": {
+        "allowedProps": [
+          "aria-*",
+          "className",
+          "data-*",
+          "descriptionProps",
+          "id",
+          "items",
+          "renderItem",
+          "role",
+          "slotProps",
+          "style",
+          "tabIndex",
+          "title"
+        ],
+        "kind": "route-screen",
+        "propsType": "DashboardScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "aria-*",
+              "className",
+              "data-*",
+              "descriptionProps",
+              "id",
+              "items",
+              "renderItem",
+              "role",
+              "slotProps",
+              "style",
+              "tabIndex",
+              "title"
+            ],
+            "props": {},
+            "requiredHostProps": []
+          }
+        }
+      },
+      "ForbiddenScreen": {
+        "allowedProps": [
+          "actionsProps",
+          "aria-*",
+          "authNavProps",
+          "className",
+          "data-*",
+          "id",
+          "loginPath",
+          "role",
+          "showSessionActions",
+          "style",
+          "tabIndex",
+          "title"
+        ],
+        "kind": "route-screen",
+        "propsType": "ForbiddenScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "actionsProps",
+              "aria-*",
+              "authNavProps",
+              "className",
+              "data-*",
+              "id",
+              "loginPath",
+              "role",
+              "showSessionActions",
+              "style",
+              "tabIndex",
+              "title"
+            ],
+            "props": {},
+            "requiredHostProps": []
+          }
+        }
+      },
+      "LoginScreen": {
+        "allowedProps": [
+          "adminLabel",
+          "adminLabelProps",
+          "allowPhone",
+          "applicationName",
+          "aria-*",
+          "brand",
+          "brandProps",
+          "className",
+          "data-*",
+          "defaultReturnTo",
+          "descriptionProps",
+          "emailInputProps",
+          "emailTabProps",
+          "errorProps",
+          "formProps",
+          "id",
+          "identifierLabelProps",
+          "identityMarkProps",
+          "identityNameProps",
+          "identityProps",
+          "logo",
+          "methodPanelProps",
+          "otpInputProps",
+          "otpLabelProps",
+          "phoneInputProps",
+          "phoneTabProps",
+          "resendButtonProps",
+          "role",
+          "sendButtonProps",
+          "style",
+          "tabIndex",
+          "tabsProps",
+          "title",
+          "verifyButtonProps"
+        ],
+        "kind": "route-screen",
+        "propsType": "LoginScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "adminLabel",
+              "adminLabelProps",
+              "allowPhone",
+              "applicationName",
+              "aria-*",
+              "brand",
+              "brandProps",
+              "className",
+              "data-*",
+              "defaultReturnTo",
+              "descriptionProps",
+              "emailInputProps",
+              "emailTabProps",
+              "errorProps",
+              "formProps",
+              "id",
+              "identifierLabelProps",
+              "identityMarkProps",
+              "identityNameProps",
+              "identityProps",
+              "logo",
+              "methodPanelProps",
+              "otpInputProps",
+              "otpLabelProps",
+              "phoneInputProps",
+              "phoneTabProps",
+              "resendButtonProps",
+              "role",
+              "sendButtonProps",
+              "style",
+              "tabIndex",
+              "tabsProps",
+              "title",
+              "verifyButtonProps"
+            ],
+            "props": {},
+            "requiredHostProps": []
+          }
+        }
+      },
+      "PublicPageFrame": {
+        "allowedProps": [
+          "as",
+          "title",
+          "eyebrow",
+          "description",
+          "children",
+          "slotProps",
+          "className",
+          "style",
+          "data-*",
+          "aria-*"
+        ],
+        "kind": "page-frame",
+        "propsType": "PublicPageFrameProps",
+        "recipes": {
+          "page": {
+            "constraints": [
+              "owns-main-landmark",
+              "owns-single-h1"
+            ],
+            "overridableProps": [
+              "title",
+              "eyebrow",
+              "description",
+              "children",
+              "slotProps",
+              "className",
+              "style",
+              "data-*",
+              "aria-*"
+            ],
+            "props": {
+              "as": "main"
+            },
+            "requiredHostProps": [
+              "title",
+              "children"
+            ]
+          },
+          "section": {
+            "constraints": [
+              "host-page-owns-main-landmark"
+            ],
+            "overridableProps": [
+              "title",
+              "eyebrow",
+              "description",
+              "children",
+              "slotProps",
+              "className",
+              "style",
+              "data-*",
+              "aria-*"
+            ],
+            "props": {
+              "as": "section"
+            },
+            "requiredHostProps": [
+              "title",
+              "children"
+            ]
+          }
+        }
+      },
+      "RbacAdminShellScreen": {
+        "allowedProps": [
+          "aria-*",
+          "className",
+          "data-*",
+          "id",
+          "layoutProps",
+          "mode",
+          "role",
+          "style",
+          "tabIndex",
+          "title"
+        ],
+        "kind": "route-screen",
+        "propsType": "RbacAdminShellScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "aria-*",
+              "className",
+              "data-*",
+              "id",
+              "layoutProps",
+              "mode",
+              "role",
+              "style",
+              "tabIndex",
+              "title"
+            ],
+            "props": {},
+            "requiredHostProps": []
+          }
+        }
+      },
+      "RbacMembersScreen": {
+        "allowedProps": [
+          "aria-*",
+          "className",
+          "data-*",
+          "id",
+          "pageProps",
+          "pageSlotProps",
+          "role",
+          "stateProps",
+          "style",
+          "tabIndex",
+          "title"
+        ],
+        "kind": "route-screen",
+        "propsType": "RbacMembersScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "aria-*",
+              "className",
+              "data-*",
+              "id",
+              "pageProps",
+              "pageSlotProps",
+              "role",
+              "stateProps",
+              "style",
+              "tabIndex",
+              "title"
+            ],
+            "props": {},
+            "requiredHostProps": []
+          }
+        }
+      },
+      "RbacPermissionsScreen": {
+        "allowedProps": [
+          "aria-*",
+          "className",
+          "data-*",
+          "id",
+          "pageProps",
+          "pageSlotProps",
+          "protectFixedPermissions",
+          "role",
+          "stateProps",
+          "style",
+          "tabIndex",
+          "title"
+        ],
+        "kind": "route-screen",
+        "propsType": "RbacPermissionsScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "aria-*",
+              "className",
+              "data-*",
+              "id",
+              "pageProps",
+              "pageSlotProps",
+              "protectFixedPermissions",
+              "role",
+              "stateProps",
+              "style",
+              "tabIndex",
+              "title"
+            ],
+            "props": {},
+            "requiredHostProps": []
+          }
+        }
+      },
+      "RbacRolesScreen": {
+        "allowedProps": [
+          "aria-*",
+          "className",
+          "data-*",
+          "density",
+          "id",
+          "pageProps",
+          "pageSlotProps",
+          "role",
+          "stateProps",
+          "style",
+          "tabIndex",
+          "title"
+        ],
+        "kind": "route-screen",
+        "propsType": "RbacRolesScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "aria-*",
+              "className",
+              "data-*",
+              "density",
+              "id",
+              "pageProps",
+              "pageSlotProps",
+              "role",
+              "stateProps",
+              "style",
+              "tabIndex",
+              "title"
+            ],
+            "props": {},
+            "requiredHostProps": []
+          }
+        }
+      },
+      "SiteAdminAccessEntry": {
+        "allowedProps": [
+          "placement",
+          "loginPath",
+          "accountPath",
+          "adminPath",
+          "showLogin",
+          "showAccount",
+          "showAdmin",
+          "showSignOut",
+          "linkProps",
+          "signOutButtonProps",
+          "className",
+          "style",
+          "data-*",
+          "aria-*"
+        ],
+        "kind": "entry",
+        "propsType": "SiteAdminAccessEntryProps",
+        "recipes": {
+          "entry-region": {
+            "constraints": [
+              "mount-generated-policy-wrapper-not-direct-component",
+              "mount-once-in-selected-semantic-region"
+            ],
+            "overridableProps": [],
+            "props": {},
+            "requiredHostProps": [
+              "placement"
+            ]
+          }
+        }
+      },
+      "WebsiteAssistantScreen": {
+        "allowedProps": [
+          "aria-*",
+          "className",
+          "data-*",
+          "id",
+          "loadEmbedUrl",
+          "role",
+          "slotProps",
+          "stateProps",
+          "style",
+          "tab",
+          "tabIndex",
+          "title"
+        ],
+        "kind": "route-screen",
+        "propsType": "WebsiteAssistantScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "aria-*",
+              "className",
+              "data-*",
+              "id",
+              "role",
+              "slotProps",
+              "stateProps",
+              "style",
+              "tabIndex",
+              "title"
+            ],
+            "props": {},
+            "requiredHostProps": [
+              "loadEmbedUrl",
+              "tab"
+            ]
+          }
+        }
+      },
+      "WorkflowDetailScreen": {
+        "allowedProps": [
+          "aria-*",
+          "className",
+          "controller",
+          "data-*",
+          "dataSource",
+          "definition",
+          "id",
+          "recordId",
+          "renderDetails",
+          "renderHead",
+          "role",
+          "slotProps",
+          "style",
+          "tabIndex",
+          "title"
+        ],
+        "kind": "route-screen",
+        "propsType": "WorkflowDetailScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "aria-*",
+              "className",
+              "controller",
+              "data-*",
+              "dataSource",
+              "id",
+              "recordId",
+              "renderDetails",
+              "renderHead",
+              "role",
+              "slotProps",
+              "style",
+              "tabIndex",
+              "title"
+            ],
+            "props": {},
+            "requiredHostProps": [
+              "definition"
+            ]
+          }
+        }
+      },
+      "WorkflowListScreen": {
+        "allowedProps": [
+          "actionError",
+          "aria-*",
+          "className",
+          "controller",
+          "data-*",
+          "dataSource",
+          "definition",
+          "id",
+          "pageSize",
+          "renderItem",
+          "role",
+          "slotProps",
+          "style",
+          "tabIndex",
+          "title"
+        ],
+        "kind": "route-screen",
+        "propsType": "WorkflowListScreenProps",
+        "recipes": {
+          "host-wrapper": {
+            "constraints": [
+              "preserve-generated-route-guard-page-meta-and-marker",
+              "use-public-props-slots-messages-and-data-sources-only",
+              "do-not-copy-component-runtime-or-data-access"
+            ],
+            "overridableProps": [
+              "actionError",
+              "aria-*",
+              "className",
+              "controller",
+              "data-*",
+              "dataSource",
+              "id",
+              "pageSize",
+              "renderItem",
+              "role",
+              "slotProps",
+              "style",
+              "tabIndex",
+              "title"
+            ],
+            "props": {},
+            "requiredHostProps": [
+              "definition"
+            ]
+          }
+        }
+      }
+    },
+    "globalConstraints": [
+      "do-not-read-package-private-implementation",
+      "do-not-copy-guard-confirm-drawer-or-data-source",
+      "do-not-add-auth-or-rbac-provider-outside-compiler-plan",
+      "use-compiler-injected-supabase-client-and-env-url",
+      "do-not-create-a-second-supabase-client",
+      "do-not-derive-supabase-url-from-current-page",
+      "keep-standard-collection-mutation-feedback-and-lifecycle-validation",
+      "notifier-is-additive-never-the-only-mutation-feedback",
+      "do-not-hardcode-login-register-or-admin-entry",
+      "keep-account-screen-compiler-guard-mode",
+      "do-not-add-cors-proxy-fallback",
+      "use-integration-plan-exact-route-paths"
+    ],
+    "presentationOverrides": {
+      "constraints": [
+        "edit-host-owned-presentation-overrides-only",
+        "never-edit-presentation-generated-or-presentation-composer"
+      ],
+      "example": {
+        "identity": {
+          "adminLabel": "管理后台",
+          "applicationName": "应用名称",
+          "logoText": "应用"
+        },
+        "recipes": {
+          "density": "comfortable"
+        }
+      },
+      "exportName": "siteAdminPresentationOverrides",
+      "typeName": "SiteAdminPresentationOverrides"
+    },
+    "routeParamContracts": {
+      "WebsiteAssistantScreen": [
+        [
+          "tab"
+        ]
+      ]
+    },
+    "version": 1
+  },
+  "browserRoutes": [
+    {
+      "id": "admin.layout",
+      "kind": "layout",
+      "pageMeta": {
+        "description": "管理后台，用于站点后台运营与管理。",
+        "dynamic": false,
+        "title": "管理后台"
+      },
+      "path": "/admin",
+      "permission": {
+        "action": "access",
+        "resource": "site_admin"
+      },
+      "scope": "admin",
+      "screenExport": "AdminShellScreen",
+      "wrapperName": "AdminLayoutRoute",
+      "wrapperPath": "src/pages/site-admin/Admin/AdminLayoutRoute.tsx"
+    },
+    {
+      "id": "admin.dashboard",
+      "kind": "index",
+      "menuKey": "admin_home",
+      "pageMeta": {
+        "description": "后台概览，用于站点后台运营与管理。",
+        "dynamic": false,
+        "title": "后台概览"
+      },
+      "parent": "admin.layout",
+      "path": "/admin",
+      "permission": {
+        "action": "access",
+        "resource": "site_admin"
+      },
+      "scope": "admin",
+      "screenExport": "DashboardScreen",
+      "wrapperName": "AdminDashboardRoute",
+      "wrapperPath": "src/pages/site-admin/Admin/DashboardRoute.tsx"
+    },
+    {
+      "id": "admin.forbidden",
+      "kind": "page",
+      "pageMeta": {
+        "description": "无权访问，用于站点后台运营与管理。",
+        "dynamic": false,
+        "title": "无权访问"
+      },
+      "path": "/admin/forbidden",
+      "scope": "admin",
+      "screenExport": "ForbiddenScreen",
+      "wrapperName": "AdminForbiddenRoute",
+      "wrapperPath": "src/pages/site-admin/Admin/ForbiddenRoute.tsx"
+    },
+    {
+      "id": "admin.rbac.layout",
+      "kind": "layout",
+      "pageMeta": {
+        "description": "角色与权限，用于站点后台运营与管理。",
+        "dynamic": false,
+        "title": "角色与权限"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/rbac",
+      "permission": {
+        "action": "access",
+        "resource": "site_admin"
+      },
+      "scope": "admin",
+      "screenExport": "RbacAdminShellScreen",
+      "wrapperName": "AdminRbacLayoutRoute",
+      "wrapperPath": "src/pages/site-admin/Admin/RbacLayoutRoute.tsx"
+    },
+    {
+      "id": "admin.rbac.roles",
+      "kind": "page",
+      "menuKey": "rbac_roles",
+      "pageMeta": {
+        "description": "角色管理，用于站点后台运营与管理。",
+        "dynamic": false,
+        "title": "角色管理"
+      },
+      "parent": "admin.rbac.layout",
+      "path": "/admin/rbac/roles",
+      "permission": {
+        "action": "access",
+        "resource": "site_admin"
+      },
+      "scope": "admin",
+      "screenExport": "RbacRolesScreen",
+      "wrapperName": "AdminRbacRolesRoute",
+      "wrapperPath": "src/pages/site-admin/Admin/RbacRolesRoute.tsx"
+    },
+    {
+      "id": "admin.rbac.permissions",
+      "kind": "page",
+      "menuKey": "rbac_permission",
+      "pageMeta": {
+        "description": "权限管理，用于站点后台运营与管理。",
+        "dynamic": false,
+        "title": "权限管理"
+      },
+      "parent": "admin.rbac.layout",
+      "path": "/admin/rbac/permission",
+      "permission": {
+        "action": "access",
+        "resource": "site_admin"
+      },
+      "scope": "admin",
+      "screenExport": "RbacPermissionsScreen",
+      "wrapperName": "AdminRbacPermissionsRoute",
+      "wrapperPath": "src/pages/site-admin/Admin/RbacPermissionsRoute.tsx"
+    },
+    {
+      "id": "admin.rbac.members",
+      "kind": "page",
+      "menuKey": "rbac_members",
+      "pageMeta": {
+        "description": "成员管理，用于站点后台运营与管理。",
+        "dynamic": false,
+        "title": "成员管理"
+      },
+      "parent": "admin.rbac.layout",
+      "path": "/admin/rbac/members",
+      "permission": {
+        "action": "access",
+        "resource": "site_admin"
+      },
+      "scope": "admin",
+      "screenExport": "RbacMembersScreen",
+      "wrapperName": "AdminRbacMembersRoute",
+      "wrapperPath": "src/pages/site-admin/Admin/RbacMembersRoute.tsx"
+    },
+    {
+      "id": "auth.login",
+      "kind": "page",
+      "pageMeta": {
+        "description": "登录账户后继续访问站点服务。",
+        "dynamic": false,
+        "title": "登录"
+      },
+      "path": "/login",
+      "scope": "auth",
+      "screenExport": "LoginScreen",
+      "wrapperName": "AuthLoginRoute",
+      "wrapperPath": "src/pages/site-admin/Auth/LoginRoute.tsx"
+    },
+    {
+      "id": "admin.login",
+      "kind": "page",
+      "pageMeta": {
+        "description": "管理后台登录，用于站点后台运营与管理。",
+        "dynamic": false,
+        "title": "管理后台登录"
+      },
+      "path": "/admin/login",
+      "scope": "admin",
+      "screenExport": "AdminLoginScreen",
+      "wrapperName": "AdminLoginRoute",
+      "wrapperPath": "src/pages/site-admin/Admin/LoginRoute.tsx"
+    },
+    {
+      "id": "member.account",
+      "kind": "page",
+      "pageMeta": {
+        "description": "我的账户，用于查看和管理个人业务信息。",
+        "dynamic": false,
+        "title": "我的账户"
+      },
+      "path": "/account",
+      "scope": "member",
+      "screenExport": "AccountScreen",
+      "wrapperName": "MemberAccountRoute",
+      "wrapperPath": "src/pages/site-admin/Member/AccountRoute.tsx"
+    },
+    {
+      "id": "admin.website_assistant",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看本站统计并管理智能问答和翻译。",
+        "dynamic": true,
+        "title": "网站助手"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/website-assistant/:tab",
+      "permission": {
+        "action": "access",
+        "resource": "site_admin"
+      },
+      "scope": "admin",
+      "screenExport": "WebsiteAssistantScreen",
+      "wrapperName": "WebsiteAssistantRoute",
+      "wrapperPath": "src/pages/site-admin/Admin/WebsiteAssistantRoute.tsx"
+    },
+    {
+      "id": "admin.managed.course_category.list",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理课程分类。",
+        "dynamic": false,
+        "title": "课程分类"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/course_category",
+      "permission": {
+        "action": "read",
+        "resource": "course_category"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowListScreen",
+      "wrapperName": "AdoptedCourseCategoryListRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedCourseCategoryListRoute.tsx"
+    },
+    {
+      "id": "admin.managed.course_category.detail",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理课程分类。",
+        "dynamic": true,
+        "title": "课程分类"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/course_category/:recordId",
+      "permission": {
+        "action": "read",
+        "resource": "course_category"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowDetailScreen",
+      "wrapperName": "AdoptedCourseCategoryDetailRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedCourseCategoryDetailRoute.tsx"
+    },
+    {
+      "id": "admin.managed.course.list",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理课程。",
+        "dynamic": false,
+        "title": "课程"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/course",
+      "permission": {
+        "action": "read",
+        "resource": "course"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowListScreen",
+      "wrapperName": "AdoptedCourseListRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedCourseListRoute.tsx"
+    },
+    {
+      "id": "admin.managed.course.detail",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理课程。",
+        "dynamic": true,
+        "title": "课程"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/course/:recordId",
+      "permission": {
+        "action": "read",
+        "resource": "course"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowDetailScreen",
+      "wrapperName": "AdoptedCourseDetailRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedCourseDetailRoute.tsx"
+    },
+    {
+      "id": "admin.managed.lesson.list",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理课时。",
+        "dynamic": false,
+        "title": "课时"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/lesson",
+      "permission": {
+        "action": "read",
+        "resource": "lesson"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowListScreen",
+      "wrapperName": "AdoptedLessonListRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedLessonListRoute.tsx"
+    },
+    {
+      "id": "admin.managed.lesson.detail",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理课时。",
+        "dynamic": true,
+        "title": "课时"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/lesson/:recordId",
+      "permission": {
+        "action": "read",
+        "resource": "lesson"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowDetailScreen",
+      "wrapperName": "AdoptedLessonDetailRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedLessonDetailRoute.tsx"
+    },
+    {
+      "id": "admin.managed.survey_question.list",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理入职申请题库。",
+        "dynamic": false,
+        "title": "入职申请题库"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/survey_question",
+      "permission": {
+        "action": "read",
+        "resource": "survey_question"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowListScreen",
+      "wrapperName": "AdoptedSurveyQuestionListRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedSurveyQuestionListRoute.tsx"
+    },
+    {
+      "id": "admin.managed.survey_question.detail",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理入职申请题库。",
+        "dynamic": true,
+        "title": "入职申请题库"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/survey_question/:recordId",
+      "permission": {
+        "action": "read",
+        "resource": "survey_question"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowDetailScreen",
+      "wrapperName": "AdoptedSurveyQuestionDetailRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedSurveyQuestionDetailRoute.tsx"
+    },
+    {
+      "id": "admin.managed.survey_response.list",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理入职申请记录。",
+        "dynamic": false,
+        "title": "入职申请记录"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/survey_response",
+      "permission": {
+        "action": "read",
+        "resource": "survey_response"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowListScreen",
+      "wrapperName": "AdoptedSurveyResponseListRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedSurveyResponseListRoute.tsx"
+    },
+    {
+      "id": "admin.managed.survey_response.detail",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理入职申请记录。",
+        "dynamic": true,
+        "title": "入职申请记录"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/survey_response/:recordId",
+      "permission": {
+        "action": "read",
+        "resource": "survey_response"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowDetailScreen",
+      "wrapperName": "AdoptedSurveyResponseDetailRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedSurveyResponseDetailRoute.tsx"
+    },
+    {
+      "id": "admin.managed.contact_message.list",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理联系留言。",
+        "dynamic": false,
+        "title": "联系留言"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/contact_message",
+      "permission": {
+        "action": "read",
+        "resource": "contact_message"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowListScreen",
+      "wrapperName": "AdoptedContactMessageListRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedContactMessageListRoute.tsx"
+    },
+    {
+      "id": "admin.managed.contact_message.detail",
+      "kind": "page",
+      "pageMeta": {
+        "description": "查看和管理联系留言。",
+        "dynamic": true,
+        "title": "联系留言"
+      },
+      "parent": "admin.layout",
+      "path": "/admin/managed/contact_message/:recordId",
+      "permission": {
+        "action": "read",
+        "resource": "contact_message"
+      },
+      "scope": "admin",
+      "screenExport": "WorkflowDetailScreen",
+      "wrapperName": "AdoptedContactMessageDetailRoute",
+      "wrapperPath": "src/pages/site-admin/Managed/AdoptedContactMessageDetailRoute.tsx"
+    }
+  ],
+  "capabilities": [
+    "base.auth",
+    "base.admin",
+    "base.rbac"
+  ],
+  "compositionDigest": "sha256:97d97013f1748a4ce271e38ba7382fd49079bebf5394ce80bf7dbeef020f80ed",
+  "configDigest": "sha256:80b25f45d0ea775fbe68a6defae562a27895e4bb7fd233ae1186ce58ac731e4f",
+  "configPath": "site-admin.config.json",
+  "configVersion": 1,
+  "entryPolicy": {
+    "adminEntry": "direct-only",
+    "authenticatedAdminEntry": "none",
+    "hostMode": "website-with-admin",
+    "memberEntry": "none",
+    "version": 1
+  },
+  "hostIntegrationMode": "extend-existing-design",
+  "hostIntegrations": [
+    "root_provider",
+    "page_meta",
+    "static_routes"
+  ],
+  "package": {
+    "apiManifestEntrypoint": "wxz-web-builder-react-components/supabase-site-admin/api-manifest",
+    "apiManifestVersion": 1,
+    "componentApiVersion": 2,
+    "configVersions": [
+      1
+    ],
+    "databaseRpcContractVersion": 3,
+    "entryPolicyVersion": 1,
+    "entrypoint": "wxz-web-builder-react-components/supabase-site-admin",
+    "experienceContractVersion": 1,
+    "name": "wxz-web-builder-react-components",
+    "presentationContractVersion": 1,
+    "requiredCapabilities": {
+      "base": 1,
+      "existing_source_adoption": 1
+    },
+    "requiredComponentExports": [
+      "AccountScreen",
+      "AdminLoginScreen",
+      "AdminShellScreen",
+      "DEFAULT_SITE_ADMIN_DASHBOARD_ITEMS",
+      "DEFAULT_SITE_ADMIN_NAVIGATION",
+      "DashboardScreen",
+      "ForbiddenScreen",
+      "LoginScreen",
+      "PermissionGuard",
+      "RbacAdminShellScreen",
+      "RbacMembersScreen",
+      "RbacPermissionsScreen",
+      "RbacRolesScreen",
+      "SiteAdminAccessEntry",
+      "SiteAdminGuard",
+      "SiteAdminProvider",
+      "SiteAdminSystemFeatures",
+      "WebsiteAssistantScreen",
+      "WorkflowDetailScreen",
+      "WorkflowListScreen",
+      "createAdoptedEntityCollection",
+      "createAdoptedEntityDataSource",
+      "createAdoptedEntityWorkflow",
+      "createSiteAdminPresentation",
+      "createWebsiteAssistantUrlLoader",
+      "defineSiteAdminConfig",
+      "defineSiteAdminEntryPolicy",
+      "mergeSiteAdminPresentationInput"
+    ],
+    "routerPreset": "react-router-dom-6",
+    "runtimeContractEntrypoint": "wxz-web-builder-react-components/supabase-site-admin/runtime-contract",
+    "semanticDomContractVersion": 1,
+    "siteAdminContractVersion": 1,
+    "specifier": "^0"
+  },
+  "presentation": {
+    "designDigest": "sha256:3a6b432d691a278dfee4d077d479b5e76202047b0c4976a4b3dc4f5ce4b65957",
+    "designSourceDigests": {
+      "design.md": "sha256:bb64fe596ed184ff02fe9e8c62751662fde6415aaaf495f2f632c232ac80a084"
+    },
+    "designSources": [
+      "design.md"
+    ],
+    "experienceContractVersion": 1,
+    "identity": {
+      "adminLabel": "管理后台",
+      "applicationName": "点点开黑 新用户学习中心",
+      "logoText": "点点"
+    },
+    "recipes": {
+      "auth": "centered",
+      "contentWidth": "wide",
+      "density": "comfortable",
+      "editor": "sections",
+      "list": "table",
+      "navigation": "sidebar"
+    },
+    "requiredCssVariables": [
+      "--background",
+      "--border",
+      "--card",
+      "--destructive",
+      "--destructive-foreground",
+      "--foreground",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--radius",
+      "--ring"
+    ],
+    "resources": {},
+    "scopeClassName": "wxz-host-site-admin",
+    "semanticDomContractVersion": 1,
+    "themeSourceDigests": {
+      "src/index.css": "sha256:e2243a38184c4a1e9331ac3677b1318ea4507bfbd03e8f9c72adae7537a712e8"
+    },
+    "themeSources": [
+      "src/index.css"
+    ],
+    "tokenDefinitions": {
+      "border": {
+        "required": true
+      },
+      "brand": {
+        "required": true
+      },
+      "brandForeground": {
+        "required": true
+      },
+      "canvas": {
+        "required": true
+      },
+      "danger": {
+        "required": true
+      },
+      "dangerForeground": {
+        "fallback": "#ffffff",
+        "required": false
+      },
+      "focusRing": {
+        "required": true
+      },
+      "fontSans": {
+        "fallback": "inherit",
+        "required": false
+      },
+      "foreground": {
+        "required": true
+      },
+      "foregroundMuted": {
+        "deriveFrom": [
+          "foreground",
+          "canvas"
+        ],
+        "required": false
+      },
+      "radiusLg": {
+        "fallback": "0.875rem",
+        "required": false
+      },
+      "radiusMd": {
+        "fallback": "0.625rem",
+        "required": false
+      },
+      "radiusSm": {
+        "fallback": "0.375rem",
+        "required": false
+      },
+      "shadowCard": {
+        "fallback": "0 12px 30px rgb(15 23 42 / 8%)",
+        "required": false
+      },
+      "success": {
+        "fallback": "#15803d",
+        "required": false
+      },
+      "surface": {
+        "required": true
+      },
+      "surfaceMuted": {
+        "deriveFrom": [
+          "surface",
+          "foreground"
+        ],
+        "required": false
+      },
+      "warning": {
+        "fallback": "#a16207",
+        "required": false
+      }
+    },
+    "tokens": {
+      "border": "hsl(var(--border))",
+      "brand": "hsl(var(--primary))",
+      "brandForeground": "hsl(var(--primary-foreground))",
+      "canvas": "hsl(var(--background))",
+      "danger": "hsl(var(--destructive))",
+      "dangerForeground": "hsl(var(--destructive-foreground))",
+      "focusRing": "hsl(var(--ring))",
+      "fontSans": "inherit",
+      "foreground": "hsl(var(--foreground))",
+      "foregroundMuted": "hsl(var(--muted-foreground))",
+      "radiusLg": "calc(var(--radius) + 4px)",
+      "radiusMd": "var(--radius)",
+      "radiusSm": "calc(var(--radius) - 2px)",
+      "shadowCard": "0 12px 30px rgb(15 23 42 / 8%)",
+      "success": "#167647",
+      "surface": "hsl(var(--card))",
+      "surfaceMuted": "hsl(var(--muted))",
+      "warning": "#9a6700"
+    },
+    "version": 1
+  },
+  "protectedInventoryDigest": "sha256:2e4137ac1e0815fdbce569bf4cbb76ec57d68f041a53316a75db3cba4ff3945e",
+  "provider": {
+    "export": "SiteAdminProvider",
+    "hostFile": "src/site-admin/SiteAdminProvider.tsx",
+    "requiredProps": [
+      "supabase",
+      "baseUrl",
+      "config",
+      "presentation",
+      "entryPolicy"
+    ],
+    "routerPosition": "outside-router-provider"
+  },
+  "publicRuntime": {},
+  "publicSurfaces": [],
+  "resourceModels": [
+    {
+      "acceptanceOperations": [
+        {
+          "action": "access",
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "deniedRoles": [
+            "member"
+          ],
+          "resource": "site_admin",
+          "routeIds": [
+            "admin.layout",
+            "admin.dashboard",
+            "admin.rbac.layout",
+            "admin.rbac.roles",
+            "admin.rbac.permissions",
+            "admin.rbac.members",
+            "admin.website_assistant"
+          ]
+        }
+      ],
+      "actions": [
+        "access"
+      ],
+      "executorRef": "package:canonical:site_admin",
+      "resource": "site_admin",
+      "variant": "canonical"
+    },
+    {
+      "acceptanceOperations": [
+        {
+          "action": "read",
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "deniedRoles": [
+            "member"
+          ],
+          "resource": "course_category",
+          "routeIds": [
+            "admin.managed.course_category.list",
+            "admin.managed.course_category.detail"
+          ]
+        }
+      ],
+      "actions": [
+        "read"
+      ],
+      "executorRef": "package:generic:adopted:course_category",
+      "resource": "course_category",
+      "variant": "generic"
+    },
+    {
+      "acceptanceOperations": [
+        {
+          "action": "read",
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "deniedRoles": [
+            "member"
+          ],
+          "resource": "course",
+          "routeIds": [
+            "admin.managed.course.list",
+            "admin.managed.course.detail"
+          ]
+        }
+      ],
+      "actions": [
+        "read"
+      ],
+      "executorRef": "package:generic:adopted:course",
+      "resource": "course",
+      "variant": "generic"
+    },
+    {
+      "acceptanceOperations": [
+        {
+          "action": "read",
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "deniedRoles": [
+            "member"
+          ],
+          "resource": "lesson",
+          "routeIds": [
+            "admin.managed.lesson.list",
+            "admin.managed.lesson.detail"
+          ]
+        }
+      ],
+      "actions": [
+        "read"
+      ],
+      "executorRef": "package:generic:adopted:lesson",
+      "resource": "lesson",
+      "variant": "generic"
+    },
+    {
+      "acceptanceOperations": [
+        {
+          "action": "read",
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "deniedRoles": [
+            "member"
+          ],
+          "resource": "survey_question",
+          "routeIds": [
+            "admin.managed.survey_question.list",
+            "admin.managed.survey_question.detail"
+          ]
+        }
+      ],
+      "actions": [
+        "read"
+      ],
+      "executorRef": "package:generic:adopted:survey_question",
+      "resource": "survey_question",
+      "variant": "generic"
+    },
+    {
+      "acceptanceOperations": [
+        {
+          "action": "read",
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "deniedRoles": [
+            "member"
+          ],
+          "resource": "survey_response",
+          "routeIds": [
+            "admin.managed.survey_response.list",
+            "admin.managed.survey_response.detail"
+          ]
+        }
+      ],
+      "actions": [
+        "read"
+      ],
+      "executorRef": "package:generic:adopted:survey_response",
+      "resource": "survey_response",
+      "variant": "generic"
+    },
+    {
+      "acceptanceOperations": [
+        {
+          "action": "read",
+          "allowedRoles": [
+            "super_admin"
+          ],
+          "deniedRoles": [
+            "member"
+          ],
+          "resource": "contact_message",
+          "routeIds": [
+            "admin.managed.contact_message.list",
+            "admin.managed.contact_message.detail"
+          ]
+        }
+      ],
+      "actions": [
+        "read"
+      ],
+      "executorRef": "package:generic:adopted:contact_message",
+      "resource": "contact_message",
+      "variant": "generic"
+    }
+  ],
+  "routeRegistrations": [
+    {
+      "container": "app-root",
+      "guardMode": "session-wrapper",
+      "id": "admin.layout",
+      "loadMode": "lazy",
+      "parentId": null,
+      "relativePath": "/admin"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.dashboard",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": null
+    },
+    {
+      "container": "app-root",
+      "guardMode": "none",
+      "id": "admin.forbidden",
+      "loadMode": "lazy",
+      "parentId": null,
+      "relativePath": "/admin/forbidden"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.rbac.layout",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "rbac"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.rbac.roles",
+      "loadMode": "lazy",
+      "parentId": "admin.rbac.layout",
+      "relativePath": "roles"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.rbac.permissions",
+      "loadMode": "lazy",
+      "parentId": "admin.rbac.layout",
+      "relativePath": "permission"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.rbac.members",
+      "loadMode": "lazy",
+      "parentId": "admin.rbac.layout",
+      "relativePath": "members"
+    },
+    {
+      "container": "app-root",
+      "guardMode": "none",
+      "id": "auth.login",
+      "loadMode": "eager-or-lazy",
+      "parentId": null,
+      "relativePath": "/login"
+    },
+    {
+      "container": "app-root",
+      "guardMode": "none",
+      "id": "admin.login",
+      "loadMode": "lazy",
+      "parentId": null,
+      "relativePath": "/admin/login"
+    },
+    {
+      "container": "public-layout",
+      "guardMode": "none",
+      "id": "member.account",
+      "loadMode": "eager-or-lazy",
+      "parentId": null,
+      "relativePath": "account"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.website_assistant",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "website-assistant/:tab"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.course_category.list",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/course_category"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.course_category.detail",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/course_category/:recordId"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.course.list",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/course"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.course.detail",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/course/:recordId"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.lesson.list",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/lesson"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.lesson.detail",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/lesson/:recordId"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.survey_question.list",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/survey_question"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.survey_question.detail",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/survey_question/:recordId"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.survey_response.list",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/survey_response"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.survey_response.detail",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/survey_response/:recordId"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.contact_message.list",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/contact_message"
+    },
+    {
+      "container": "parent-route",
+      "guardMode": "wrapper",
+      "id": "admin.managed.contact_message.detail",
+      "loadMode": "lazy",
+      "parentId": "admin.layout",
+      "relativePath": "managed/contact_message/:recordId"
+    }
+  ],
+  "runtimeEndpoints": [],
+  "selection": {
+    "bespokeDomain": null,
+    "modules": [],
+    "profile": "base",
+    "profileKind": "profile",
+    "profileVisibility": "public"
+  },
+  "serviceRequirements": [],
+  "staticArtifacts": [],
+  "version": 5
+}
