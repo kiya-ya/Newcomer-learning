@@ -13,7 +13,7 @@ export function SiteAdminProvider({ children }: PropsWithChildren) {
   return (
     <SiteAdminInternalProvider
       supabase={supabase}
-      baseUrl={`${window.location.origin}/rbac-api`}
+      baseUrl="https://work.ddkh.club"
       config={siteAdminConfig}
       presentation={siteAdminPresentation}
       entryPolicy={siteAdminEntryPolicy}
