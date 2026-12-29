@@ -533,7 +533,7 @@ export default function Survey() {
 
                   <figure className="mt-5 overflow-hidden rounded-[12px] border-2 border-content-hi/20 bg-white">
                     <img
-                    src="https://material-image.wanwang.xin/1433479870908880/WS20261208103840000001/a99a669f-915a-4bc8-90f5-95fb31e7385e.webp"
+                    src="/media/a99a669f-915a-4bc8-90f5-95fb31e7385e.webp"
                     alt="点点开黑个人资料页 UID 位置示例"
                     width={1080}
                     height={312}

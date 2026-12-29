@@ -11,7 +11,7 @@ const inputClass =
 const wechatQrCode = {
   name: "夹心",
   alt: "夹心微信二维码",
-  src: "https://material-image.wanwang.xin/1433479870908880/WS20261208103840000001/51d1677a-b4ef-4751-94e1-c1ceef981e6a.webp"
+  src: "/media/51d1677a-b4ef-4751-94e1-c1ceef981e6a.webp"
 };
 
 

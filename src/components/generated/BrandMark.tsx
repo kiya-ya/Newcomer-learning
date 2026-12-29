@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 export const brandLogo = {
-  src: "https://material-image.wanwang.xin/1433479870908880/WS20261208103840000001/7ed9e85c-7cc8-462b-a976-053f8042e5db.webp",
+  src: "/media/7ed9e85c-7cc8-462b-a976-053f8042e5db.webp",
   alt: "点点开黑品牌形象"
 };
 

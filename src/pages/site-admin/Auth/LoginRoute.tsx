@@ -1,11 +1,11 @@
-import { LoginScreen } from "wxz-web-builder-react-components/supabase-site-admin";
 import { PageMeta } from "@/components/common/PageMeta";
+import PasswordLoginPage from "@/components/generated/PasswordLoginPage";
 
 export default function AuthLoginRoute() {
   return (
     <>
-      <PageMeta title={"登录"} description={"登录账户后继续访问站点服务。"} />
-      <LoginScreen data-route-wrapper="auth.login" />
+      <PageMeta title={"账号登录"} description={"使用账号密码登录站点管理后台。"} />
+      <PasswordLoginPage defaultReturnTo="/admin" />
     </>
   );
 }
