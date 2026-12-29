@@ -46,8 +46,7 @@
     "tailwindcss-animate": "1.0.7",
     "vaul": "1.1.2",
     "video.js": "^8.23.7",
-    "wxz-web-builder-react-components": "file:vendor/wxz-web-builder-react-components-0.2.38.tgz",
-    "wxz-web-builder-vite-plugin": "file:vendor/wxz-web-builder-vite-plugin-0.1.99.tgz"
+    "wxz-web-builder-react-components": "file:vendor/wxz-web-builder-react-components-0.2.38.tgz"
   },
   "description": "万小智AI生码工程",
   "devDependencies": {
