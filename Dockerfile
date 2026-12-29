@@ -7,6 +7,7 @@ ENV CI=true
 RUN corepack enable
 
 COPY package.json pnpm-lock.yaml ./
+COPY vendor ./vendor
 RUN pnpm install --frozen-lockfile
 
 COPY . .

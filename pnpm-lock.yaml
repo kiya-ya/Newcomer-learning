@@ -147,11 +147,11 @@ importers:
         specifier: ^8.23.7
         version: 8.24.2
       wxz-web-builder-react-components:
-        specifier: ^0.2.37
-        version: 0.2.37(@supabase/supabase-js@2.44.4)(framer-motion@11.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react-router-dom@6.30.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
+        specifier: file:vendor/wxz-web-builder-react-components-0.2.38.tgz
+        version: file:vendor/wxz-web-builder-react-components-0.2.38.tgz(@supabase/supabase-js@2.44.4)(framer-motion@11.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react-router-dom@6.30.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
       wxz-web-builder-vite-plugin:
-        specifier: latest
-        version: 0.1.98(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vite@5.4.21(@types/node@24.10.1))
+        specifier: file:vendor/wxz-web-builder-vite-plugin-0.1.99.tgz
+        version: file:vendor/wxz-web-builder-vite-plugin-0.1.99.tgz(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vite@5.4.21(@types/node@24.10.1))
     devDependencies:
       '@biomejs/biome':
         specifier: 2.3.8
@@ -3176,8 +3176,9 @@ packages:
       utf-8-validate:
         optional: true
 
-  wxz-web-builder-react-components@0.2.37:
-    resolution: {integrity: sha512-Sj0ZCYPu/qB4lrSsE0Oz9AG4mlnGOEOIZSZoU5i8scVbvuZY3r7ES/doiVVoBuktyZyOw1SRiGi6U62b8BLTdQ==}
+  wxz-web-builder-react-components@file:vendor/wxz-web-builder-react-components-0.2.38.tgz:
+    resolution: {integrity: sha512-39Fx7MWQMOV9YSNdkPvEOkf0Kk6i2yjZdD2gdvtyqxkrvfO+AsMA27CFQgjN0tmjP+p9PZSf74xUHpWMpMJ+gA==, tarball: file:vendor/wxz-web-builder-react-components-0.2.38.tgz}
+    version: 0.2.38
     peerDependencies:
       '@gsap/react': ^2.1.2
       '@paper-design/shaders': 0.0.82
@@ -3210,8 +3211,9 @@ packages:
       react-router-dom:
         optional: true
 
-  wxz-web-builder-vite-plugin@0.1.98:
-    resolution: {integrity: sha512-TdasLkUAxeM8UoYHWQnWB9fossEVej00EnYZki3uk3DQfIHqjhjN8jbXgH/1OQ8gkIOrHqOrYT4mKodDvsyW4g==}
+  wxz-web-builder-vite-plugin@file:vendor/wxz-web-builder-vite-plugin-0.1.99.tgz:
+    resolution: {integrity: sha512-CsimDpPEG3QVnsQOsFn/RYZkbMK1hfYENiZ0C81uI8tbumNeGgo3l/JoXaQUmicUMmH3nVoBxZ4yer/OmIgQgg==, tarball: file:vendor/wxz-web-builder-vite-plugin-0.1.99.tgz}
+    version: 0.1.99
     engines: {node: '>=18'}
     peerDependencies:
       '@tarojs/router': '*'
@@ -6107,7 +6109,7 @@ snapshots:
 
   ws@8.19.0: {}
 
-  wxz-web-builder-react-components@0.2.37(@supabase/supabase-js@2.44.4)(framer-motion@11.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react-router-dom@6.30.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1):
+  wxz-web-builder-react-components@file:vendor/wxz-web-builder-react-components-0.2.38.tgz(@supabase/supabase-js@2.44.4)(framer-motion@11.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react-router-dom@6.30.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1):
     dependencies:
       '@supabase/supabase-js': 2.44.4
       react: 18.3.1
@@ -6116,7 +6118,7 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       react-router-dom: 6.30.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
-  wxz-web-builder-vite-plugin@0.1.98(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vite@5.4.21(@types/node@24.10.1)):
+  wxz-web-builder-vite-plugin@file:vendor/wxz-web-builder-vite-plugin-0.1.99.tgz(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(vite@5.4.21(@types/node@24.10.1)):
     dependencies:
       '@babel/parser': 7.28.5
       '@babel/traverse': 7.28.6
